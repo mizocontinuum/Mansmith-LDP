@@ -25,6 +25,12 @@ html {
     color: #f4f1e6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html[data-ms-theme="light"] {
+    background-color: #ffffff;
+    color: #0f172a;
 }
 
 body {
@@ -34,6 +40,12 @@ body {
     font-family: "DM Sans", system-ui, -apple-system, sans-serif;
     line-height: 1.6;
     overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html[data-ms-theme="light"] body {
+    background-color: #ffffff;
+    color: #0f172a;
 }
 
 .o_mansmith_showcase_root {
@@ -45,6 +57,10 @@ body {
     font-family: "DM Sans", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     line-height: 1.6;
     box-sizing: border-box;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root {
+    color: #0f172a;
 }
 
 .o_mansmith_showcase_root *,
@@ -67,8 +83,18 @@ body {
     color: #ffffff;
 }
 
+html[data-ms-theme="light"] .o_mansmith_showcase_root ::selection {
+    background-color: rgba(244, 196, 36, 0.42);
+    color: #070b1e;
+}
+
 .o_mansmith_showcase_root :focus-visible {
     outline: 2px solid #f4c424;
+    outline-offset: 2px;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root :focus-visible {
+    outline: 2px solid #b45309;
     outline-offset: 2px;
 }
 
@@ -77,6 +103,13 @@ body {
     background-color: #060919;
     color: #f4f1e6;
     overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html[data-ms-theme="light"] .ms-app-shell,
+.ms-app-shell.is-light-mode {
+    background-color: #ffffff;
+    color: #0f172a;
 }
 
 #top,

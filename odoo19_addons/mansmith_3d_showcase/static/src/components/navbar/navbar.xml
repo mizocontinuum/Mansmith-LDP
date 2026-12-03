@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="mansmith_3d_showcase.Navbar">
-        <div t-ref="navbarRoot" class="o_mansmith_showcase_root ms-navbar-shell">
+        <div t-ref="navbarRoot" t-att-class="isLightMode ? 'o_mansmith_showcase_root ms-navbar-shell is-light-mode' : 'o_mansmith_showcase_root ms-navbar-shell is-dark-mode'">
             <!-- Top Utility & Brand Row (scrolls out on desktop; sticks on mobile) -->
             <div t-if="state.isMobileStuck" class="ms-mobile-spacer" t-att-style="mobileSpacerStyle"/>
             <div t-ref="topBandRef" t-att-class="state.isMobileStuck ? 'ms-navbar-top-band is-mobile-stuck' : 'ms-navbar-top-band'">
@@ -128,6 +128,25 @@
                                 />
                                 <button
                                     type="button"
+                                    t-on-click="onToggleTheme"
+                                    t-att-aria-label="themeToggleLabel"
+                                    t-att-title="themeToggleLabel"
+                                    t-att-aria-pressed="isLightMode ? 'true' : 'false'"
+                                    class="ms-util-btn ms-theme-btn"
+                                >
+                                    <svg t-if="isLightMode" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                                    </svg>
+                                    <svg t-else="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="4"/>
+                                        <path d="M12 2v2"/><path d="M12 20v2"/>
+                                        <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+                                        <path d="M2 12h2"/><path d="M20 12h2"/>
+                                        <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                                    </svg>
+                                </button>
+                                <button
+                                    type="button"
                                     t-on-click="onToggleMobileMenu"
                                     t-att-aria-label="state.mobileMenuOpen ? 'Close menu' : 'Open menu'"
                                     t-att-aria-expanded="state.mobileMenuOpen ? 'true' : 'false'"
@@ -212,6 +231,27 @@
                                 class="ms-account-btn"
                                 t-esc="memberFirstName"
                             />
+
+                            <button
+                                type="button"
+                                t-on-click="onToggleTheme"
+                                t-att-aria-label="themeToggleLabel"
+                                t-att-title="themeToggleLabel"
+                                t-att-aria-pressed="isLightMode ? 'true' : 'false'"
+                                class="ms-theme-toggle-btn"
+                            >
+                                <svg t-if="isLightMode" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                                </svg>
+                                <svg t-else="" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="4"/>
+                                    <path d="M12 2v2"/><path d="M12 20v2"/>
+                                    <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+                                    <path d="M2 12h2"/><path d="M20 12h2"/>
+                                    <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                                </svg>
+                                <span t-esc="isLightMode ? 'Dark' : 'Light'"/>
+                            </button>
                         </nav>
                     </div>
                 </div>

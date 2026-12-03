@@ -1,7 +1,8 @@
 /** @odoo-module **/
 
-import { Component } from "@odoo/owl";
+import { Component, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
+import { mansmithStore } from "../../services/mansmith_store_service";
 import { ConferencesAwards } from "../conferences_awards/conferences_awards";
 import { Courses3D } from "../courses_3d/courses_3d";
 import { DrawersAndModals } from "../drawers_modals/drawers_modals";
@@ -30,6 +31,16 @@ export class MansmithShowcaseApp extends Component {
         InquiriesFooter,
         DrawersAndModals,
     };
+
+    setup() {
+        this.store = useState(mansmithStore);
+    }
+
+    get shellClass() {
+        return this.store.theme === "light"
+            ? "o_mansmith_showcase_root ms-app-shell is-light-mode"
+            : "o_mansmith_showcase_root ms-app-shell is-dark-mode";
+    }
 }
 
 registry

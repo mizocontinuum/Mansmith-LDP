@@ -176,6 +176,14 @@ export class MansmithNavbar extends Component {
         return this.store.memberName.split(" ")[0] || "Member";
     }
 
+    get isLightMode() {
+        return this.store.theme !== "dark";
+    }
+
+    get themeToggleLabel() {
+        return this.isLightMode ? "Switch to dark mode" : "Switch to light mode";
+    }
+
     get spacerStyle() {
         return `height: ${this.state.navHeight}px;`;
     }
@@ -259,6 +267,10 @@ export class MansmithNavbar extends Component {
 
     onDismissBanner() {
         this.state.bannerVisible = false;
+    }
+
+    onToggleTheme() {
+        this.store.toggleTheme();
     }
 }
 

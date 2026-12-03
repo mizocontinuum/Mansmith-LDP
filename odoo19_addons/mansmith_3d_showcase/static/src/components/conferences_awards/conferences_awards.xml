@@ -6,14 +6,14 @@
             <svg viewBox="0 0 1440 1100" preserveAspectRatio="none" aria-hidden="true" class="ms-ca-wave-svg">
                 <defs>
                     <linearGradient id="mansmith-showcase-wave" x1="0" y1="0" x2="0.85" y2="1">
-                        <stop offset="0%" stop-color="#090E22"/>
-                        <stop offset="55%" stop-color="#0D1430"/>
-                        <stop offset="100%" stop-color="#121B3D"/>
+                        <stop offset="0%" class="ms-ca-wave-stop-1" stop-color="#090E22"/>
+                        <stop offset="55%" class="ms-ca-wave-stop-2" stop-color="#0D1430"/>
+                        <stop offset="100%" class="ms-ca-wave-stop-3" stop-color="#121B3D"/>
                     </linearGradient>
                 </defs>
                 <path d="M 1440,0 L 1440,1100 L 0,1100 L 0,515 C 340,565 760,435 1030,190 C 1175,60 1310,12 1440,0 Z" fill="url(#mansmith-showcase-wave)"/>
-                <path d="M 1440,260 L 1440,1100 L 0,1100 L 0,740 C 390,820 880,680 1440,260 Z" fill="#F4C424" opacity="0.045"/>
-                <path d="M 0,515 C 340,565 760,435 1030,190 C 1175,60 1310,12 1440,0" fill="none" stroke="#F4C424" stroke-opacity="0.16" stroke-width="1.5"/>
+                <path d="M 1440,260 L 1440,1100 L 0,1100 L 0,740 C 390,820 880,680 1440,260 Z" class="ms-ca-wave-tint" fill="#F4C424" opacity="0.045"/>
+                <path d="M 0,515 C 340,565 760,435 1030,190 C 1175,60 1310,12 1440,0" class="ms-ca-wave-line" fill="none" stroke="#F4C424" stroke-opacity="0.16" stroke-width="1.5"/>
             </svg>
 
             <!-- SECTION 3: CONFERENCES -->

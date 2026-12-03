@@ -26,10 +26,10 @@
                             </linearGradient>
                         </defs>
                         <polygon points="160,260 203,195 246,260" fill="url(#prism-gold-bright)"/>
-                        <polygon points="246,260 289,195 332,260" fill="#F8FAFC"/>
+                        <polygon points="246,260 289,195 332,260" class="ms-prism-ivory" fill="#F8FAFC"/>
                         <polygon points="332,260 375,195 420,260" fill="url(#prism-gold-bright)"/>
                         <polygon points="246,130 332,130 289,195" fill="url(#prism-gold-bright)"/>
-                        <polygon points="332,130 418,130 375,195" fill="#F8FAFC"/>
+                        <polygon points="332,130 418,130 375,195" class="ms-prism-ivory" fill="#F8FAFC"/>
                         <polygon points="332,130 375,65 418,130" fill="url(#prism-gold-bright)"/>
                     </svg>
                 </div>

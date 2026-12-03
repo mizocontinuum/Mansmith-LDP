@@ -7,8 +7,32 @@ import { SEMINAR_PROGRAMS } from "../data/mansmith_catalog";
 
 let toastTimerId = null;
 
+const THEME_STORAGE_KEY = "mansmith_theme";
+
+function loadInitialTheme() {
+    try {
+        const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved === "dark" || saved === "light") {
+            return saved;
+        }
+    } catch {
+        // Ignore storage restrictions
+    }
+    return "light";
+}
+
+function applyDocumentTheme(theme) {
+    if (typeof document !== "undefined" && document.documentElement) {
+        document.documentElement.dataset.msTheme = theme;
+    }
+}
+
 function createMansmithStore() {
+    const initialTheme = loadInitialTheme();
+    applyDocumentTheme(initialTheme);
+
     const store = reactive({
+        theme: initialTheme,
         cartItems: [],
         toastLabel: null,
         outlineProgramId: null,
@@ -25,6 +49,21 @@ function createMansmithStore() {
         memberEmail: "",
         inquiryTopic: "2026 Mansmith Prosperity Forum",
         activeNav: "home",
+
+        setTheme(mode) {
+            const next = mode === "dark" ? "dark" : "light";
+            store.theme = next;
+            applyDocumentTheme(next);
+            try {
+                window.localStorage.setItem(THEME_STORAGE_KEY, next);
+            } catch {
+                // Ignore storage restrictions
+            }
+        },
+
+        toggleTheme() {
+            store.setTheme(store.theme === "light" ? "dark" : "light");
+        },
 
         get bagCount() {
             return store.cartItems.reduce((total, item) => total + item.quantity, 0);
