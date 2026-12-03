@@ -8,7 +8,7 @@
 
             <main id="main-content" tabindex="-1">
                 <FeaturedEvents/>
-                <Testimonials3D showQuickDock.bind="true"/>
+                <Testimonials3D showQuickDock="true"/>
                 <ConferencesAwards/>
                 <Courses3D/>
                 <PracticeEvents/>
