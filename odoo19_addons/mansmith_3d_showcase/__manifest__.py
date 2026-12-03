@@ -51,6 +51,8 @@ and modular SCSS styling:
             'mansmith_3d_showcase/static/src/stage3d/testimonials_rotunda_stage.js',
             'mansmith_3d_showcase/static/src/components/navbar/navbar.xml',
             'mansmith_3d_showcase/static/src/components/navbar/navbar.js',
+            'mansmith_3d_showcase/static/src/components/about_page/about_page.xml',
+            'mansmith_3d_showcase/static/src/components/about_page/about_page.js',
             'mansmith_3d_showcase/static/src/components/featured_events/featured_events.xml',
             'mansmith_3d_showcase/static/src/components/featured_events/featured_events.js',
             'mansmith_3d_showcase/static/src/components/testimonials_3d/testimonials_3d.xml',

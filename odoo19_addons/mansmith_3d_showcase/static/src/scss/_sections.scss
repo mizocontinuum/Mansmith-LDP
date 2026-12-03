@@ -3986,10 +3986,15 @@
     z-index: 10;
     display: flex;
     flex-direction: column;
-    max-width: 1440px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding-top: 70px;
-    padding-bottom: 60px;
+    padding: 2.5rem 1.25rem 1.85rem;
+}
+
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-footer-cinema-content {
+        padding: 2.75rem 2rem 2rem;
+    }
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-top {
@@ -3997,55 +4002,52 @@
     flex-direction: column;
     justify-content: space-between;
     align-items: flex-start;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-    gap: 3rem;
+    gap: 2rem;
 }
 
 @media (min-width: 768px) {
     .o_mansmith_showcase_root .ms-footer-cinema-top {
         flex-direction: row;
-        padding-left: 60px;
-        padding-right: 60px;
-        gap: 0;
+        gap: 2.5rem;
     }
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-left {
     width: 100%;
+    max-width: 22rem;
 }
 
 @media (min-width: 768px) {
     .o_mansmith_showcase_root .ms-footer-cinema-left {
-        width: 30%;
+        flex: 0 1 21.5rem;
     }
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-logo-row {
     display: flex;
     align-items: flex-start;
-    margin-bottom: 1.5rem;
+    margin-bottom: 0.85rem;
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-logo {
-    height: 2.25rem;
+    height: 1.85rem;
     width: auto;
     display: block;
     object-fit: contain;
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-desc {
-    margin: 14px 0 0;
-    font-size: 14px;
-    line-height: 1.625;
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.55;
     color: #e2e8f0;
-    max-width: 320px;
+    max-width: 20rem;
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-form-wrap {
-    margin-top: 1.5rem;
+    margin-top: 1rem;
     width: 100%;
-    max-width: 360px;
+    max-width: 20.5rem;
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-pill {
@@ -4054,7 +4056,7 @@
     background-color: rgba(13, 19, 43, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 9999px;
-    padding: 6px 6px 6px 18px;
+    padding: 4px 4px 4px 14px;
     backdrop-filter: blur(10px);
     transition: border-color 0.16s ease;
 }
@@ -4070,7 +4072,7 @@
     background: transparent;
     color: #ffffff;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 0.8125rem;
     outline: none;
 }
 
@@ -4094,9 +4096,9 @@
     background-color: rgba(244, 196, 36, 0.24);
     color: #fbf0c4;
     border-radius: 9999px;
-    padding: 8px 18px;
+    padding: 6px 14px;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 0.75rem;
     font-weight: 600;
     cursor: pointer;
     flex-shrink: 0;
@@ -4114,34 +4116,34 @@
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-error {
-    margin: 0.45rem 0 0 0.9rem;
-    font-size: 12px;
+    margin: 0.4rem 0 0 0.75rem;
+    font-size: 0.75rem;
     font-weight: 500;
     color: #fda4af;
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-social {
-    margin-top: 1.75rem;
+    margin-top: 1.15rem;
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-follow {
     display: block;
-    font-size: 11px;
+    font-size: 0.65rem;
     font-weight: 700;
-    letter-spacing: 2px;
+    letter-spacing: 0.14em;
     color: #f0cb4b;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-social-row {
     display: flex;
-    gap: 10px;
+    gap: 0.5rem;
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-tile {
-    width: 36px;
-    height: 36px;
-    border-radius: 0.5rem;
+    width: 32px;
+    height: 32px;
+    border-radius: 0.45rem;
     border: 1px solid rgba(255, 255, 255, 0.22);
     background-color: rgba(13, 19, 43, 0.72);
     color: #ffffff;
@@ -4159,8 +4161,8 @@
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-copied {
-    margin: 0.5rem 0 0;
-    font-size: 12px;
+    margin: 0.45rem 0 0;
+    font-size: 0.75rem;
     color: #f6e3a0;
 }
 
@@ -4169,24 +4171,25 @@
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 2rem;
+    gap: 1.75rem 2.5rem;
     justify-content: flex-start;
 }
 
 @media (min-width: 768px) {
     .o_mansmith_showcase_root .ms-footer-cinema-right {
-        width: 60%;
-        gap: 5rem;
+        width: auto;
+        flex: 1;
+        gap: 3.25rem;
         justify-content: flex-end;
     }
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-col-head {
-    margin: 0 0 1.5rem;
+    margin: 0 0 0.75rem;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    font-size: 13px;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #f0cb4b;
 }
@@ -4203,8 +4206,8 @@
     background: transparent;
     padding: 0;
     font-family: inherit;
-    font-size: 14px;
-    line-height: 2.4;
+    font-size: 0.8125rem;
+    line-height: 2;
     color: #e2e8f0;
     text-decoration: none;
     cursor: pointer;
@@ -4215,35 +4218,22 @@
     color: #f6e3a0;
 }
 
-.o_mansmith_showcase_root .ms-footer-cinema-wordmark {
-    display: block;
-    width: 100%;
-    padding: 0 1.5rem;
-    margin-top: 40px;
-    text-align: center;
-    font-size: clamp(64px, 15.5vw, 220px);
-    font-weight: 900;
-    text-transform: lowercase;
-    letter-spacing: -4px;
-    line-height: 1;
-    background-image:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(244, 196, 36, 0.28)),
-        url("/mansmith_3d_showcase/static/src/img/business_summit_stage_1796098113728.jpg");
-    background-size: cover;
-    background-position: 62% 52%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    filter: brightness(1.35) contrast(1.12);
-    user-select: none;
+.o_mansmith_showcase_root .ms-footer-cinema-bottom {
+    margin-top: 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    font-size: 0.75rem;
+    color: #94a3b8;
 }
 
-@media (max-width: 768px) {
-    .o_mansmith_showcase_root .ms-footer-cinema-wordmark {
-        font-size: clamp(50px, 15.5vw, 120px);
-        letter-spacing: -2px;
-    }
+.o_mansmith_showcase_root .ms-footer-cinema-bottom-meta {
+    color: #cbd5e1;
+    opacity: 0.85;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4251,4 +4241,705 @@
         animation: none;
     }
 }
+
+/* ============================================================================
+ * 10. ABOUT US PAGE (WHO WE ARE & INTERACTIVE METHODOLOGY)
+ * ========================================================================= */
+.o_mansmith_showcase_root .ms-about-section {
+    position: relative;
+    background-color: #070b1e;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.75rem 0 4.5rem;
+}
+
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-about-section {
+        padding: 2.25rem 0 5.5rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-about-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-bottom: 1.15rem;
+    margin-bottom: 2.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.o_mansmith_showcase_root .ms-about-breadcrumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.o_mansmith_showcase_root .ms-about-crumb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 36px;
+    border: 0;
+    padding: 0.25rem 0.4rem 0.25rem 0;
+    background: transparent;
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.o_mansmith_showcase_root .ms-about-crumb-link:hover {
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-about-crumb-link:focus-visible,
+.o_mansmith_showcase_root .ms-about-pathway-link:focus-visible,
+.o_mansmith_showcase_root .ms-about-method-item:focus-visible,
+.o_mansmith_showcase_root .ms-about-spotlight-cta:focus-visible {
+    outline: 2px solid #f4c424;
+    outline-offset: 2px;
+}
+
+.o_mansmith_showcase_root .ms-about-crumb-sep {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.o_mansmith_showcase_root .ms-about-crumb-current {
+    color: #f6e3a0;
+    font-weight: 600;
+}
+
+.o_mansmith_showcase_root .ms-about-established {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root .ms-about-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-about-grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 3.75rem;
+    }
+
+    .o_mansmith_showcase_root .ms-about-media-col {
+        position: sticky;
+        top: 5.5rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-about-photo-card {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background-color: #0d132b;
+    box-shadow:
+        0 26px 56px -26px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.o_mansmith_showcase_root .ms-about-photo-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: #0b1026;
+}
+
+/* Exact crop of the workshop photograph inside /assets/aistudio/image_b23486b7.png (2880x1032, box 640..1415 x 94..869) */
+.o_mansmith_showcase_root .ms-about-photo-img {
+    position: absolute;
+    left: -82.5806%;
+    top: -12.1290%;
+    width: 371.6129%;
+    height: 133.1613%;
+    max-width: none !important;
+    max-height: none !important;
+    display: block;
+    user-select: none;
+}
+
+.o_mansmith_showcase_root .ms-about-photo-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #131c42, #070b1e);
+    color: #f6e3a0;
+    font-weight: 600;
+}
+
+.o_mansmith_showcase_root .ms-about-photo-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.95rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: #0b1024;
+}
+
+.o_mansmith_showcase_root .ms-about-caption-kicker {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f0cb4b;
+}
+
+.o_mansmith_showcase_root .ms-about-caption-text {
+    font-size: 0.8125rem;
+    color: #cbd5e1;
+    line-height: 1.45;
+}
+
+/* Institutional Facts Ledger (Hairline Definition List under photo) */
+.o_mansmith_showcase_root .ms-about-facts {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.o_mansmith_showcase_root .ms-about-fact-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.o_mansmith_showcase_root .ms-about-fact-label {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    flex-shrink: 0;
+}
+
+.o_mansmith_showcase_root .ms-about-fact-value {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-align: right;
+    color: #f8fafc;
+}
+
+.o_mansmith_showcase_root .ms-about-copy-col {
+    min-width: 0;
+}
+
+.o_mansmith_showcase_root .ms-about-title {
+    margin: 0.5rem 0 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    text-wrap: balance;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-about-rule {
+    margin-top: 0.9rem;
+    width: 100%;
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #f4c424 0%, rgba(244, 196, 36, 0.35) 55%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+.o_mansmith_showcase_root .ms-about-lead {
+    margin: 1.5rem 0 0;
+    max-width: 65ch;
+    font-size: 1.03125rem;
+    line-height: 1.78;
+    color: #e2e8f0;
+}
+
+.o_mansmith_showcase_root .ms-about-actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* Unboxed Hairline Expandable Pathways */
+.o_mansmith_showcase_root .ms-about-learn-panel {
+    margin-top: 1.5rem;
+    padding: 1.25rem 0 0.25rem;
+    border-top: 1px solid rgba(244, 196, 36, 0.42);
+}
+
+.o_mansmith_showcase_root .ms-about-learn-head {
+    margin-bottom: 0.75rem;
+}
+
+.o_mansmith_showcase_root .ms-about-learn-title {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fbf0c4;
+}
+
+.o_mansmith_showcase_root .ms-about-learn-sub {
+    margin: 0.25rem 0 0;
+    font-size: 0.8125rem;
+    color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root .ms-about-pathway-list {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.o_mansmith_showcase_root .ms-about-pathway-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.o_mansmith_showcase_root .ms-about-pathway-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 0.5rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.o_mansmith_showcase_root .ms-about-pathway-link:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.o_mansmith_showcase_root .ms-about-pathway-num {
+    flex-shrink: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-about-pathway-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.o_mansmith_showcase_root .ms-about-pathway-label {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-about-pathway-desc {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root .ms-about-pathway-arrow {
+    flex-shrink: 0;
+    color: #94a3b8;
+    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), color 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-about-pathway-link:hover .ms-about-pathway-arrow {
+    color: #f4c424;
+    transform: translateX(3px);
+}
+
+/* Interactive Methodology Design Explorer */
+.o_mansmith_showcase_root .ms-about-methodology {
+    margin-top: 2.5rem;
+    padding-top: 1.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.o_mansmith_showcase_root .ms-about-method-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+}
+
+.o_mansmith_showcase_root .ms-about-method-title {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-about-method-note {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root .ms-about-method-grid {
+    list-style: none;
+    margin: 1.15rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .o_mansmith_showcase_root .ms-about-method-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.o_mansmith_showcase_root .ms-about-method-item {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding: 1rem 1.1rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #0d132b;
+    transition:
+        border-color 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.o_mansmith_showcase_root .ms-about-method-item:hover {
+    border-color: rgba(244, 196, 36, 0.42);
+    background-color: #111837;
+}
+
+.o_mansmith_showcase_root .ms-about-method-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.o_mansmith_showcase_root .ms-about-method-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-about-method-tag {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root .ms-about-method-item.is-active .ms-about-method-tag {
+    color: #f6e3a0;
+}
+
+.o_mansmith_showcase_root .ms-about-method-label {
+    margin-top: 0.45rem;
+    display: block;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.96875rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-about-method-detail {
+    margin-top: 0.3rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_mansmith_showcase_root .ms-about-pathway-link,
+    .o_mansmith_showcase_root .ms-about-pathway-arrow,
+    .o_mansmith_showcase_root .ms-about-method-item {
+        transition: none;
+    }
+}
+
+/* ============================================================================
+ * 11. ABOUT US: VISION, MISSION & CORE VALUES SECTION
+ * ========================================================================= */
+.o_mansmith_showcase_root .ms-vision-section {
+    position: relative;
+    overflow: hidden;
+    background-color: #060919;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 4rem 0 4.75rem;
+}
+
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-vision-section {
+        padding: 4.75rem 0 5.75rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-vision-aura {
+    position: absolute;
+    top: -6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 72%;
+    height: 18rem;
+    background: radial-gradient(ellipse at top, rgba(244, 196, 36, 0.08), transparent 72%);
+    pointer-events: none;
+}
+
+.o_mansmith_showcase_root .ms-vision-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.o_mansmith_showcase_root .ms-vision-grid {
+    display: grid;
+    gap: 2.25rem;
+    align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-vision-grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 2.5rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-vision-col,
+.o_mansmith_showcase_root .ms-values-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.o_mansmith_showcase_root .ms-vision-manifesto {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: linear-gradient(180deg, #0f1633 0%, #0b1024 100%);
+    box-shadow:
+        0 26px 56px -28px rgba(0, 0, 0, 0.88),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.o_mansmith_showcase_root .ms-vision-rim {
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg, #b8871d 0%, #f4c424 52%, rgba(244, 196, 36, 0.25) 100%);
+}
+
+.o_mansmith_showcase_root .ms-vision-manifesto-body {
+    padding: 1.75rem 1.75rem 2rem;
+}
+
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-vision-manifesto-body {
+        padding: 2rem 2.15rem 2.25rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-vision-title,
+.o_mansmith_showcase_root .ms-values-title {
+    margin: 0.45rem 0 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+    text-wrap: balance;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-vision-lead {
+    margin: 1.25rem 0 0;
+    font-size: 1.03125rem;
+    font-weight: 600;
+    line-height: 1.58;
+    color: #f8fafc;
+}
+
+.o_mansmith_showcase_root .ms-vision-list {
+    list-style: none;
+    margin: 1.35rem 0 0;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.o_mansmith_showcase_root .ms-vision-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.o_mansmith_showcase_root .ms-vision-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.o_mansmith_showcase_root .ms-vision-num {
+    flex-shrink: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-vision-text {
+    font-size: 0.95rem;
+    line-height: 1.62;
+    color: #e2e8f0;
+}
+
+.o_mansmith_showcase_root .ms-values-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.o_mansmith_showcase_root .ms-values-meta {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root .ms-values-bento {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    flex: 1;
+    display: grid;
+    gap: 0.9rem;
+}
+
+@media (min-width: 640px) {
+    .o_mansmith_showcase_root .ms-values-bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .o_mansmith_showcase_root .ms-value-card.is-featured {
+        grid-column: 1 / -1;
+    }
+}
+
+.o_mansmith_showcase_root .ms-value-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.35rem;
+    border-radius: 0.875rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #0d132b;
+    transition:
+        border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.o_mansmith_showcase_root .ms-value-card.is-featured {
+    border-color: rgba(244, 196, 36, 0.32);
+    background: linear-gradient(135deg, #121a3b 0%, #0d132b 100%);
+}
+
+.o_mansmith_showcase_root .ms-value-card:hover {
+    border-color: rgba(244, 196, 36, 0.55);
+    background-color: #121a3b;
+    transform: translateY(-2px);
+}
+
+.o_mansmith_showcase_root .ms-value-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+}
+
+.o_mansmith_showcase_root .ms-value-num {
+    flex-shrink: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-value-rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(244, 196, 36, 0.4) 0%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+.o_mansmith_showcase_root .ms-value-name {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1.03125rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-value-card.is-featured .ms-value-name {
+    font-size: 1.125rem;
+    color: #fbf0c4;
+}
+
+.o_mansmith_showcase_root .ms-value-desc {
+    margin: 0.4rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_mansmith_showcase_root .ms-value-card {
+        transition: none;
+    }
+}
+
+
+
+
 

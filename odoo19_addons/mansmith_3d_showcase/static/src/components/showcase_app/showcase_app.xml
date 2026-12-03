@@ -7,15 +7,21 @@
             <MansmithNavbar/>
 
             <main id="main-content" tabindex="-1">
-                <FeaturedEvents/>
-                <Testimonials3D showQuickDock="true"/>
-                <ConferencesAwards/>
-                <Courses3D/>
-                <PracticeEvents/>
-                <TrainingGroup/>
-                <PublicationsShowcase/>
-                <PartnersShowcase/>
-                <InquiriesFooter/>
+                <t t-if="store.activePage === 'about'">
+                    <AboutPage/>
+                    <FooterCinema/>
+                </t>
+                <t t-else="">
+                    <FeaturedEvents/>
+                    <Testimonials3D showQuickDock="true"/>
+                    <ConferencesAwards/>
+                    <Courses3D/>
+                    <PracticeEvents/>
+                    <TrainingGroup/>
+                    <PublicationsShowcase/>
+                    <PartnersShowcase/>
+                    <InquiriesFooter/>
+                </t>
             </main>
 
             <DrawersAndModals/>

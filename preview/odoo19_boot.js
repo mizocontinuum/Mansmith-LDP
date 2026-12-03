@@ -12,6 +12,7 @@ import { MansmithShowcaseApp } from "../odoo19_addons/mansmith_3d_showcase/stati
 
 // 4. Import QWeb XML Templates from the Odoo 19 addon
 import navbarXml from "../odoo19_addons/mansmith_3d_showcase/static/src/components/navbar/navbar.xml?raw";
+import aboutPageXml from "../odoo19_addons/mansmith_3d_showcase/static/src/components/about_page/about_page.xml?raw";
 import featuredEventsXml from "../odoo19_addons/mansmith_3d_showcase/static/src/components/featured_events/featured_events.xml?raw";
 import testimonials3dXml from "../odoo19_addons/mansmith_3d_showcase/static/src/components/testimonials_3d/testimonials_3d.xml?raw";
 import conferencesAwardsXml from "../odoo19_addons/mansmith_3d_showcase/static/src/components/conferences_awards/conferences_awards.xml?raw";
@@ -35,6 +36,7 @@ function stripXmlWrapper(raw) {
 
 const combinedTemplates = `<templates xml:space="preserve">\n${[
     navbarXml,
+    aboutPageXml,
     featuredEventsXml,
     testimonials3dXml,
     conferencesAwardsXml,

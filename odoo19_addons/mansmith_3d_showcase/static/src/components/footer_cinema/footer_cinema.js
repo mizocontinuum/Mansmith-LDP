@@ -13,7 +13,7 @@ const QUICK_LINKS = [
 ];
 
 const COMPANY_LINKS = [
-    { label: "About Us", targetId: "inquiries" },
+    { label: "About Us", page: "about", targetId: "about-us" },
     { label: "Conferences", targetId: "conferences" },
     { label: "Training Group", targetId: "training-group" },
     { label: "Partners", targetId: "partners" },
@@ -53,7 +53,12 @@ export class FooterCinema extends Component {
         });
     }
 
-    onNavLinkClick(targetId) {
+    onNavLinkClick(target) {
+        if (target && typeof target === "object" && target.page === "about") {
+            this.store.openPage("about");
+            return;
+        }
+        const targetId = typeof target === "string" ? target : target?.targetId;
         this.store.scrollToSection(targetId);
     }
 

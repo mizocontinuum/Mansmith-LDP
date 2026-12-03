@@ -9,6 +9,28 @@ let toastTimerId = null;
 
 const THEME_STORAGE_KEY = "mansmith_theme";
 
+const SECTION_TO_NAV = {
+    top: "home",
+    testimonials: "articles",
+    conferences: "conferences",
+    awards: "awards",
+    "practice-events": "public-schedule",
+    "training-group": "in-house",
+    publications: "books",
+};
+
+function loadInitialPage() {
+    try {
+        const hash = (window.location.hash || "").toLowerCase();
+        if (hash === "#about-us" || hash === "#about") {
+            return "about";
+        }
+    } catch {
+        // Ignore location access restrictions
+    }
+    return "home";
+}
+
 function loadInitialTheme() {
     try {
         const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
@@ -29,6 +51,7 @@ function applyDocumentTheme(theme) {
 
 function createMansmithStore() {
     const initialTheme = loadInitialTheme();
+    const initialPage = loadInitialPage();
     applyDocumentTheme(initialTheme);
 
     const store = reactive({
@@ -48,7 +71,8 @@ function createMansmithStore() {
         memberName: "",
         memberEmail: "",
         inquiryTopic: "2026 Mansmith Prosperity Forum",
-        activeNav: "home",
+        activePage: initialPage,
+        activeNav: initialPage === "about" ? "about" : "home",
 
         setTheme(mode) {
             const next = mode === "dark" ? "dark" : "light";
@@ -179,17 +203,56 @@ function createMansmithStore() {
             store.activeDivision = division;
         },
 
+        openPage(page, sectionId = null) {
+            const nextPage = page === "about" ? "about" : "home";
+            store.activePage = nextPage;
+            if (nextPage === "about") {
+                store.activeNav = "about";
+                try {
+                    window.history?.replaceState?.(null, "", "#about-us");
+                } catch {
+                    // Ignore history restrictions
+                }
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                return;
+            }
+
+            store.activeNav = SECTION_TO_NAV[sectionId] || "home";
+            try {
+                const nextHash = sectionId && sectionId !== "top" ? `#${sectionId}` : "#top";
+                window.history?.replaceState?.(null, "", nextHash);
+            } catch {
+                // Ignore history restrictions
+            }
+
+            window.setTimeout(() => {
+                if (!sectionId || sectionId === "top") {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    return;
+                }
+                const el = document.getElementById(sectionId);
+                if (el) {
+                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+                }
+            }, 45);
+        },
+
         jumpToInquiry(topic) {
             if (topic) {
                 store.inquiryTopic = topic;
             }
-            const el = document.getElementById("inquiries");
-            if (el) {
-                el.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
+            store.scrollToSection("inquiries");
         },
 
         scrollToSection(sectionId) {
+            if (store.activePage !== "home") {
+                store.openPage("home", sectionId);
+                return;
+            }
+            if (!sectionId || sectionId === "top") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                return;
+            }
             const el = document.getElementById(sectionId);
             if (el) {
                 el.scrollIntoView({ behavior: "smooth", block: "start" });

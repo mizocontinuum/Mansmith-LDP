@@ -3,10 +3,12 @@
 import { Component, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { mansmithStore } from "../../services/mansmith_store_service";
+import { AboutPage } from "../about_page/about_page";
 import { ConferencesAwards } from "../conferences_awards/conferences_awards";
 import { Courses3D } from "../courses_3d/courses_3d";
 import { DrawersAndModals } from "../drawers_modals/drawers_modals";
 import { FeaturedEvents } from "../featured_events/featured_events";
+import { FooterCinema } from "../footer_cinema/footer_cinema";
 import { InquiriesFooter } from "../inquiries_footer/inquiries_footer";
 import { MansmithNavbar } from "../navbar/navbar";
 import { PartnersShowcase } from "../partners_showcase/partners_showcase";
@@ -20,6 +22,7 @@ export class MansmithShowcaseApp extends Component {
     static props = {};
     static components = {
         MansmithNavbar,
+        AboutPage,
         FeaturedEvents,
         Testimonials3D,
         ConferencesAwards,
@@ -29,6 +32,7 @@ export class MansmithShowcaseApp extends Component {
         PublicationsShowcase,
         PartnersShowcase,
         InquiriesFooter,
+        FooterCinema,
         DrawersAndModals,
     };
 

@@ -207,7 +207,7 @@
                                 <button
                                     type="button"
                                     t-on-click="() => this.onNavClick(item)"
-                                    t-att-aria-current="state.activeNav === item.key ? 'page' : undefined"
+                                    t-att-aria-current="isNavItemActive(item) ? 'page' : undefined"
                                     t-att-class="getNavItemClass(item)"
                                     t-esc="item.label"
                                 />

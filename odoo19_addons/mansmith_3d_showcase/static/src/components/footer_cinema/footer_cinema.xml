@@ -114,7 +114,7 @@
                                     <li>
                                         <a
                                             t-att-href="'#' + lnk.targetId"
-                                            t-on-click.prevent="() => this.onNavLinkClick(lnk.targetId)"
+                                            t-on-click.prevent="() => this.onNavLinkClick(lnk)"
                                             class="ms-footer-cinema-link"
                                             t-esc="lnk.label"
                                         />
@@ -158,8 +158,10 @@
                     </nav>
                 </div>
 
-                <!-- Signature Image-Clipped Giant Wordmark -->
-                <span aria-hidden="true" class="ms-footer-cinema-wordmark">mansmith</span>
+                <div class="ms-footer-cinema-bottom">
+                    <span>&#169; Mansmith and Fielders, Inc. All rights reserved.</span>
+                    <span class="ms-footer-cinema-bottom-meta">Executive Seminars · Forums · In-House Training</span>
+                </div>
             </div>
         </footer>
     </t>
