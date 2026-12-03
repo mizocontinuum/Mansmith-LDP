@@ -7,6 +7,7 @@
             class="o_mansmith_showcase_root ms-hero-section"
         >
             <div aria-hidden="true" class="ms-grid-bg"/>
+            <div aria-hidden="true" class="ms-hero-aura"/>
 
             <div class="ms-container ms-hero-inner">
                 <!-- Top Editorial Hero Band -->
@@ -90,28 +91,113 @@
                     </div>
                 </div>
 
-                <!-- Active Cinema Stage -->
+                <!-- Active Banner-First Cinema Stage -->
                 <article
                     aria-roledescription="slide"
                     t-att-aria-label="activeEvent.title"
                     class="ms-featured-stage"
                 >
-                    <figure t-att-class="isPosterGraphic ? 'ms-featured-media is-poster' : 'ms-featured-media'">
-                        <img
-                            t-att-src="activeEvent.image"
-                            t-att-alt="activeEvent.imageAlt"
-                            t-att-class="isPosterGraphic ? 'ms-img-contain' : 'ms-img-cover'"
-                        />
+                    <figure
+                        t-att-class="mediaFigureClass"
+                        t-on-dragover="onBannerDragOver"
+                        t-on-dragleave="onBannerDragLeave"
+                        t-on-drop="onBannerDrop"
+                    >
+                        <div class="ms-featured-visual">
+                            <img
+                                t-if="!hasImageError &amp;&amp; isBannerFitMode"
+                                t-key="activeBannerKey + ':bg'"
+                                t-att-src="activeImageSrc"
+                                alt=""
+                                aria-hidden="true"
+                                class="ms-featured-backdrop"
+                            />
+                            <img
+                                t-if="!hasImageError"
+                                t-key="activeBannerKey"
+                                t-att-src="activeImageSrc"
+                                t-att-alt="activeEvent.imageAlt"
+                                t-att-class="mediaImageClass"
+                                referrerpolicy="no-referrer"
+                                decoding="async"
+                                t-on-load="onImageLoad"
+                                t-on-error="onImageError"
+                            />
+                            <div t-else="" class="ms-featured-fallback" role="img" t-att-aria-label="activeEvent.imageAlt">
+                                <span aria-hidden="true" class="ms-diamond"/>
+                                <p class="ms-eyebrow is-xs" t-esc="activeEvent.eyebrow"/>
+                                <p class="ms-featured-fallback-title" t-esc="activeEvent.title"/>
+                                <p class="ms-featured-fallback-meta ms-tabular">
+                                    <t t-esc="activeEvent.dateLabel"/> · <t t-esc="activeEvent.timeLabel"/>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div t-if="state.isDraggingBanner" class="ms-banner-drop-overlay" aria-live="polite">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <rect width="18" height="18" x="3" y="3" rx="2"/>
+                                <circle cx="9" cy="9" r="2"/>
+                                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                            </svg>
+                            <span>Drop picture to preview in banner stage</span>
+                        </div>
+
+                        <p t-if="state.uploadFeedback" class="ms-banner-feedback" role="alert" t-esc="state.uploadFeedback"/>
+
+                        <figcaption class="ms-featured-caption">
+                            <span class="ms-featured-caption-group">
+                                <span class="ms-featured-caption-index ms-tabular" t-esc="counterLabel"/>
+                                <span aria-hidden="true" class="ms-featured-caption-sep"/>
+                                <span class="ms-featured-caption-eyebrow" t-esc="activeEvent.eyebrow"/>
+                            </span>
+                            <span class="ms-featured-caption-right">
+                                <span class="ms-featured-caption-format ms-tabular" t-esc="captionMetaLabel"/>
+                                <button
+                                    t-if="hasCustomBanner"
+                                    type="button"
+                                    t-on-click="onResetBanner"
+                                    class="ms-caption-reset-btn"
+                                    title="Restore default event picture"
+                                >
+                                    Reset
+                                </button>
+                            </span>
+                        </figcaption>
                     </figure>
 
                     <div class="ms-featured-details">
-                        <div>
+                        <div class="ms-featured-brief">
                             <p class="ms-eyebrow ms-tabular">
                                 <t t-esc="activeEvent.eyebrow"/> · <t t-esc="timingLabel"/>
                             </p>
                             <h3 class="ms-featured-title" t-esc="activeEvent.title"/>
                             <p class="ms-featured-subtitle" t-esc="activeEvent.subtitle"/>
 
+                            <div class="ms-featured-topics">
+                                <p class="ms-micro-label">Key Focus Areas</p>
+                                <ul>
+                                    <t t-foreach="activeEvent.topics" t-as="topic" t-key="topic">
+                                        <li>
+                                            <span aria-hidden="true" class="ms-diamond"/>
+                                            <span t-esc="topic"/>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </div>
+
+                            <div class="ms-speakers-list">
+                                <t t-foreach="activeEvent.speakers" t-as="speaker" t-key="speaker.name">
+                                    <div class="ms-speaker-row">
+                                        <span aria-hidden="true" class="ms-avatar-badge" t-esc="getInitials(speaker.name)"/>
+                                        <p>
+                                            <strong t-esc="speaker.name"/> · <span t-esc="speaker.role"/>
+                                        </p>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <div class="ms-featured-ledger-panel">
                             <ul class="ms-featured-meta-list">
                                 <li class="ms-tabular">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -138,68 +224,45 @@
                                 </li>
                             </ul>
 
-                            <div class="ms-featured-topics">
-                                <p class="ms-micro-label">Key Focus Areas</p>
-                                <ul>
-                                    <t t-foreach="activeEvent.topics" t-as="topic" t-key="topic">
-                                        <li>
-                                            <span aria-hidden="true" class="ms-diamond"/>
-                                            <span t-esc="topic"/>
-                                        </li>
-                                    </t>
-                                </ul>
-                            </div>
-
-                            <div class="ms-speakers-list">
-                                <t t-foreach="activeEvent.speakers" t-as="speaker" t-key="speaker.name">
-                                    <div class="ms-speaker-row">
-                                        <span aria-hidden="true" class="ms-avatar-badge" t-esc="getInitials(speaker.name)"/>
-                                        <p>
-                                            <strong t-esc="speaker.name"/> · <span t-esc="speaker.role"/>
-                                        </p>
-                                    </div>
-                                </t>
-                            </div>
-                        </div>
-
-                        <div class="ms-featured-actions">
-                            <p class="ms-featured-note">
-                                Includes live faculty Q&amp;A and digital executive workbook
-                            </p>
-                            <div class="ms-btn-cluster">
-                                <button
-                                    type="button"
-                                    t-on-click="onReserveSeat"
-                                    t-att-class="qtyInBag &gt; 0 ? 'ms-btn-gold-outline ms-tabular' : 'ms-btn-gold ms-tabular'"
-                                    t-esc="reserveButtonLabel"
-                                />
-                                <button type="button" t-on-click="onViewOutline" class="ms-btn-outline">
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-gold-text" aria-hidden="true">
-                                        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
-                                        <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
-                                        <path d="M10 9H8"/>
-                                        <path d="M16 13H8"/>
-                                        <path d="M16 17H8"/>
-                                    </svg>
-                                    <span>Outline</span>
-                                </button>
-                                <button
-                                    t-if="activeEvent.icsStartUTC"
-                                    type="button"
-                                    t-on-click="onDownloadIcs"
-                                    t-att-aria-label="'Save ' + activeEvent.title + ' to calendar'"
-                                    title="Download calendar invite (.ics)"
-                                    class="ms-arrow-btn"
-                                >
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                        <path d="M8 2v4"/>
-                                        <path d="M16 2v4"/>
-                                        <rect width="18" height="18" x="3" y="4" rx="2"/>
-                                        <path d="M3 10h18"/>
-                                        <path d="M10 16h4"/>
-                                        <path d="M12 14v4"/>
-                                    </svg>
-                                </button>
+                            <div class="ms-featured-actions">
+                                <p class="ms-featured-note">
+                                    Includes live faculty Q&amp;A and digital executive workbook
+                                </p>
+                                <div class="ms-btn-cluster">
+                                    <button
+                                        type="button"
+                                        t-on-click="onReserveSeat"
+                                        t-att-class="qtyInBag &gt; 0 ? 'ms-btn-gold-outline ms-tabular' : 'ms-btn-gold ms-tabular'"
+                                        t-esc="reserveButtonLabel"
+                                    />
+                                    <button type="button" t-on-click="onViewOutline" class="ms-btn-outline">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-gold-text" aria-hidden="true">
+                                            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+                                            <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+                                            <path d="M10 9H8"/>
+                                            <path d="M16 13H8"/>
+                                            <path d="M16 17H8"/>
+                                        </svg>
+                                        <span>Outline</span>
+                                    </button>
+                                    <button
+                                        t-if="activeEvent.icsStartUTC"
+                                        type="button"
+                                        t-on-click="onDownloadIcs"
+                                        t-att-aria-label="'Save ' + activeEvent.title + ' to calendar'"
+                                        title="Download calendar invite (.ics)"
+                                        class="ms-arrow-btn"
+                                    >
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path d="M8 2v4"/>
+                                            <path d="M16 2v4"/>
+                                            <rect width="18" height="18" x="3" y="4" rx="2"/>
+                                            <path d="M3 10h18"/>
+                                            <path d="M10 16h4"/>
+                                            <path d="M12 14v4"/>
+                                        </svg>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -215,10 +278,10 @@
                             t-on-click="() => this.onSelectSlide(ev_index)"
                             t-att-class="ev_index === state.activeIndex ? 'ms-slide-pill is-selected' : 'ms-slide-pill'"
                         >
-                            <img t-att-src="ev.image" alt="" aria-hidden="true" class="ms-slide-thumb"/>
+                            <img t-att-src="getEventImage(ev)" alt="" aria-hidden="true" class="ms-slide-thumb"/>
                             <span class="ms-slide-copy">
                                 <span class="ms-slide-kicker ms-tabular">
-                                    <t t-esc="formatSlideIndex(ev_index)"/> · <t t-esc="ev.formatLabel"/>
+                                    <t t-esc="formatSlideIndex(ev_index)"/> · <t t-esc="ev.formatLabel"/><t t-if="hasEventCustomBanner(ev)"> · Custom</t>
                                 </span>
                                 <span class="ms-slide-title" t-esc="ev.title"/>
                             </span>

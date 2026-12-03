@@ -11,6 +11,7 @@ const TOPIC_PRESETS = [
     "Continuum Academy Inc.",
     "Day 8 Business Academy",
     "Coach Institute",
+    "Corporate Partnership & Sponsorship",
 ];
 
 const CONTACT_CHANNELS = [

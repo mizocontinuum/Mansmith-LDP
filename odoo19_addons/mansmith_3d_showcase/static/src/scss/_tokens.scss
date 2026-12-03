@@ -1,38 +1,39 @@
 /* Mansmith 3D Showcase - Design Tokens & Global Scoped Reset */
 
 :root {
-    --ms-bg-obsidian: #070912;
-    --ms-bg-deep: #06070d;
-    --ms-bg-footer: #05060b;
-    --ms-surface-card: #0c1122;
-    --ms-surface-tab: #0b0f1e;
-    --ms-surface-dock: #0e111d;
-    --ms-surface-elevated: #151a2e;
+    --ms-bg-obsidian: #070b1e;
+    --ms-bg-deep: #060919;
+    --ms-bg-footer: #050816;
+    --ms-surface-card: #0d132b;
+    --ms-surface-tab: #0a0f24;
+    --ms-surface-dock: #0d132b;
+    --ms-surface-elevated: #141c3d;
     --ms-gold-200: #fbf0c4;
     --ms-gold-300: #f6e3a0;
-    --ms-gold-400: #e8c74e;
-    --ms-gold-500: #c99b2b;
+    --ms-gold-400: #f4c424;
+    --ms-gold-500: #e8c74e;
     --ms-gold-700: #b8871d;
     --ms-text-white: #ffffff;
     --ms-text-slate: #cbd5e1;
     --ms-text-muted: #94a3b8;
-    --ms-border-subtle: rgba(255, 255, 255, 0.1);
+    --ms-border-subtle: rgba(255, 255, 255, 0.09);
 }
 
 html {
     scroll-behavior: smooth;
-    background-color: #07080f;
+    background-color: #060919;
     color: #f4f1e6;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 body {
     margin: 0;
-    background-color: #07080f;
+    background-color: #060919;
     color: #f4f1e6;
     font-family: "DM Sans", system-ui, -apple-system, sans-serif;
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 .o_mansmith_showcase_root {
@@ -57,25 +58,38 @@ body {
 .o_mansmith_showcase_root h3,
 .o_mansmith_showcase_root h4 {
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.022em;
+    letter-spacing: -0.024em;
     text-wrap: balance;
 }
 
 .o_mansmith_showcase_root ::selection {
-    background-color: rgba(232, 199, 78, 0.35);
+    background-color: rgba(244, 196, 36, 0.35);
     color: #ffffff;
 }
 
 .o_mansmith_showcase_root :focus-visible {
-    outline: 2px solid #e8c74e;
+    outline: 2px solid #f4c424;
     outline-offset: 2px;
 }
 
 .ms-app-shell {
     min-height: 100vh;
-    background-color: #07080f;
+    background-color: #060919;
     color: #f4f1e6;
-    overflow-x: hidden;
+    overflow-x: clip;
+}
+
+#top,
+#featured-events,
+#testimonials,
+#conferences,
+#awards,
+#courses,
+#practice-events,
+#training-group,
+#publications,
+#inquiries {
+    scroll-margin-top: 72px;
 }
 
 .ms-skip-link {
@@ -84,11 +98,11 @@ body {
     top: -100%;
     z-index: 90;
     border-radius: 0.5rem;
-    background-color: #e8c74e;
+    background-color: #f4c424;
     padding: 0.5rem 1rem;
     font-size: 0.875rem;
     font-weight: 700;
-    color: #07080f;
+    color: #070b1e;
     text-decoration: none;
 }
 

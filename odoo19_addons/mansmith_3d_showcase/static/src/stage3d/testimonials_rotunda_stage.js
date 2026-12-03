@@ -106,13 +106,13 @@ export function mountTestimonials3DStage(container, options = {}) {
     const initialW = Math.max(container.clientWidth, 1);
     const initialH = Math.max(container.clientHeight, 1);
 
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 1.5));
     renderer.setSize(initialW, initialH, false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
     renderer.shadowMap.enabled = !isSoftwareGl;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
 
     const canvas = renderer.domElement;
     canvas.style.width = "100%";
@@ -573,10 +573,8 @@ export function mountTestimonials3DStage(container, options = {}) {
     }
 
     let isDisposed = false;
-    let isVisible = true;
+    let isVisible = false;
     let rafId = 0;
-    let syncTimerId = 0;
-    let activeSync = null;
     let lastTime = performance.now();
     let elapsed = 0;
 
@@ -625,12 +623,12 @@ export function mountTestimonials3DStage(container, options = {}) {
             smoothLookY = preset.lookY;
             smoothFov = targetFov;
         } else {
-            currentCarouselYaw = THREE.MathUtils.damp(currentCarouselYaw, targetYaw, 5.0, clampedDelta);
-            smoothCamX = THREE.MathUtils.damp(smoothCamX, targetCamX, 4.5, clampedDelta);
-            smoothCamY = THREE.MathUtils.damp(smoothCamY, targetCamY, 4.5, clampedDelta);
-            smoothCamZ = THREE.MathUtils.damp(smoothCamZ, targetCamZ, 4.5, clampedDelta);
-            smoothLookY = THREE.MathUtils.damp(smoothLookY, preset.lookY, 4.5, clampedDelta);
-            smoothFov = THREE.MathUtils.damp(smoothFov, targetFov, 5.0, clampedDelta);
+            currentCarouselYaw = THREE.MathUtils.damp(currentCarouselYaw, targetYaw, 9.0, clampedDelta);
+            smoothCamX = THREE.MathUtils.damp(smoothCamX, targetCamX, 7.5, clampedDelta);
+            smoothCamY = THREE.MathUtils.damp(smoothCamY, targetCamY, 7.5, clampedDelta);
+            smoothCamZ = THREE.MathUtils.damp(smoothCamZ, targetCamZ, 7.5, clampedDelta);
+            smoothLookY = THREE.MathUtils.damp(smoothLookY, preset.lookY, 7.5, clampedDelta);
+            smoothFov = THREE.MathUtils.damp(smoothFov, targetFov, 8.0, clampedDelta);
         }
 
         if (Math.abs(camera.fov - smoothFov) > 0.01 || activePresetKey !== prevPreset) {
@@ -649,8 +647,8 @@ export function mountTestimonials3DStage(container, options = {}) {
             ringC.rotation.z = timeSec * 0.032;
         }
 
-        smoothLightX = THREE.MathUtils.damp(smoothLightX, state.pointerX * 4.4, 5.5, clampedDelta);
-        smoothLightY = THREE.MathUtils.damp(smoothLightY, 1.8 - state.pointerY * 1.5, 5.5, clampedDelta);
+        smoothLightX = THREE.MathUtils.damp(smoothLightX, state.pointerX * 4.4, 8.0, clampedDelta);
+        smoothLightY = THREE.MathUtils.damp(smoothLightY, 1.8 - state.pointerY * 1.5, 8.0, clampedDelta);
         dynamicGoldLight.position.set(smoothLightX, smoothLightY, 3.6);
 
         for (let i = 0; i < monoliths.length; i++) {
@@ -668,19 +666,19 @@ export function mountTestimonials3DStage(container, options = {}) {
                 m.crownMat.emissiveIntensity = THREE.MathUtils.damp(
                     m.crownMat.emissiveIntensity,
                     targetGlow,
-                    6,
+                    9.0,
                     clampedDelta
                 );
                 m.beamMat.opacity = THREE.MathUtils.damp(
                     m.beamMat.opacity,
                     targetBeam,
-                    5.5,
+                    8.5,
                     clampedDelta
                 );
                 m.spotMat.opacity = THREE.MathUtils.damp(
                     m.spotMat.opacity,
                     targetSpot,
-                    5.5,
+                    8.5,
                     clampedDelta
                 );
                 m.crown.position.y =
@@ -712,60 +710,26 @@ export function mountTestimonials3DStage(container, options = {}) {
         moteInstanced.instanceMatrix.needsUpdate = true;
     };
 
-    const rawGl = isSoftwareGl ? renderer.getContext() : null;
-
-    const afterDraw = (cb) => {
-        if (isDisposed) return;
-        if (!isSoftwareGl || !rawGl || typeof rawGl.fenceSync !== "function") {
-            rafId = requestAnimationFrame(cb);
-            return;
-        }
-        const sync = rawGl.fenceSync(rawGl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-        if (!sync) {
-            rafId = requestAnimationFrame(cb);
-            return;
-        }
-        activeSync = sync;
-        rawGl.flush();
-        const deadline = performance.now() + 80;
-        const poll = () => {
-            if (isDisposed) {
-                rawGl.deleteSync(sync);
-                activeSync = null;
-                return;
-            }
-            const status = rawGl.getSyncParameter(sync, rawGl.SYNC_STATUS);
-            if (status === rawGl.SIGNALED || performance.now() >= deadline) {
-                rawGl.deleteSync(sync);
-                activeSync = null;
-                rafId = requestAnimationFrame(cb);
-            } else {
-                syncTimerId = window.setTimeout(poll, 4);
-            }
-        };
-        syncTimerId = window.setTimeout(poll, 0);
-    };
-
     const renderFrame = () => {
         if (isDisposed) return;
         renderer.render(scene, camera);
     };
 
     const tick = (now) => {
-        if (isDisposed || !isVisible || state.reducedMotion) return;
+        if (isDisposed || !isVisible || state.reducedMotion) {
+            rafId = 0;
+            return;
+        }
         const deltaSec = (now - lastTime) / 1000;
         lastTime = now;
         elapsed += Math.min(deltaSec, 0.05);
         applyScenePose(elapsed, deltaSec);
         renderFrame();
-        afterDraw(tick);
+        rafId = requestAnimationFrame(tick);
     };
 
     applyScenePose(0, 0.016);
     renderFrame();
-    if (!state.reducedMotion) {
-        rafId = requestAnimationFrame(tick);
-    }
 
     const resizeObserver = new ResizeObserver((entries) => {
         if (isDisposed) return;
@@ -773,7 +737,7 @@ export function mountTestimonials3DStage(container, options = {}) {
         if (!entry) return;
         const { width, height } = entry.contentRect;
         if (width <= 0 || height <= 0) return;
-        renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+        renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 1.5));
         renderer.setSize(width, height, false);
         updateResponsivePlacement(width, height);
         renderFrame();
@@ -788,12 +752,15 @@ export function mountTestimonials3DStage(container, options = {}) {
             if (nowVisible && !isVisible) {
                 isVisible = true;
                 lastTime = performance.now();
-                if (!state.reducedMotion && !isDisposed) {
+                if (!state.reducedMotion && !isDisposed && !rafId) {
                     rafId = requestAnimationFrame(tick);
                 }
             } else if (!nowVisible) {
                 isVisible = false;
-                cancelAnimationFrame(rafId);
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = 0;
+                }
             }
         },
         { threshold: 0.02 }
@@ -802,8 +769,10 @@ export function mountTestimonials3DStage(container, options = {}) {
 
     const handleContextLost = (e) => {
         e.preventDefault();
-        cancelAnimationFrame(rafId);
-        window.clearTimeout(syncTimerId);
+        if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+        }
         options.onUnavailable?.();
     };
 
@@ -841,11 +810,9 @@ export function mountTestimonials3DStage(container, options = {}) {
         },
         destroy() {
             isDisposed = true;
-            cancelAnimationFrame(rafId);
-            window.clearTimeout(syncTimerId);
-            if (activeSync && rawGl) {
-                rawGl.deleteSync(activeSync);
-                activeSync = null;
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = 0;
             }
             resizeObserver.disconnect();
             intersectionObserver.disconnect();

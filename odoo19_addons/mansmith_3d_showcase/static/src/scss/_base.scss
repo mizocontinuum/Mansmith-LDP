@@ -25,14 +25,14 @@
 .o_mansmith_showcase_root .ms-section-pad {
     position: relative;
     z-index: 10;
-    padding-top: 4rem;
-    padding-bottom: 4rem;
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
 }
 
 @media (min-width: 1024px) {
     .o_mansmith_showcase_root .ms-section-pad {
-        padding-top: 6rem;
-        padding-bottom: 6rem;
+        padding-top: 4.25rem;
+        padding-bottom: 4.25rem;
     }
 }
 
@@ -69,7 +69,7 @@
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #e8c74e;
+    color: #f0cb4b;
 }
 
 .o_mansmith_showcase_root .ms-eyebrow.is-xs {
@@ -84,17 +84,17 @@
 }
 
 .o_mansmith_showcase_root .ms-title {
-    margin: 0.5rem 0 0;
+    margin: 0.4rem 0 0;
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: clamp(1.85rem, 3vw, 2.35rem);
+    font-size: clamp(1.65rem, 2.5vw, 2.15rem);
     font-weight: 700;
     line-height: 1.12;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.028em;
     color: #ffffff;
 }
 
 .o_mansmith_showcase_root .ms-lead {
-    margin: 0.65rem 0 0;
+    margin: 0.7rem 0 0;
     max-width: 42rem;
     font-size: 0.9375rem;
     line-height: 1.65;
@@ -130,7 +130,7 @@
     height: 6px;
     flex-shrink: 0;
     transform: rotate(45deg);
-    background-color: #e8c74e;
+    background-color: #f0cb4b;
 }
 
 .o_mansmith_showcase_root .ms-img-cover {
@@ -176,11 +176,11 @@
     justify-content: center;
     gap: 0.5rem;
     min-height: 44px;
-    padding: 0.65rem 1.4rem;
-    border-radius: 0.75rem;
-    border: 0;
-    background-color: #e8c74e;
-    color: #07080f;
+    padding: 0.65rem 1.45rem;
+    border-radius: 0.625rem;
+    border: 1px solid rgba(255, 240, 178, 0.35);
+    background: linear-gradient(180deg, #f6ce40 0%, #e4b622 100%);
+    color: #070b1e;
     font-family: "DM Sans", sans-serif;
     font-size: 0.875rem;
     font-weight: 700;
@@ -188,15 +188,27 @@
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
-    box-shadow: 0 0 32px -6px rgba(232, 199, 78, 0.5);
-    transition: background-color 0.15s ease, transform 0.15s ease;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 10px 26px -8px rgba(244, 196, 36, 0.48);
+    transition:
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .o_mansmith_showcase_root .ms-btn-gold:hover {
-    background-color: #f6e3a0;
-    color: #07080f;
+    filter: brightness(1.06);
+    color: #070b1e;
     text-decoration: none;
-    transform: scale(1.02);
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 14px 32px -6px rgba(244, 196, 36, 0.6);
+}
+
+.o_mansmith_showcase_root .ms-btn-gold:active {
+    transform: translateY(0);
 }
 
 .o_mansmith_showcase_root .ms-btn-gold:disabled {
@@ -212,7 +224,7 @@
     left: 0;
     width: 4rem;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.52), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
     animation: ms-gold-sheen 5.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
@@ -220,7 +232,7 @@
     min-height: 36px;
     padding: 0.45rem 0.9rem;
     font-size: 0.75rem;
-    border-radius: 0.55rem;
+    border-radius: 0.5rem;
 }
 
 .o_mansmith_showcase_root .ms-btn-gold.is-full {
@@ -242,28 +254,32 @@
     gap: 0.5rem;
     min-height: 44px;
     padding: 0.65rem 1.25rem;
-    border-radius: 0.75rem;
-    border: 1px solid #e8c74e;
-    background-color: rgba(232, 199, 78, 0.12);
-    color: #f6e3a0;
+    border-radius: 0.625rem;
+    border: 1px solid rgba(244, 196, 36, 0.75);
+    background-color: rgba(244, 196, 36, 0.12);
+    color: #fbf0c4;
     font-size: 0.875rem;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .o_mansmith_showcase_root .ms-btn-gold-outline:hover {
-    background-color: #e8c74e;
-    color: #07080f;
+    background-color: #f4c424;
+    color: #070b1e;
+    transform: translateY(-1px);
 }
 
 .o_mansmith_showcase_root .ms-btn-gold-outline.is-sm {
     min-height: 36px;
     padding: 0.45rem 0.9rem;
     font-size: 0.75rem;
-    border-radius: 0.55rem;
+    border-radius: 0.5rem;
 }
 
 .o_mansmith_showcase_root .ms-btn-gold-ghost {
@@ -273,21 +289,26 @@
     gap: 0.5rem;
     min-height: 42px;
     padding: 0.5rem 1rem;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(232, 199, 78, 0.45);
-    background-color: #151a2e;
-    color: #f6e3a0;
+    border-radius: 0.625rem;
+    border: 1px solid rgba(244, 196, 36, 0.42);
+    background-color: #131b3a;
+    color: #fbf0c4;
     font-size: 0.875rem;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .o_mansmith_showcase_root .ms-btn-gold-ghost:hover {
-    background-color: #e8c74e;
-    border-color: #e8c74e;
-    color: #07080f;
+    background-color: #f4c424;
+    border-color: #f4c424;
+    color: #070b1e;
+    transform: translateY(-1px);
 }
 
 .o_mansmith_showcase_root .ms-btn-gold-ghost.is-full {
@@ -301,9 +322,9 @@
     gap: 0.5rem;
     min-height: 44px;
     padding: 0.65rem 1.15rem;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background-color: #121629;
+    border-radius: 0.625rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: #101733;
     color: #e2e8f0;
     font-size: 0.875rem;
     font-weight: 600;
@@ -311,20 +332,27 @@
     cursor: pointer;
     white-space: nowrap;
     flex-shrink: 0;
-    transition: border-color 0.15s ease, color 0.15s ease;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition:
+        border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .o_mansmith_showcase_root .ms-btn-outline:hover {
-    border-color: rgba(232, 199, 78, 0.55);
-    color: #f6e3a0;
+    border-color: rgba(244, 196, 36, 0.55);
+    background-color: #161f42;
+    color: #fbf0c4;
     text-decoration: none;
+    transform: translateY(-1px);
 }
 
 .o_mansmith_showcase_root .ms-btn-outline.is-sm {
     min-height: 36px;
     padding: 0.45rem 0.85rem;
     font-size: 0.75rem;
-    border-radius: 0.55rem;
+    border-radius: 0.5rem;
 }
 
 .o_mansmith_showcase_root .ms-btn-outline.is-full {
@@ -341,18 +369,23 @@
     justify-content: center;
     width: 44px;
     height: 44px;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background-color: #0d1120;
-    color: #e8c74e;
+    border-radius: 0.625rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: #0d132b;
+    color: #f0cb4b;
     cursor: pointer;
     flex-shrink: 0;
-    transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+    transition:
+        border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.18s ease,
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .o_mansmith_showcase_root .ms-arrow-btn:hover:not(:disabled) {
-    border-color: #e8c74e;
-    background-color: #171d36;
+    border-color: #f4c424;
+    background-color: #161f42;
+    transform: translateY(-1px);
 }
 
 .o_mansmith_showcase_root .ms-arrow-btn:disabled {
@@ -378,5 +411,5 @@
 .o_mansmith_showcase_root .ms-gold-rim-top {
     height: 4px;
     width: 100%;
-    background: linear-gradient(90deg, #b8871d, #e8c74e, #c99b2b);
+    background: linear-gradient(90deg, #b8871d, #f4c424, #d99f12);
 }

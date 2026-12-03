@@ -5,6 +5,52 @@ import { registry } from "@web/core/registry";
 import { FEATURED_EVENTS, formatPhp } from "../../data/mansmith_catalog";
 import { mansmithStore } from "../../services/mansmith_store_service";
 
+const CUSTOM_BANNERS_STORAGE_KEY = "mansmith_custom_banners_v1";
+
+function loadStoredBanners() {
+    try {
+        const raw = window.localStorage.getItem(CUSTOM_BANNERS_STORAGE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === "object" ? parsed : {};
+    } catch {
+        return {};
+    }
+}
+
+function persistStoredBanners(banners) {
+    try {
+        window.localStorage.setItem(
+            CUSTOM_BANNERS_STORAGE_KEY,
+            JSON.stringify(banners)
+        );
+    } catch {
+        // Ignore quota errors; custom banner stays active in session state
+    }
+}
+
+function formatAspectRatio(width, height) {
+    if (!width || !height) return "";
+    const ratio = width / height;
+    const presets = [
+        [21 / 9, "21:9"],
+        [16 / 9, "16:9"],
+        [16 / 10, "16:10"],
+        [3 / 2, "3:2"],
+        [4 / 3, "4:3"],
+        [1, "1:1"],
+        [4 / 5, "4:5"],
+        [3 / 4, "3:4"],
+        [9 / 16, "9:16"],
+    ];
+    for (const [target, label] of presets) {
+        if (Math.abs(ratio - target) <= 0.06) {
+            return label;
+        }
+    }
+    return ratio >= 1 ? `${ratio.toFixed(1)}:1` : `1:${(1 / ratio).toFixed(1)}`;
+}
+
 function getRelativeTiming(eventDateISO, fallbackDate) {
     if (!eventDateISO) return fallbackDate;
     const [year, month, day] = eventDateISO.split("-").map(Number);
@@ -27,6 +73,12 @@ export class FeaturedEvents extends Component {
         this.events = FEATURED_EVENTS;
         this.state = useState({
             activeIndex: 0,
+            customBanners: loadStoredBanners(),
+            fitModeById: {},
+            mediaMetaById: {},
+            failedImages: {},
+            isDraggingBanner: false,
+            uploadFeedback: "",
         });
     }
 
@@ -41,8 +93,71 @@ export class FeaturedEvents extends Component {
         );
     }
 
+    get activeImageSrc() {
+        return (
+            this.state.customBanners[this.activeEvent.id] ||
+            this.activeEvent.image
+        );
+    }
+
+    get hasCustomBanner() {
+        return Boolean(this.state.customBanners[this.activeEvent.id]);
+    }
+
+    get isDefaultPoster() {
+        return (
+            !this.hasCustomBanner &&
+            this.activeEvent.id === "prosperity-forum-2026"
+        );
+    }
+
+    get activeMediaMeta() {
+        return this.state.mediaMetaById[this.activeEvent.id] || null;
+    }
+
+    get isBannerFitMode() {
+        const explicit = this.state.fitModeById[this.activeEvent.id];
+        if (explicit === "fit") return true;
+        if (explicit === "fill") return false;
+        if (this.hasCustomBanner || this.isDefaultPoster) return true;
+        return this.activeMediaMeta?.orientation === "portrait";
+    }
+
     get isPosterGraphic() {
-        return this.activeEvent.id === "prosperity-forum-2026";
+        return this.isBannerFitMode;
+    }
+
+    get hasImageError() {
+        return Boolean(this.state.failedImages[this.activeEvent.id]);
+    }
+
+    get mediaFigureClass() {
+        const classes = ["ms-featured-media"];
+        classes.push(this.isBannerFitMode ? "is-fit" : "is-fill");
+        if (this.activeMediaMeta?.orientation) {
+            classes.push(`is-${this.activeMediaMeta.orientation}`);
+        }
+        if (this.hasCustomBanner) classes.push("is-custom");
+        if (this.state.isDraggingBanner) classes.push("is-dragging");
+        if (this.hasImageError) classes.push("is-fallback");
+        return classes.join(" ");
+    }
+
+    get mediaImageClass() {
+        return this.isBannerFitMode
+            ? "ms-featured-img is-fit-img"
+            : "ms-featured-img is-fill-img";
+    }
+
+    get activeBannerKey() {
+        return `${this.activeEvent.id}:${this.hasCustomBanner ? "custom" : "default"}:${this.activeImageSrc.length}`;
+    }
+
+    get captionMetaLabel() {
+        if (this.activeMediaMeta?.ratioLabel) {
+            return `${this.activeMediaMeta.ratioLabel} · ${this.activeEvent.formatLabel}`;
+        }
+        return this.activeEvent.formatLabel;
     }
 
     get qtyInBag() {
@@ -60,6 +175,14 @@ export class FeaturedEvents extends Component {
         return this.qtyInBag > 0
             ? `Add Seat (${this.qtyInBag}) · ${fee}`
             : `Reserve Seat · ${fee}`;
+    }
+
+    getEventImage(ev) {
+        return this.state.customBanners[ev.id] || ev.image;
+    }
+
+    hasEventCustomBanner(ev) {
+        return Boolean(this.state.customBanners[ev.id]);
     }
 
     getInitials(name) {
@@ -82,14 +205,133 @@ export class FeaturedEvents extends Component {
     onPrev() {
         const len = this.events.length;
         this.state.activeIndex = (this.state.activeIndex - 1 + len) % len;
+        this.state.uploadFeedback = "";
     }
 
     onNext() {
         this.state.activeIndex = (this.state.activeIndex + 1) % this.events.length;
+        this.state.uploadFeedback = "";
     }
 
     onSelectSlide(idx) {
         this.state.activeIndex = idx;
+        this.state.uploadFeedback = "";
+    }
+
+    onBannerDragOver(ev) {
+        ev.preventDefault();
+        if (!this.state.isDraggingBanner) {
+            this.state.isDraggingBanner = true;
+        }
+    }
+
+    onBannerDragLeave(ev) {
+        if (!ev.currentTarget?.contains(ev.relatedTarget)) {
+            this.state.isDraggingBanner = false;
+        }
+    }
+
+    onBannerDrop(ev) {
+        ev.preventDefault();
+        this.state.isDraggingBanner = false;
+        const file = ev.dataTransfer?.files?.[0];
+        if (file) {
+            this.applyBannerFile(file);
+        }
+    }
+
+    applyBannerFile(file) {
+        if (!file.type || !file.type.startsWith("image/")) {
+            this.state.uploadFeedback = "Please choose a PNG, JPG, or WebP image file.";
+            return;
+        }
+        const targetId = this.activeEvent.id;
+        const reader = new FileReader();
+        reader.onload = () => {
+            const dataUrl = typeof reader.result === "string" ? reader.result : "";
+            if (!dataUrl) {
+                this.state.uploadFeedback = "Unable to read the selected image file.";
+                return;
+            }
+            const nextBanners = {
+                ...this.state.customBanners,
+                [targetId]: dataUrl,
+            };
+            this.state.customBanners = nextBanners;
+            this.state.failedImages = {
+                ...this.state.failedImages,
+                [targetId]: false,
+            };
+            this.state.fitModeById = {
+                ...this.state.fitModeById,
+                [targetId]: "fit",
+            };
+            this.state.uploadFeedback = "";
+            persistStoredBanners(nextBanners);
+        };
+        reader.onerror = () => {
+            this.state.uploadFeedback = "Could not load that image file.";
+        };
+        reader.readAsDataURL(file);
+    }
+
+    onToggleFitMode() {
+        const id = this.activeEvent.id;
+        this.state.fitModeById = {
+            ...this.state.fitModeById,
+            [id]: this.isBannerFitMode ? "fill" : "fit",
+        };
+    }
+
+    onResetBanner() {
+        const id = this.activeEvent.id;
+        const nextBanners = { ...this.state.customBanners };
+        delete nextBanners[id];
+        this.state.customBanners = nextBanners;
+
+        const nextFit = { ...this.state.fitModeById };
+        delete nextFit[id];
+        this.state.fitModeById = nextFit;
+
+        this.state.failedImages = {
+            ...this.state.failedImages,
+            [id]: false,
+        };
+        this.state.uploadFeedback = "";
+        persistStoredBanners(nextBanners);
+    }
+
+    onImageLoad(ev) {
+        const img = ev.target;
+        if (!img?.naturalWidth || !img?.naturalHeight) return;
+        const id = this.activeEvent.id;
+        const width = img.naturalWidth;
+        const height = img.naturalHeight;
+        const ratio = width / height;
+        let orientation = "landscape";
+        if (ratio < 0.92) {
+            orientation = "portrait";
+        } else if (ratio <= 1.15) {
+            orientation = "square";
+        }
+        this.state.mediaMetaById = {
+            ...this.state.mediaMetaById,
+            [id]: {
+                width,
+                height,
+                ratioLabel: formatAspectRatio(width, height),
+                orientation,
+            },
+        };
+    }
+
+    onImageError() {
+        const id = this.activeEvent && this.activeEvent.id;
+        if (!id || this.state.failedImages[id]) return;
+        this.state.failedImages = {
+            ...this.state.failedImages,
+            [id]: true,
+        };
     }
 
     onReserveSeat() {

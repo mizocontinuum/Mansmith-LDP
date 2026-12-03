@@ -179,6 +179,7 @@
                         <a href="#courses">Courses Offered</a>
                         <a href="#training-group">Training Group</a>
                         <a href="#publications">Publications</a>
+                        <a href="#partners">Partners</a>
                         <button type="button" t-on-click="onOpenPrivacy">Privacy policy</button>
                     </div>
                 </div>

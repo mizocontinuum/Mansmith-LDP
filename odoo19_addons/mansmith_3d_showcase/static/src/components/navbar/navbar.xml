@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-name="mansmith_3d_showcase.Navbar">
-        <div class="o_mansmith_showcase_root">
-            <header t-ref="headerRoot" class="ms-navbar">
+        <div t-ref="navbarRoot" class="o_mansmith_showcase_root ms-navbar-shell">
+            <!-- Top Utility & Brand Row (scrolls out on desktop; sticks on mobile) -->
+            <div t-if="state.isMobileStuck" class="ms-mobile-spacer" t-att-style="mobileSpacerStyle"/>
+            <div t-ref="topBandRef" t-att-class="state.isMobileStuck ? 'ms-navbar-top-band is-mobile-stuck' : 'ms-navbar-top-band'">
                 <div class="ms-container">
-                    <!-- Top Utility & Brand Row -->
                     <div class="ms-navbar-top">
                         <!-- Left: Social channels (Desktop) -->
                         <div class="ms-navbar-social">
@@ -146,33 +147,52 @@
                         </div>
                     </div>
 
-                    <!-- Desktop Nav Row -->
+                    <!-- Clean Hairline Rule (Desktop, initial unscrolled header) -->
+                    <div aria-hidden="true" class="ms-navbar-divider-wrap ms-divider-unscrolled">
+                        <span class="ms-navbar-divider-line"/>
+                    </div>
+                </div>
+
+                <!-- Mobile Navigation Drawer -->
+                <div t-if="state.mobileMenuOpen" class="ms-mobile-drawer">
+                    <nav aria-label="Mobile navigation" class="ms-mobile-nav-grid">
+                        <t t-foreach="navItems" t-as="item" t-key="item.key">
+                            <button
+                                type="button"
+                                t-on-click="() => this.onNavClick(item)"
+                                t-att-class="getMobileNavItemClass(item)"
+                                t-esc="item.label"
+                            />
+                        </t>
+                    </nav>
+                    <div class="ms-mobile-phones ms-tabular">
+                        <a href="tel:+639176271888">0917 627 1888 (Globe)</a>
+                        <a href="tel:+639188116888">0918 811 6888 (Smart)</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sticky Desktop Navigation Bar (compact bar with top hairline + gold caret when scrolled) -->
+            <div t-if="state.isScrolled" class="ms-navbar-spacer" t-att-style="spacerStyle"/>
+            <header t-ref="headerRoot" t-att-class="state.isScrolled ? 'ms-navbar is-scrolled' : 'ms-navbar'">
+                <div class="ms-container">
+                    <!-- Hairline Rule with Centered Gold Triangle Pointer (Desktop, scrolled sticky state) -->
+                    <div aria-hidden="true" class="ms-navbar-divider-wrap ms-divider-scrolled">
+                        <span class="ms-navbar-divider-line"/>
+                        <span class="ms-navbar-divider-caret"/>
+                    </div>
+
                     <div class="ms-navbar-nav-row">
                         <nav aria-label="Main navigation" class="ms-nav-links">
                             <t t-foreach="navItems" t-as="item" t-key="item.key">
                                 <button
                                     type="button"
-                                    t-on-click="() => this.navigateTo(item.key, item.targetId)"
+                                    t-on-click="() => this.onNavClick(item)"
                                     t-att-aria-current="state.activeNav === item.key ? 'page' : undefined"
-                                    t-att-class="state.activeNav === item.key ? 'ms-nav-item is-active' : 'ms-nav-item'"
+                                    t-att-class="getNavItemClass(item)"
                                     t-esc="item.label"
                                 />
                             </t>
-
-                            <span aria-hidden="true" class="ms-nav-divider"/>
-
-                            <button
-                                type="button"
-                                t-on-click="onOpenSearch"
-                                aria-label="Search seminars, conferences, awards, and divisions"
-                                class="ms-search-trigger"
-                            >
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <circle cx="11" cy="11" r="8"/>
-                                    <path d="m21 21-4.3-4.3"/>
-                                </svg>
-                                <kbd class="ms-kbd">⌘K</kbd>
-                            </button>
 
                             <button
                                 type="button"
@@ -180,10 +200,8 @@
                                 t-att-aria-label="'Order bag, ' + store.bagCount + ' items'"
                                 class="ms-cart-trigger"
                             >
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <circle cx="8" cy="21" r="1"/>
-                                    <circle cx="19" cy="21" r="1"/>
-                                    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.17 14.75l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7.42c-.14 0-.25-.11-.25-.25z"/>
                                 </svg>
                                 <span t-if="store.bagCount &gt; 0" class="ms-bag-badge ms-tabular" t-esc="store.bagCount"/>
                             </button>
@@ -197,43 +215,24 @@
                         </nav>
                     </div>
                 </div>
-
-                <!-- Mobile Navigation Drawer -->
-                <div t-if="state.mobileMenuOpen" class="ms-mobile-drawer">
-                    <nav aria-label="Mobile navigation" class="ms-mobile-nav-grid">
-                        <t t-foreach="navItems" t-as="item" t-key="item.key">
-                            <button
-                                type="button"
-                                t-on-click="() => this.navigateTo(item.key, item.targetId)"
-                                t-att-class="state.activeNav === item.key ? 'ms-mobile-nav-item is-active' : 'ms-mobile-nav-item'"
-                                t-esc="item.label"
-                            />
-                        </t>
-                        <button
-                            type="button"
-                            t-on-click="onOpenPrivacy"
-                            class="ms-mobile-nav-item is-muted"
-                        >
-                            Privacy Policy
-                        </button>
-                    </nav>
-                    <div class="ms-mobile-phones ms-tabular">
-                        <a href="tel:+639176271888">0917 627 1888 (Globe)</a>
-                        <a href="tel:+639188116888">0918 811 6888 (Smart)</a>
-                    </div>
-                </div>
             </header>
 
-            <!-- Announcement Banner -->
-            <div t-if="state.bannerVisible" role="region" aria-label="2026 Seminars Announcement" class="ms-announcement-bar">
-                <div class="ms-announcement-inner">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M8 2v4"/>
-                        <path d="M16 2v4"/>
-                        <rect width="18" height="18" x="3" y="4" rx="2"/>
-                        <path d="M3 10h18"/>
-                    </svg>
-                    <span>Seminars you don’t want to miss in 2026</span>
+            <!-- Announcement Banner (Collapsible Hide / Show) -->
+            <div
+                role="region"
+                aria-label="2026 Seminars Announcement"
+                t-att-class="state.bannerVisible ? 'ms-announcement-bar is-open' : 'ms-announcement-bar is-collapsed'"
+            >
+                <div t-if="state.bannerVisible" class="ms-announcement-inner">
+                    <span class="ms-announcement-badge" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M8 2v4"/>
+                            <path d="M16 2v4"/>
+                            <rect width="18" height="18" x="3" y="4" rx="2"/>
+                            <path d="M3 10h18"/>
+                        </svg>
+                    </span>
+                    <span class="ms-announcement-text">Seminars you don’t want to miss in 2026</span>
                     <span aria-hidden="true" class="ms-dot">·</span>
                     <button
                         type="button"
@@ -241,21 +240,44 @@
                         class="ms-announcement-cta"
                     >
                         <span>View featured events</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M5 12h14"/>
                             <path d="m12 5 7 7-7 7"/>
                         </svg>
                     </button>
                 </div>
                 <button
+                    t-if="state.bannerVisible"
                     type="button"
-                    t-on-click="onDismissBanner"
-                    aria-label="Dismiss announcement"
+                    t-on-click="onToggleBanner"
+                    aria-expanded="true"
+                    aria-label="Hide 2026 seminars announcement"
+                    title="Hide announcement"
                     class="ms-announcement-close"
                 >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M18 6 6 18"/>
-                        <path d="m6 6 12 12"/>
+                    <span class="ms-announcement-toggle-label">Hide</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m18 15-6-6-6 6"/>
+                    </svg>
+                </button>
+                <button
+                    t-else=""
+                    type="button"
+                    t-on-click="onToggleBanner"
+                    aria-expanded="false"
+                    aria-label="Show 2026 seminars announcement"
+                    title="Show announcement"
+                    class="ms-announcement-close is-restore"
+                >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ms-restore-icon" aria-hidden="true">
+                        <path d="M8 2v4"/>
+                        <path d="M16 2v4"/>
+                        <rect width="18" height="18" x="3" y="4" rx="2"/>
+                        <path d="M3 10h18"/>
+                    </svg>
+                    <span class="ms-announcement-toggle-label">2026 Seminars · Show</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"/>
                     </svg>
                 </button>
             </div>

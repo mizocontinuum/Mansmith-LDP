@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mansmith_3d_showcase.PartnersShowcase">
+        <section
+            id="partners"
+            aria-labelledby="partners-heading"
+            class="o_mansmith_showcase_root ms-partners-section"
+        >
+            <div aria-hidden="true" class="ms-grid-bg"/>
+            <div aria-hidden="true" class="ms-partners-aura"/>
+
+            <div class="ms-container ms-section-pad">
+                <!-- Editorial Header + Tier Filter Segmented Tabs -->
+                <div class="ms-ca-header">
+                    <div>
+                        <p class="ms-eyebrow">Strategic Alliances · Official Ecosystem</p>
+                        <h2 id="partners-heading" class="ms-title ms-partners-title">
+                            Yearlong, Institutional &amp; Media Partners
+                        </h2>
+                        <p class="ms-lead">
+                            Trusted Philippine enterprises, commercial institutions, and national
+                            newsrooms collaborating with Mansmith to advance marketing and leadership
+                            excellence.
+                        </p>
+                    </div>
+
+                    <div role="tablist" aria-label="Filter official Mansmith partners by tier" class="ms-filter-tabs">
+                        <t t-foreach="filterOptions" t-as="option" t-key="option.id">
+                            <button
+                                type="button"
+                                role="tab"
+                                t-att-aria-selected="state.activeTier === option.id ? 'true' : 'false'"
+                                t-on-click="() => this.onSelectFilter(option.id)"
+                                t-att-class="state.activeTier === option.id ? 'ms-filter-tab is-active' : 'ms-filter-tab'"
+                                t-esc="getFilterLabel(option)"
+                            />
+                        </t>
+                    </div>
+                </div>
+
+                <!-- All Tiers Structured Gallery -->
+                <t t-if="showAllTiers">
+                    <!-- Tier 1: Yearlong Platinum Partners (2 rows x 4 columns on desktop) -->
+                    <div class="ms-partners-tier-block">
+                        <div class="ms-partners-tier-head">
+                            <h3 class="ms-partners-tier-title">Yearlong Platinum Partners</h3>
+                        </div>
+
+                        <div class="ms-partners-grid is-cols-4">
+                            <t t-foreach="platinumPartners" t-as="partner" t-key="partner.id">
+                                <button
+                                    type="button"
+                                    t-on-click="() => this.onSelectPartner(partner)"
+                                    t-att-aria-pressed="state.selectedPartnerId === partner.id ? 'true' : 'false'"
+                                    t-att-class="state.selectedPartnerId === partner.id ? 'ms-partner-card is-platinum is-selected' : 'ms-partner-card is-platinum'"
+                                >
+                                    <div aria-hidden="true" class="ms-partner-card-rim"/>
+                                    <div class="ms-partner-plinth">
+                                        <t t-if="!state.imageFailed">
+                                            <div class="ms-partner-crop" t-att-style="getCropFrameStyle(partner)">
+                                                <img
+                                                    t-att-src="partnersImageUrl"
+                                                    t-att-alt="partner.name"
+                                                    referrerpolicy="no-referrer"
+                                                    t-on-error="onImageError"
+                                                    class="ms-partner-sprite"
+                                                    t-att-style="getSpriteImgStyle(partner)"
+                                                />
+                                            </div>
+                                        </t>
+                                        <t t-else="">
+                                            <span class="ms-partner-fallback-name" t-esc="partner.name"/>
+                                        </t>
+                                    </div>
+                                    <div class="ms-partner-meta">
+                                        <span class="ms-partner-name" t-esc="partner.name"/>
+                                        <span class="ms-partner-sector" t-esc="partner.sector"/>
+                                    </div>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Tier 2 + Tier 3 Balanced Dual Split -->
+                    <div class="ms-partners-dual-split">
+                        <!-- Institutional Partners -->
+                        <div class="ms-partners-subpanel">
+                            <div class="ms-partners-tier-head is-compact">
+                                <h3 class="ms-partners-tier-title">Institutional Partners</h3>
+                            </div>
+
+                            <div class="ms-partners-grid is-cols-2">
+                                <t t-foreach="institutionalPartners" t-as="partner" t-key="partner.id">
+                                    <button
+                                        type="button"
+                                        t-on-click="() => this.onSelectPartner(partner)"
+                                        t-att-aria-pressed="state.selectedPartnerId === partner.id ? 'true' : 'false'"
+                                        t-att-class="state.selectedPartnerId === partner.id ? 'ms-partner-card is-selected' : 'ms-partner-card'"
+                                    >
+                                        <div aria-hidden="true" class="ms-partner-card-rim"/>
+                                        <div class="ms-partner-plinth">
+                                            <t t-if="!state.imageFailed">
+                                                <div class="ms-partner-crop" t-att-style="getCropFrameStyle(partner)">
+                                                    <img
+                                                        t-att-src="partnersImageUrl"
+                                                        t-att-alt="partner.name"
+                                                        referrerpolicy="no-referrer"
+                                                        t-on-error="onImageError"
+                                                        class="ms-partner-sprite"
+                                                        t-att-style="getSpriteImgStyle(partner)"
+                                                    />
+                                                </div>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="ms-partner-fallback-name" t-esc="partner.name"/>
+                                            </t>
+                                        </div>
+                                        <div class="ms-partner-meta">
+                                            <span class="ms-partner-name" t-esc="partner.name"/>
+                                            <span class="ms-partner-sector" t-esc="partner.sector"/>
+                                        </div>
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Print Media Partner -->
+                        <div class="ms-partners-subpanel">
+                            <div class="ms-partners-tier-head is-compact">
+                                <h3 class="ms-partners-tier-title">Print Media Partner</h3>
+                            </div>
+
+                            <div class="ms-partners-grid is-cols-2">
+                                <t t-foreach="mediaPartners" t-as="partner" t-key="partner.id">
+                                    <button
+                                        type="button"
+                                        t-on-click="() => this.onSelectPartner(partner)"
+                                        t-att-aria-pressed="state.selectedPartnerId === partner.id ? 'true' : 'false'"
+                                        t-att-class="state.selectedPartnerId === partner.id ? 'ms-partner-card is-selected' : 'ms-partner-card'"
+                                    >
+                                        <div aria-hidden="true" class="ms-partner-card-rim"/>
+                                        <div class="ms-partner-plinth">
+                                            <t t-if="!state.imageFailed">
+                                                <div class="ms-partner-crop" t-att-style="getCropFrameStyle(partner)">
+                                                    <img
+                                                        t-att-src="partnersImageUrl"
+                                                        t-att-alt="partner.name"
+                                                        referrerpolicy="no-referrer"
+                                                        t-on-error="onImageError"
+                                                        class="ms-partner-sprite"
+                                                        t-att-style="getSpriteImgStyle(partner)"
+                                                    />
+                                                </div>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="ms-partner-fallback-name" t-esc="partner.name"/>
+                                            </t>
+                                        </div>
+                                        <div class="ms-partner-meta">
+                                            <span class="ms-partner-name" t-esc="partner.name"/>
+                                            <span class="ms-partner-sector" t-esc="partner.sector"/>
+                                        </div>
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- Single Filtered Tier Focus View -->
+                <t t-else="">
+                    <div class="ms-partners-tier-block">
+                        <div class="ms-partners-tier-head">
+                            <div>
+                                <h3 class="ms-partners-tier-title" t-esc="singleTierMeta.label"/>
+                                <p class="ms-partners-tier-desc" t-esc="singleTierMeta.description"/>
+                            </div>
+                        </div>
+
+                        <div t-att-class="singleTierPartners.length &gt; 2 ? 'ms-partners-grid is-cols-4' : 'ms-partners-grid is-cols-2'">
+                            <t t-foreach="singleTierPartners" t-as="partner" t-key="partner.id">
+                                <button
+                                    type="button"
+                                    t-on-click="() => this.onSelectPartner(partner)"
+                                    t-att-aria-pressed="state.selectedPartnerId === partner.id ? 'true' : 'false'"
+                                    t-att-class="state.selectedPartnerId === partner.id ? 'ms-partner-card is-selected' : 'ms-partner-card'"
+                                >
+                                    <div aria-hidden="true" class="ms-partner-card-rim"/>
+                                    <div class="ms-partner-plinth">
+                                        <t t-if="!state.imageFailed">
+                                            <div class="ms-partner-crop" t-att-style="getCropFrameStyle(partner)">
+                                                <img
+                                                    t-att-src="partnersImageUrl"
+                                                    t-att-alt="partner.name"
+                                                    referrerpolicy="no-referrer"
+                                                    t-on-error="onImageError"
+                                                    class="ms-partner-sprite"
+                                                    t-att-style="getSpriteImgStyle(partner)"
+                                                />
+                                            </div>
+                                        </t>
+                                        <t t-else="">
+                                            <span class="ms-partner-fallback-name" t-esc="partner.name"/>
+                                        </t>
+                                    </div>
+                                    <div class="ms-partner-meta">
+                                        <span class="ms-partner-name" t-esc="partner.name"/>
+                                        <span class="ms-partner-sector" t-esc="partner.sector"/>
+                                    </div>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- Interactive Partner Spotlight & Sponsorship Action Bar -->
+                <div class="ms-partner-spotlight">
+                    <div class="ms-partner-spotlight-copy">
+                        <p class="ms-eyebrow is-xs ms-tabular">
+                            <t t-esc="activePartner.index"/> · <t t-esc="activePartner.tierLabel"/> · <t t-esc="activePartner.sector"/>
+                        </p>
+                        <h3 class="ms-partner-spotlight-name" t-esc="activePartner.name"/>
+                        <p class="ms-partner-spotlight-desc" t-esc="activePartner.roleNote"/>
+                    </div>
+
+                    <div class="ms-partner-spotlight-actions">
+                        <button
+                            type="button"
+                            t-on-click="() => this.onPartnerInquiryClick('Corporate Partnership &amp; Sponsorship')"
+                            class="ms-btn-gold"
+                        >
+                            <span>Become a Partner</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M5 12h14"/>
+                                <path d="m12 5 7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </t>
+</templates>

@@ -38,6 +38,11 @@
                 t-thumbnail="/mansmith_3d_showcase/static/src/img/wbuilder/s_publications.svg"
             />
             <t
+                t-snippet="mansmith_3d_showcase.s_mansmith_partners"
+                string="Mansmith Official Partners"
+                t-thumbnail="/mansmith_3d_showcase/static/src/img/wbuilder/s_partners.svg"
+            />
+            <t
                 t-snippet="mansmith_3d_showcase.s_mansmith_inquiries_footer"
                 string="Mansmith Inquiries &amp; Footer"
                 t-thumbnail="/mansmith_3d_showcase/static/src/img/wbuilder/s_inquiries_footer.svg"

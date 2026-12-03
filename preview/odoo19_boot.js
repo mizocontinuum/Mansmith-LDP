@@ -19,6 +19,7 @@ import courses3dXml from "../odoo19_addons/mansmith_3d_showcase/static/src/compo
 import practiceEventsXml from "../odoo19_addons/mansmith_3d_showcase/static/src/components/practice_events/practice_events.xml?raw";
 import trainingGroupXml from "../odoo19_addons/mansmith_3d_showcase/static/src/components/training_group/training_group.xml?raw";
 import publicationsShowcaseXml from "../odoo19_addons/mansmith_3d_showcase/static/src/components/publications_showcase/publications_showcase.xml?raw";
+import partnersShowcaseXml from "../odoo19_addons/mansmith_3d_showcase/static/src/components/partners_showcase/partners_showcase.xml?raw";
 import inquiriesFooterXml from "../odoo19_addons/mansmith_3d_showcase/static/src/components/inquiries_footer/inquiries_footer.xml?raw";
 import drawersModalsXml from "../odoo19_addons/mansmith_3d_showcase/static/src/components/drawers_modals/drawers_modals.xml?raw";
 import showcaseAppXml from "../odoo19_addons/mansmith_3d_showcase/static/src/components/showcase_app/showcase_app.xml?raw";
@@ -40,6 +41,7 @@ const combinedTemplates = `<templates xml:space="preserve">\n${[
     practiceEventsXml,
     trainingGroupXml,
     publicationsShowcaseXml,
+    partnersShowcaseXml,
     inquiriesFooterXml,
     drawersModalsXml,
     showcaseAppXml,

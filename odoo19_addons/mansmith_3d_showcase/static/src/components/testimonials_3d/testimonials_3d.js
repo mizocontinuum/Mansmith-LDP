@@ -3,22 +3,21 @@
 import { Component, onMounted, onWillUnmount, useRef, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { TESTIMONIALS_DATA } from "../../data/mansmith_catalog";
-import { mountTestimonials3DStage } from "../../stage3d/testimonials_rotunda_stage";
-
-const CAMERA_PRESETS = [
-    { id: "theater", label: "Stage" },
-    { id: "elevated", label: "Elevated" },
-    { id: "wide", label: "Wide" },
-];
+import { mansmithStore } from "../../services/mansmith_store_service";
 
 const QUICK_PATHWAYS = [
-    { label: "Featured Events", hint: "Calendar Spotlight", href: "#featured-events" },
-    { label: "Conferences", hint: "Annual Forums", href: "#conferences" },
-    { label: "Awards", hint: "5 Recognition Tracks", href: "#awards" },
-    { label: "Courses Offered", hint: "70+ Curricula", href: "#courses" },
-    { label: "Practice Tracks", hint: "6 Disciplines", href: "#practice-events" },
-    { label: "Training Group", hint: "5 Academies", href: "#training-group" },
+    { label: "Conferences", targetId: "conferences" },
+    { label: "Awards", targetId: "awards" },
+    { label: "Public Seminars", targetId: "practice-events" },
+    { label: "In-House", targetId: "training-group" },
+    { label: "Books", targetId: "publications" },
 ];
+
+const CRUISE_SPEED_PX_PER_SEC = 54;
+
+function damp(current, target, lambda, dt) {
+    return current + (target - current) * (1 - Math.exp(-lambda * dt));
+}
 
 export class Testimonials3D extends Component {
     static template = "mansmith_3d_showcase.Testimonials3D";
@@ -27,58 +26,105 @@ export class Testimonials3D extends Component {
     };
 
     setup() {
-        this.stageMountRef = useRef("stageMount");
-        this.sectionRootRef = useRef("sectionRoot");
-
         this.reducedMotion =
             typeof window !== "undefined" &&
             window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         this.state = useState({
             activeIndex: 0,
-            cameraPreset: "theater",
-            autoOrbit: false,
-            webglAvailable: true,
-            viewportTier: this._readViewportTier(),
-            tiltRx: 0,
-            tiltRy: 0,
-            sheenX: 50,
-            sheenY: 50,
         });
 
         this.testimonials = TESTIMONIALS_DATA;
-        this.cameraPresets = CAMERA_PRESETS;
         this.quickPathways = QUICK_PATHWAYS;
+        this.viewportRef = useRef("viewport");
+        this.trackRef = useRef("track");
 
-        this._stageController = null;
-        this._orbitTimer = null;
-        this._dragStartX = null;
-        this._isHovered = false;
-        this._onResizeBound = () => {
-            this.state.viewportTier = this._readViewportTier();
-        };
-
-        onMounted(() => {
-            window.addEventListener("resize", this._onResizeBound, { passive: true });
-            const mountEl = this.stageMountRef.el;
-            if (mountEl) {
-                this._stageController = mountTestimonials3DStage(mountEl, {
-                    activeIndex: this.state.activeIndex,
-                    count: this.testimonials.length,
-                    cameraPreset: this.state.cameraPreset,
-                    reducedMotion: this.reducedMotion,
-                    onUnavailable: () => {
-                        this.state.webglAvailable = false;
-                    },
+        this.trackItems = [];
+        for (let copy = 0; copy < 3; copy++) {
+            for (let i = 0; i < this.testimonials.length; i++) {
+                const item = this.testimonials[i];
+                this.trackItems.push({
+                    ...item,
+                    sourceIndex: i,
+                    trackKey: `${copy}-${item.id}`,
+                    isClone: copy !== 1,
                 });
             }
+        }
+
+        this._viewportWidth = 0;
+        this._cardWidth = 600;
+        this._stride = 624;
+        this._setWidth = this._stride * this.testimonials.length;
+        this._centerOffset0 = 0;
+
+        this._scrollPos = 0;
+        this._targetScrollPos = null;
+        this._currentSpeed = 0;
+        this._pauseUntil = 0;
+
+        this._isHovered = false;
+        this._isFocused = false;
+        this._isVisible = true;
+        this._isDragging = false;
+        this._dragStartX = 0;
+        this._dragStartScroll = 0;
+        this._suppressCardClick = false;
+
+        this._rafId = 0;
+        this._lastFrameTime = 0;
+        this._resizeObserver = null;
+        this._intersectionObserver = null;
+
+        onMounted(() => {
+            this._measureTrack(true);
+            this._applyTrackTransform();
+
+            const viewport = this.viewportRef.el;
+            if (viewport && typeof ResizeObserver !== "undefined") {
+                this._resizeObserver = new ResizeObserver(() => {
+                    const prevIdx = this.state.activeIndex;
+                    const wasTargeting = this._targetScrollPos !== null;
+                    this._measureTrack(false);
+                    if (this.reducedMotion || wasTargeting) {
+                        this._scrollPos = prevIdx * this._stride;
+                        this._targetScrollPos = null;
+                    }
+                    this._applyTrackTransform();
+                });
+                this._resizeObserver.observe(viewport);
+            }
+
+            if (viewport && typeof IntersectionObserver !== "undefined") {
+                this._intersectionObserver = new IntersectionObserver(
+                    (entries) => {
+                        const entry = entries[0];
+                        if (!entry) return;
+                        this._isVisible = entry.isIntersecting;
+                        if (this._isVisible) {
+                            this._ensureLoopRunning();
+                        } else {
+                            this._stopLoop();
+                        }
+                    },
+                    { threshold: 0.02 }
+                );
+                this._intersectionObserver.observe(viewport);
+            }
+
+            this._ensureLoopRunning();
         });
 
         onWillUnmount(() => {
-            window.removeEventListener("resize", this._onResizeBound);
-            this._clearOrbitTimer();
-            this._stageController?.destroy();
-            this._stageController = null;
+            this._stopLoop();
+            if (this._resizeObserver) {
+                this._resizeObserver.disconnect();
+                this._resizeObserver = null;
+            }
+            if (this._intersectionObserver) {
+                this._intersectionObserver.disconnect();
+                this._intersectionObserver = null;
+            }
         });
     }
 
@@ -92,162 +138,188 @@ export class Testimonials3D extends Component {
         ).padStart(2, "0")}`;
     }
 
-    _readViewportTier() {
-        if (typeof window === "undefined") return "lg";
-        if (window.innerWidth >= 1024) return "lg";
-        if (window.innerWidth >= 768) return "md";
-        return "sm";
+    getInitials(name) {
+        return String(name || "")
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((part) => (part[0] ? part[0].toUpperCase() : ""))
+            .join("");
     }
 
-    _syncOrbitTimer() {
-        this._clearOrbitTimer();
-        if (!this.state.autoOrbit || this._isHovered || this.reducedMotion) return;
-        this._orbitTimer = window.setInterval(() => {
-            this._setIndex((this.state.activeIndex + 1) % this.testimonials.length);
-        }, 5200);
-    }
+    _measureTrack(resetScroll) {
+        const viewport = this.viewportRef.el;
+        const track = this.trackRef.el;
+        if (!viewport || !track) return;
 
-    _clearOrbitTimer() {
-        if (this._orbitTimer) {
-            window.clearInterval(this._orbitTimer);
-            this._orbitTimer = null;
+        const cards = track.children;
+        const count = this.testimonials.length;
+        const firstCard = cards[0];
+        const secondCard = cards[1];
+        if (!firstCard) return;
+
+        this._viewportWidth = viewport.clientWidth;
+        this._cardWidth = firstCard.offsetWidth || 600;
+        this._stride = secondCard
+            ? Math.max(1, secondCard.offsetLeft - firstCard.offsetLeft)
+            : this._cardWidth + 24;
+        this._setWidth = this._stride * count;
+        this._centerOffset0 =
+            this._viewportWidth * 0.5 - (count * this._stride + this._cardWidth * 0.5);
+
+        if (resetScroll) {
+            this._scrollPos = 0;
+        } else if (this._setWidth > 0) {
+            this._scrollPos = ((this._scrollPos % this._setWidth) + this._setWidth) % this._setWidth;
         }
     }
 
-    _setIndex(idx) {
-        this.state.activeIndex = idx;
-        this._stageController?.setActiveIndex(idx);
-    }
-
-    getRelativeOffset(idx) {
-        const total = this.testimonials.length;
-        let diff = idx - this.state.activeIndex;
-        if (diff > total / 2) diff -= total;
-        if (diff < -total / 2) diff += total;
-        return diff;
-    }
-
-    getSlotClass(idx) {
-        const rel = this.getRelativeOffset(idx);
-        if (rel === 0) return "ms-carousel-card-slot is-active";
-        if (rel === -1 || rel === 1) return "ms-carousel-card-slot is-wing";
-        return "ms-carousel-card-slot is-back";
-    }
-
-    getSlotStyle(idx) {
-        const rel = this.getRelativeOffset(idx);
-        const isDesktop3D = this.state.viewportTier !== "sm";
-        const wingOffset = this.state.viewportTier === "lg" ? "64%" : "50%";
-
-        let x = "0%";
-        let z = "72px";
-        let ry = "0deg";
-        let scale = 1;
-        let opacity = 1;
-        let zIndex = 30;
-
-        if (!isDesktop3D) {
-            if (rel !== 0) {
-                x = rel === -1 ? "-22%" : rel === 1 ? "22%" : "0%";
-                z = "-190px";
-                ry = rel === -1 ? "24deg" : rel === 1 ? "-24deg" : "0deg";
-                scale = 0.88;
-                opacity = 0;
-                zIndex = 10;
+    _normalizeScroll() {
+        if (this._setWidth <= 0) return;
+        while (this._scrollPos >= this._setWidth) {
+            this._scrollPos -= this._setWidth;
+            if (this._targetScrollPos !== null) {
+                this._targetScrollPos -= this._setWidth;
             }
-        } else if (rel === -1) {
-            x = `-${wingOffset}`;
-            z = "-210px";
-            ry = "34deg";
-            scale = 0.78;
-            opacity = 0.62;
-            zIndex = 20;
-        } else if (rel === 1) {
-            x = wingOffset;
-            z = "-210px";
-            ry = "-34deg";
-            scale = 0.78;
-            opacity = 0.62;
-            zIndex = 20;
-        } else if (rel !== 0) {
-            x = "0%";
-            z = "-380px";
-            ry = "0deg";
-            scale = 0.62;
-            opacity = 0.12;
-            zIndex = 10;
         }
+        while (this._scrollPos < 0) {
+            this._scrollPos += this._setWidth;
+            if (this._targetScrollPos !== null) {
+                this._targetScrollPos += this._setWidth;
+            }
+        }
+    }
 
-        return [
-            `--ms-x:${x}`,
-            `--ms-z:${z}`,
-            `--ms-ry:${ry}`,
-            `--ms-scale:${scale}`,
-            `--ms-opacity:${opacity}`,
-            `--ms-tilt-rx:${this.state.tiltRx}deg`,
-            `--ms-tilt-ry:${this.state.tiltRy}deg`,
-            `--ms-sheen-x:${this.state.sheenX}%`,
-            `--ms-sheen-y:${this.state.sheenY}%`,
-            `z-index:${zIndex}`,
-        ].join(";");
+    _syncActiveIndex() {
+        if (this._stride <= 0) return;
+        const count = this.testimonials.length;
+        const nearest = ((Math.round(this._scrollPos / this._stride) % count) + count) % count;
+        if (nearest !== this.state.activeIndex) {
+            this.state.activeIndex = nearest;
+        }
+    }
+
+    _applyTrackTransform() {
+        const track = this.trackRef.el;
+        if (!track) return;
+        const tx = this._centerOffset0 - this._scrollPos;
+        track.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
+    }
+
+    _ensureLoopRunning() {
+        if (this._rafId || this.reducedMotion || !this._isVisible) return;
+        this._lastFrameTime = performance.now();
+        const step = (now) => {
+            if (!this._isVisible || this.reducedMotion) {
+                this._rafId = 0;
+                return;
+            }
+            const dt = Math.min(0.05, Math.max(0.001, (now - this._lastFrameTime) / 1000));
+            this._lastFrameTime = now;
+
+            if (!this._isDragging) {
+                if (this._targetScrollPos !== null) {
+                    this._scrollPos = damp(this._scrollPos, this._targetScrollPos, 8.5, dt);
+                    this._currentSpeed = 0;
+                    if (Math.abs(this._targetScrollPos - this._scrollPos) < 0.6) {
+                        this._scrollPos = this._targetScrollPos;
+                        this._targetScrollPos = null;
+                        this._pauseUntil = now + 2600;
+                    }
+                } else {
+                    const shouldPause =
+                        this._isHovered || this._isFocused || now < this._pauseUntil;
+                    const targetSpeed = shouldPause ? 0 : CRUISE_SPEED_PX_PER_SEC;
+                    this._currentSpeed = damp(this._currentSpeed, targetSpeed, 5.0, dt);
+                    if (Math.abs(this._currentSpeed) > 0.1) {
+                        this._scrollPos += this._currentSpeed * dt;
+                    }
+                }
+            }
+
+            this._normalizeScroll();
+            this._syncActiveIndex();
+            this._applyTrackTransform();
+
+            this._rafId = window.requestAnimationFrame(step);
+        };
+        this._rafId = window.requestAnimationFrame(step);
+    }
+
+    _stopLoop() {
+        if (this._rafId) {
+            window.cancelAnimationFrame(this._rafId);
+            this._rafId = 0;
+        }
+    }
+
+    _glideToTarget(targetPos, pauseMs = 2600) {
+        if (this.reducedMotion) {
+            this._scrollPos = targetPos;
+            this._targetScrollPos = null;
+            this._normalizeScroll();
+            this._syncActiveIndex();
+            this._applyTrackTransform();
+            return;
+        }
+        this._targetScrollPos = targetPos;
+        this._currentSpeed = 0;
+        this._pauseUntil = performance.now() + pauseMs;
+        this._ensureLoopRunning();
     }
 
     onPrev() {
-        this.state.autoOrbit = false;
-        this._clearOrbitTimer();
-        const total = this.testimonials.length;
-        this._setIndex((this.state.activeIndex - 1 + total) % total);
+        const count = this.testimonials.length;
+        if (this._setWidth <= 0) return;
+        const base = this._targetScrollPos !== null ? this._targetScrollPos : this._scrollPos;
+        const prevIdx = (this.state.activeIndex - 1 + count) % count;
+        const desired = prevIdx * this._stride;
+        let delta = (((base - desired) % this._setWidth) + this._setWidth) % this._setWidth;
+        if (delta < 8) delta += this._stride;
+        this._glideToTarget(base - delta);
     }
 
     onNext() {
-        this.state.autoOrbit = false;
-        this._clearOrbitTimer();
-        this._setIndex((this.state.activeIndex + 1) % this.testimonials.length);
+        const count = this.testimonials.length;
+        if (this._setWidth <= 0) return;
+        const base = this._targetScrollPos !== null ? this._targetScrollPos : this._scrollPos;
+        const nextIdx = (this.state.activeIndex + 1) % count;
+        const desired = nextIdx * this._stride;
+        let delta = (((desired - base) % this._setWidth) + this._setWidth) % this._setWidth;
+        if (delta < 8) delta += this._stride;
+        this._glideToTarget(base + delta);
     }
 
     onSelectCard(idx) {
-        this.state.autoOrbit = false;
-        this._clearOrbitTimer();
-        this._setIndex(idx);
+        if (this._suppressCardClick) {
+            this._suppressCardClick = false;
+            return;
+        }
+        if (this._setWidth <= 0) return;
+        const desired = idx * this._stride;
+        let diff = (((desired - this._scrollPos) % this._setWidth) + this._setWidth) % this._setWidth;
+        if (diff > this._setWidth * 0.5) diff -= this._setWidth;
+        this._glideToTarget(this._scrollPos + diff);
     }
 
-    onSelectPreset(presetId) {
-        this.state.cameraPreset = presetId;
-        this._stageController?.setCameraPreset(presetId);
-    }
-
-    onToggleAutoOrbit() {
-        this.state.autoOrbit = !this.state.autoOrbit;
-        this._syncOrbitTimer();
-    }
-
-    onMouseEnter() {
+    onCarouselMouseEnter() {
         this._isHovered = true;
-        this._clearOrbitTimer();
     }
 
-    onMouseMove(ev) {
-        const root = this.sectionRootRef.el;
-        if (!root) return;
-        const rect = root.getBoundingClientRect();
-        const nx = ((ev.clientX - rect.left) / Math.max(rect.width, 1)) * 2 - 1;
-        const ny = ((ev.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1;
-        this._stageController?.setPointer(nx, ny);
-        if (this.reducedMotion) return;
-        this.state.tiltRx = (-ny * 5.5).toFixed(2);
-        this.state.tiltRy = (nx * 7.0).toFixed(2);
-        this.state.sheenX = Math.round(50 + nx * 38);
-        this.state.sheenY = Math.round(50 + ny * 38);
-    }
-
-    onMouseLeave() {
+    onCarouselMouseLeave() {
         this._isHovered = false;
-        this._stageController?.setPointer(0, 0);
-        this.state.tiltRx = 0;
-        this.state.tiltRy = 0;
-        this.state.sheenX = 50;
-        this.state.sheenY = 50;
-        this._syncOrbitTimer();
+    }
+
+    onCarouselFocusIn() {
+        this._isFocused = true;
+    }
+
+    onCarouselFocusOut(ev) {
+        const viewport = this.viewportRef.el;
+        if (viewport && ev.relatedTarget && viewport.contains(ev.relatedTarget)) {
+            return;
+        }
+        this._isFocused = false;
     }
 
     onStageKeyDown(ev) {
@@ -261,17 +333,62 @@ export class Testimonials3D extends Component {
     }
 
     onPointerDown(ev) {
+        if (ev.button !== undefined && ev.button !== 0) return;
+        this._isDragging = true;
+        this._targetScrollPos = null;
+        this._currentSpeed = 0;
         this._dragStartX = ev.clientX;
+        this._dragStartScroll = this._scrollPos;
+        this._suppressCardClick = false;
+        this.viewportRef.el?.classList.add("is-dragging");
+    }
+
+    onPointerMove(ev) {
+        if (!this._isDragging) return;
+        const dx = ev.clientX - this._dragStartX;
+        if (Math.abs(dx) > 6) {
+            this._suppressCardClick = true;
+        }
+        this._scrollPos = this._dragStartScroll - dx;
+        this._normalizeScroll();
+        this._syncActiveIndex();
+        this._applyTrackTransform();
     }
 
     onPointerUp(ev) {
-        if (this._dragStartX === null) return;
+        if (!this._isDragging) return;
+        this._isDragging = false;
+        this.viewportRef.el?.classList.remove("is-dragging");
         const dx = ev.clientX - this._dragStartX;
-        this._dragStartX = null;
-        if (Math.abs(dx) > 48) {
-            if (dx < 0) this.onNext();
-            else this.onPrev();
+        if (Math.abs(dx) > 36) {
+            this._suppressCardClick = true;
         }
+        this._pauseUntil = performance.now() + 2200;
+        this._ensureLoopRunning();
+    }
+
+    onPointerCancel() {
+        if (!this._isDragging) return;
+        this._isDragging = false;
+        this.viewportRef.el?.classList.remove("is-dragging");
+        this._pauseUntil = performance.now() + 1500;
+    }
+
+    onCarouselWheel(ev) {
+        const delta = Math.abs(ev.deltaX) > Math.abs(ev.deltaY) ? ev.deltaX : ev.shiftKey ? ev.deltaY : 0;
+        if (!delta) return;
+        ev.preventDefault();
+        this._targetScrollPos = null;
+        this._currentSpeed = 0;
+        this._scrollPos += delta;
+        this._normalizeScroll();
+        this._syncActiveIndex();
+        this._applyTrackTransform();
+        this._pauseUntil = performance.now() + 2000;
+    }
+
+    jumpTo(sectionId) {
+        mansmithStore.scrollToSection(sectionId);
     }
 }
 

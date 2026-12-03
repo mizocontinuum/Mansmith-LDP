@@ -11,6 +11,7 @@
                 <t t-call="mansmith_3d_showcase.s_mansmith_practice_events"/>
                 <t t-call="mansmith_3d_showcase.s_mansmith_training_group"/>
                 <t t-call="mansmith_3d_showcase.s_mansmith_publications"/>
+                <t t-call="mansmith_3d_showcase.s_mansmith_partners"/>
                 <t t-call="mansmith_3d_showcase.s_mansmith_inquiries_footer"/>
                 <owl-component name="mansmith_3d_showcase.DrawersAndModals" props='{}'/>
             </div>

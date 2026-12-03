@@ -11,10 +11,12 @@
     gap: 0.75rem;
     padding: 0.875rem 1rem;
     border-radius: 0.75rem;
-    border: 1px solid rgba(232, 199, 78, 0.45);
-    background-color: #0e111d;
+    border: 1px solid rgba(244, 196, 36, 0.45);
+    background-color: #0d132b;
     color: #ffffff;
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75);
+    box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .o_mansmith_showcase_root .ms-toast-copy {
@@ -28,7 +30,7 @@
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #e8c74e;
+    color: #f4c424;
 }
 
 .o_mansmith_showcase_root .ms-toast-title {
@@ -47,6 +49,11 @@
     color: #94a3b8;
     cursor: pointer;
     padding: 0.25rem;
+    transition: color 0.15s ease;
+}
+
+.o_mansmith_showcase_root .ms-toast-close:hover {
+    color: #ffffff;
 }
 
 .o_mansmith_showcase_root .ms-back-top-btn {
@@ -57,19 +64,26 @@
     width: 44px;
     height: 44px;
     border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background-color: #0e111d;
-    color: #e8c74e;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: #0d132b;
+    color: #f4c424;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.68),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition:
+        border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .o_mansmith_showcase_root .ms-back-top-btn:hover {
-    border-color: #e8c74e;
-    background-color: #151a2e;
+    border-color: #f4c424;
+    background-color: #141c3d;
+    transform: translateY(-2px);
 }
 
 .o_mansmith_showcase_root .ms-modal-backdrop {
@@ -80,7 +94,7 @@
     align-items: center;
     justify-content: center;
     padding: 1rem;
-    background-color: rgba(4, 5, 10, 0.82);
+    background-color: rgba(4, 6, 16, 0.84);
     backdrop-filter: blur(12px);
 }
 
@@ -101,11 +115,13 @@
     max-width: 36rem;
     overflow-y: auto;
     border-radius: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background-color: #0e111d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: #0d132b;
     padding: 1.5rem;
     color: #f1f5f9;
-    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.85);
+    box-shadow:
+        0 32px 72px rgba(0, 0, 0, 0.88),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .o_mansmith_showcase_root .ms-modal-panel.is-wide {
@@ -150,6 +166,7 @@
     margin: 0.5rem 0 0;
     font-size: 1.5rem;
     font-weight: 700;
+    text-wrap: balance;
     color: #ffffff;
 }
 
@@ -171,15 +188,20 @@
     justify-content: center;
     padding: 0.5rem;
     border-radius: 0.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background-color: #151a2e;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: #141c3d;
     color: #cbd5e1;
     cursor: pointer;
     flex-shrink: 0;
+    transition:
+        border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        color 0.18s ease,
+        background-color 0.18s ease;
 }
 
 .o_mansmith_showcase_root .ms-close-btn:hover {
-    border-color: #e8c74e;
+    border-color: #f4c424;
+    background-color: #1a244d;
     color: #ffffff;
 }
 
@@ -197,7 +219,7 @@
     padding: 1rem;
     border-radius: 0.75rem;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    background-color: #07080f;
+    background-color: #070b1e;
     font-size: 0.875rem;
 }
 
@@ -233,7 +255,7 @@
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #e8c74e;
+    color: #f4c424;
 }
 
 .o_mansmith_showcase_root .ms-module-list {
@@ -246,7 +268,7 @@
     padding: 1rem;
     border-radius: 0.75rem;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    background-color: #07080f;
+    background-color: #070b1e;
 }
 
 .o_mansmith_showcase_root .ms-module-code {
@@ -255,7 +277,7 @@
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #e8c74e;
+    color: #f4c424;
 }
 
 .o_mansmith_showcase_root .ms-module-title {
@@ -323,7 +345,7 @@
     z-index: 50;
     display: flex;
     justify-content: flex-end;
-    background-color: rgba(4, 5, 10, 0.82);
+    background-color: rgba(4, 6, 16, 0.84);
     backdrop-filter: blur(12px);
 }
 
@@ -333,10 +355,11 @@
     width: 100%;
     max-width: 28rem;
     height: 100%;
-    border-left: 1px solid rgba(255, 255, 255, 0.15);
-    background-color: #0e111d;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: #0d132b;
     padding: 1.5rem;
     color: #f1f5f9;
+    box-shadow: -24px 0 64px rgba(0, 0, 0, 0.75);
 }
 
 .o_mansmith_showcase_root .ms-drawer-head {
@@ -370,7 +393,7 @@
     padding: 1.75rem;
     border-radius: 1rem;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    background-color: #07080f;
+    background-color: #070b1e;
     text-align: center;
 }
 
@@ -390,7 +413,7 @@
 .o_mansmith_showcase_root .ms-state-ref {
     margin: 0 0 1rem;
     font-size: 0.75rem;
-    color: #e8c74e;
+    color: #f4c424;
 }
 
 .o_mansmith_showcase_root .ms-cart-list {
@@ -402,7 +425,7 @@
     padding: 1rem;
     border-radius: 0.75rem;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    background-color: #07080f;
+    background-color: #070b1e;
 }
 
 .o_mansmith_showcase_root .ms-cart-item-top {
@@ -431,6 +454,7 @@
     color: #94a3b8;
     cursor: pointer;
     padding: 0.25rem;
+    transition: color 0.15s ease;
 }
 
 .o_mansmith_showcase_root .ms-trash-btn:hover {
@@ -452,8 +476,8 @@
     gap: 0.5rem;
     padding: 0.25rem 0.5rem;
     border-radius: 0.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background-color: #151a2e;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: #141c3d;
 }
 
 .o_mansmith_showcase_root .ms-qty-box button {
@@ -462,6 +486,11 @@
     color: #cbd5e1;
     cursor: pointer;
     padding: 0.25rem;
+    transition: color 0.15s ease;
+}
+
+.o_mansmith_showcase_root .ms-qty-box button:hover {
+    color: #ffffff;
 }
 
 .o_mansmith_showcase_root .ms-qty-box span {
@@ -469,11 +498,13 @@
     text-align: center;
     font-size: 0.875rem;
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
     color: #ffffff;
 }
 
 .o_mansmith_showcase_root .ms-cart-item-total {
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
     color: #ffffff;
 }
 
@@ -487,8 +518,8 @@
     margin: 0 0 0.75rem;
     padding: 0.5rem 0.75rem;
     border-radius: 0.5rem;
-    border: 1px solid rgba(232, 199, 78, 0.4);
-    background-color: rgba(232, 199, 78, 0.1);
+    border: 1px solid rgba(244, 196, 36, 0.4);
+    background-color: rgba(244, 196, 36, 0.1);
     font-size: 0.75rem;
     color: #fbf0c4;
 }
@@ -503,6 +534,7 @@
 
 .o_mansmith_showcase_root .ms-subtotal-row strong {
     font-size: 1.25rem;
+    font-variant-numeric: tabular-nums;
     color: #ffffff;
 }
 
@@ -520,7 +552,7 @@
     padding: 1rem;
     border-radius: 0.75rem;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    background-color: #07080f;
+    background-color: #070b1e;
 }
 
 .o_mansmith_showcase_root .ms-member-name {
@@ -541,18 +573,24 @@
     justify-content: space-between;
     padding: 0.75rem 1rem;
     border-radius: 0.75rem;
-    border: 1px solid rgba(232, 199, 78, 0.4);
-    background-color: #07080f;
+    border: 1px solid rgba(244, 196, 36, 0.4);
+    background-color: #070b1e;
     color: #ffffff;
     font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
+    transition: border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease;
+}
+
+.o_mansmith_showcase_root .ms-account-bag-link:hover {
+    border-color: #f4c424;
+    background-color: #111838;
 }
 
 .o_mansmith_showcase_root .ms-text-gold-link {
     border: 0;
     background: transparent;
-    color: #e8c74e;
+    color: #f4c424;
     font-size: 0.75rem;
     font-weight: 600;
     cursor: pointer;
@@ -571,7 +609,7 @@
     color: #ffffff;
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: #e8c74e;
+    text-decoration-color: #f4c424;
 }
 
 /* Search Modal */
@@ -580,10 +618,12 @@
     max-width: 42rem;
     overflow: hidden;
     border-radius: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background-color: #0e111d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: #0d132b;
     color: #f1f5f9;
-    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.85);
+    box-shadow:
+        0 32px 72px rgba(0, 0, 0, 0.88),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .o_mansmith_showcase_root .ms-search-input-row {
@@ -637,14 +677,17 @@
     padding: 0.75rem 1rem;
     border-radius: 0.75rem;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    background-color: #07080f;
+    background-color: #070b1e;
     text-align: left;
     cursor: pointer;
-    transition: border-color 0.15s ease;
+    transition:
+        border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.18s ease;
 }
 
 .o_mansmith_showcase_root .ms-search-row:hover {
-    border-color: rgba(232, 199, 78, 0.6);
+    border-color: rgba(244, 196, 36, 0.6);
+    background-color: #111838;
 }
 
 .o_mansmith_showcase_root .ms-search-row-title {
@@ -669,3 +712,4 @@
         animation-duration: 0.01ms !important;
     }
 }
+

@@ -16,6 +16,8 @@ export class MansmithNavbar extends Component {
     static props = {};
 
     setup() {
+        this.navbarRootRef = useRef("navbarRoot");
+        this.topBandRef = useRef("topBandRef");
         this.headerRef = useRef("headerRoot");
         this.store = useState(mansmithStore);
         this.logoUrl = ASSET_URLS.logo;
@@ -27,6 +29,10 @@ export class MansmithNavbar extends Component {
             mobileMenuOpen: false,
             socialPopoverOpen: false,
             copiedHandle: null,
+            isScrolled: false,
+            isMobileStuck: false,
+            navHeight: 62,
+            mobileBandHeight: 64,
         });
 
         this.navItems = [
@@ -34,11 +40,56 @@ export class MansmithNavbar extends Component {
             { key: "about", label: "About Us", targetId: "inquiries" },
             { key: "conferences", label: "Conferences", targetId: "conferences" },
             { key: "awards", label: "Awards", targetId: "awards" },
-            { key: "training", label: "Training Group", targetId: "training-group" },
+            { key: "public-schedule", label: "Public Schedule", targetId: "practice-events" },
+            { key: "in-house", label: "In House", targetId: "training-group" },
+            { key: "books", label: "Books", targetId: "publications", featured: true },
+            { key: "articles", label: "Articles", targetId: "testimonials" },
+            { key: "privacy", label: "Privacy Policy", action: "privacy" },
         ];
 
         this._manualNavLockUntil = 0;
         this._observer = null;
+        this._resizeObserver = null;
+        this._topBandHeight = 0;
+
+        this._measureLayout = () => {
+            const topEl = this.topBandRef.el;
+            const hdrEl = this.headerRef.el;
+            if (topEl && !this.state.isMobileStuck) {
+                this._topBandHeight = topEl.offsetHeight || 0;
+                if (window.innerWidth < 1024 && this._topBandHeight > 0) {
+                    this.state.mobileBandHeight = this._topBandHeight;
+                }
+            }
+            if (hdrEl && hdrEl.offsetHeight > 0) {
+                this.state.navHeight = hdrEl.offsetHeight;
+            }
+        };
+
+        this._updateScrollState = () => {
+            const isDesktop = window.innerWidth >= 1024;
+            const y = window.scrollY || window.pageYOffset || 0;
+            if (isDesktop) {
+                if (!this._topBandHeight && this.topBandRef.el) {
+                    this._topBandHeight = this.topBandRef.el.offsetHeight || 0;
+                }
+                const threshold = Math.max(1, this._topBandHeight);
+                this.state.isScrolled = y >= threshold;
+                this.state.isMobileStuck = false;
+            } else {
+                this.state.isScrolled = false;
+                this.state.isMobileStuck = y > 4;
+            }
+
+            if (Date.now() >= this._manualNavLockUntil && y < 60) {
+                this.state.activeNav = "home";
+            }
+        };
+
+        this._onResize = () => {
+            this._measureLayout();
+            this._updateScrollState();
+        };
 
         this._onKeyDown = (e) => {
             if (e.key === "Escape") {
@@ -48,8 +99,8 @@ export class MansmithNavbar extends Component {
         };
 
         this._onDocMouseDown = (e) => {
-            const hdr = this.headerRef.el;
-            if (hdr && !hdr.contains(e.target)) {
+            const root = this.navbarRootRef.el;
+            if (root && !root.contains(e.target)) {
                 this.state.mobileMenuOpen = false;
                 this.state.socialPopoverOpen = false;
             }
@@ -58,18 +109,39 @@ export class MansmithNavbar extends Component {
         onMounted(() => {
             document.addEventListener("keydown", this._onKeyDown);
             document.addEventListener("mousedown", this._onDocMouseDown);
+            window.addEventListener("scroll", this._updateScrollState, { passive: true });
+            window.addEventListener("resize", this._onResize, { passive: true });
+
+            this._measureLayout();
+            this._updateScrollState();
+
+            if (typeof ResizeObserver !== "undefined") {
+                this._resizeObserver = new ResizeObserver(() => {
+                    this._measureLayout();
+                    this._updateScrollState();
+                });
+                if (this.topBandRef.el) this._resizeObserver.observe(this.topBandRef.el);
+                if (this.headerRef.el) this._resizeObserver.observe(this.headerRef.el);
+            }
 
             const sectionToNav = {
                 top: "home",
+                testimonials: "articles",
                 conferences: "conferences",
                 awards: "awards",
-                "training-group": "training",
+                "practice-events": "public-schedule",
+                "training-group": "in-house",
+                publications: "books",
                 inquiries: "about",
             };
 
             this._observer = new IntersectionObserver(
                 (entries) => {
                     if (Date.now() < this._manualNavLockUntil) return;
+                    if ((window.scrollY || 0) < 60) {
+                        this.state.activeNav = "home";
+                        return;
+                    }
                     for (const entry of entries) {
                         if (entry.isIntersecting) {
                             const key = sectionToNav[entry.target.id];
@@ -80,7 +152,7 @@ export class MansmithNavbar extends Component {
                         }
                     }
                 },
-                { rootMargin: "-35% 0px -50% 0px", threshold: 0.01 }
+                { rootMargin: "-25% 0px -55% 0px", threshold: 0.01 }
             );
 
             for (const id of Object.keys(sectionToNav)) {
@@ -92,13 +164,47 @@ export class MansmithNavbar extends Component {
         onWillUnmount(() => {
             document.removeEventListener("keydown", this._onKeyDown);
             document.removeEventListener("mousedown", this._onDocMouseDown);
+            window.removeEventListener("scroll", this._updateScrollState);
+            window.removeEventListener("resize", this._onResize);
             this._observer?.disconnect();
+            this._resizeObserver?.disconnect();
         });
     }
 
     get memberFirstName() {
         if (!this.store.isSignedIn || !this.store.memberName) return "Sign in";
         return this.store.memberName.split(" ")[0] || "Member";
+    }
+
+    get spacerStyle() {
+        return `height: ${this.state.navHeight}px;`;
+    }
+
+    get mobileSpacerStyle() {
+        return `height: ${this.state.mobileBandHeight}px;`;
+    }
+
+    getNavItemClass(item) {
+        const classes = ["ms-nav-item"];
+        if (item.featured) classes.push("is-featured");
+        if (this.state.activeNav === item.key) classes.push("is-active");
+        return classes.join(" ");
+    }
+
+    getMobileNavItemClass(item) {
+        const classes = ["ms-mobile-nav-item"];
+        if (item.featured) classes.push("is-featured");
+        if (this.state.activeNav === item.key) classes.push("is-active");
+        if (item.action === "privacy") classes.push("is-muted");
+        return classes.join(" ");
+    }
+
+    onNavClick(item) {
+        if (item.action === "privacy") {
+            this.onOpenPrivacy();
+            return;
+        }
+        this.navigateTo(item.key, item.targetId);
     }
 
     navigateTo(key, sectionId) {
@@ -143,7 +249,12 @@ export class MansmithNavbar extends Component {
 
     onOpenPrivacy() {
         this.state.mobileMenuOpen = false;
+        this.state.socialPopoverOpen = false;
         this.store.privacyOpen = true;
+    }
+
+    onToggleBanner() {
+        this.state.bannerVisible = !this.state.bannerVisible;
     }
 
     onDismissBanner() {

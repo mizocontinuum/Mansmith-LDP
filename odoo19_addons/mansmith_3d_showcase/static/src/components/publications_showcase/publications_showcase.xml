@@ -24,7 +24,7 @@
                                         <div class="ms-pub-crop-zoom">
                                             <img
                                                 t-att-src="booksImageUrl"
-                                                alt="Mansmith and Fielders canvas tote bag featuring The Mansmith Mentors' Lens, Marketing Breakthroughs from Trials, and RISING"
+                                                alt="3D commercial product shot of the white canvas tote bag with MANSMITH AND FIELDERS, INC. text and the three marketing books on a matte white geometric podium"
                                                 referrerpolicy="no-referrer"
                                                 t-on-error="onImageError"
                                                 class="ms-pub-crop-img"

@@ -8,6 +8,7 @@ import { DrawersAndModals } from "../drawers_modals/drawers_modals";
 import { FeaturedEvents } from "../featured_events/featured_events";
 import { InquiriesFooter } from "../inquiries_footer/inquiries_footer";
 import { MansmithNavbar } from "../navbar/navbar";
+import { PartnersShowcase } from "../partners_showcase/partners_showcase";
 import { PracticeEvents } from "../practice_events/practice_events";
 import { PublicationsShowcase } from "../publications_showcase/publications_showcase";
 import { Testimonials3D } from "../testimonials_3d/testimonials_3d";
@@ -25,6 +26,7 @@ export class MansmithShowcaseApp extends Component {
         PracticeEvents,
         TrainingGroup,
         PublicationsShowcase,
+        PartnersShowcase,
         InquiriesFooter,
         DrawersAndModals,
     };
