@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="mansmith_snippets_registration" inherit_id="website.snippets" name="Mansmith Showcase Snippets Registration">
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+            <t
+                t-snippet="mansmith_3d_showcase.s_mansmith_hero_featured"
+                string="Mansmith Featured Events"
+                t-thumbnail="/mansmith_3d_showcase/static/src/img/wbuilder/s_hero_featured.svg"
+            />
+            <t
+                t-snippet="mansmith_3d_showcase.s_mansmith_testimonials_3d"
+                string="Mansmith 3D Testimonials"
+                t-thumbnail="/mansmith_3d_showcase/static/src/img/wbuilder/s_testimonials_3d.svg"
+            />
+            <t
+                t-snippet="mansmith_3d_showcase.s_mansmith_conferences_awards"
+                string="Mansmith Conferences &amp; Awards"
+                t-thumbnail="/mansmith_3d_showcase/static/src/img/wbuilder/s_conferences_awards.svg"
+            />
+            <t
+                t-snippet="mansmith_3d_showcase.s_mansmith_courses_3d"
+                string="Mansmith Courses 3D"
+                t-thumbnail="/mansmith_3d_showcase/static/src/img/wbuilder/s_courses_3d.svg"
+            />
+            <t
+                t-snippet="mansmith_3d_showcase.s_mansmith_practice_events"
+                string="Mansmith Practice Tracks"
+                t-thumbnail="/mansmith_3d_showcase/static/src/img/wbuilder/s_practice_events.svg"
+            />
+            <t
+                t-snippet="mansmith_3d_showcase.s_mansmith_training_group"
+                string="Mansmith Training Group"
+                t-thumbnail="/mansmith_3d_showcase/static/src/img/wbuilder/s_training_group.svg"
+            />
+            <t
+                t-snippet="mansmith_3d_showcase.s_mansmith_publications"
+                string="Mansmith Books Showcase"
+                t-thumbnail="/mansmith_3d_showcase/static/src/img/wbuilder/s_publications.svg"
+            />
+            <t
+                t-snippet="mansmith_3d_showcase.s_mansmith_inquiries_footer"
+                string="Mansmith Inquiries &amp; Footer"
+                t-thumbnail="/mansmith_3d_showcase/static/src/img/wbuilder/s_inquiries_footer.svg"
+            />
+        </xpath>
+    </template>
+</odoo>

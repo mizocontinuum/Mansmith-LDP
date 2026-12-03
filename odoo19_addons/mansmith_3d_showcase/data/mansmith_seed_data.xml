@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <!-- Seed Testimonials -->
+    <record id="testimonial_ipi_bioderm" model="mansmith.testimonial">
+        <field name="sequence">10</field>
+        <field name="index_label">01</field>
+        <field name="metric_value">500%</field>
+        <field name="outcome">5-Year Sales Growth</field>
+        <field name="quote">By applying the marketing knowledge we learned from regularly attending trainings by Mansmith &amp; Fielders, we were able to grow the sales of Bioderm Family Soap 500% in five years. This, in a category that is growing by less than 5% a year. What’s more, our brand now has its own slice whenever a pie chart is presented to show market share. Whereas before, we were anonymously lumped under the slice called “others”. Thanks to Josiah. The one on one session with you was especially helpful!</field>
+        <field name="author">Stanley</field>
+        <field name="role">VP, IPI Cebu</field>
+        <field name="program_tag">Executive Marketing &amp; Advisory</field>
+    </record>
+
+    <record id="testimonial_fmcg_pivot" model="mansmith.testimonial">
+        <field name="sequence">20</field>
+        <field name="index_label">02</field>
+        <field name="metric_value">Margin+</field>
+        <field name="outcome">Pack-Price Architecture</field>
+        <field name="quote">Instead of defaulting to margin-eroding trade discounts during a slow quarter, our commercial leads rebuilt our pack-price architecture after attending the Mansmith strategy workshops. We protected contribution margin across modern trade while expanding regional distributor depth.</field>
+        <field name="author">Commercial Director</field>
+        <field name="role">Consumer Goods Enterprise, Metro Manila</field>
+        <field name="program_tag">Market-Driving Innovation</field>
+    </record>
+
+    <record id="testimonial_b2b_retainers" model="mansmith.testimonial">
+        <field name="sequence">30</field>
+        <field name="index_label">03</field>
+        <field name="metric_value">2 Qtrs</field>
+        <field name="outcome">Multi-Year SLA Retainers</field>
+        <field name="quote">Our key account managers walked away with a common language for mapping enterprise buying committees. Within two quarters of our custom in-house cohort, our team moved renewal conversations from unit pricing to multi-year service agreements.</field>
+        <field name="author">VP for Enterprise Sales</field>
+        <field name="role">Industrial &amp; Logistics Group</field>
+        <field name="program_tag">In-House Commercial Cohort</field>
+    </record>
+
+    <record id="testimonial_leadership_90" model="mansmith.testimonial">
+        <field name="sequence">40</field>
+        <field name="index_label">04</field>
+        <field name="metric_value">90 Days</field>
+        <field name="outcome">Cross-Team Ownership</field>
+        <field name="quote">Having both marketing and operations leaders in the same Mansmith workshop closed long-standing blind spots. Every department left with explicit 90-day ownership and clear metrics instead of generic frameworks.</field>
+        <field name="author">Managing Director</field>
+        <field name="role">Retail &amp; Distribution Network</field>
+        <field name="program_tag">Executive Strategy Lab</field>
+    </record>
+
+    <!-- Seed Mentor Publications -->
+    <record id="pub_mentors_lens" model="mansmith.publication">
+        <field name="sequence">10</field>
+        <field name="index_label">01</field>
+        <field name="name">The Mansmith Mentors' Lens: The 8 P's of Marketing</field>
+        <field name="editors">Edited by Chiqui Escareal-Go · With Mansmith Mentors</field>
+        <field name="format_label">Paperback Anthology</field>
+        <field name="summary">Essential practitioner perspectives uniting positioning, product, packaging, pricing, placement, people, promotions, and profit protection in one desk reference.</field>
+        <field name="topics">Value Architecture · Brand Positioning · Channel Execution</field>
+        <field name="shopee_url">https://shopee.ph/search?keyword=The%20Mansmith%20Mentors%20Lens</field>
+    </record>
+
+    <record id="pub_breakthroughs" model="mansmith.publication">
+        <field name="sequence">20</field>
+        <field name="index_label">02</field>
+        <field name="name">Marketing Breakthroughs from Trials</field>
+        <field name="editors">Edited by Chiqui Escareal-Go &amp; Ned Roberto</field>
+        <field name="format_label">Turnaround Case Volume</field>
+        <field name="summary">First-hand Philippine business turnaround lessons documenting how brands overcame stagnant categories, trade pressure, and commercial headwinds.</field>
+        <field name="topics">Turnaround Strategy · Pricing Discipline · Category Growth</field>
+        <field name="shopee_url">https://shopee.ph/search?keyword=Marketing%20Breakthroughs%20from%20Trials%20Mansmith</field>
+    </record>
+
+    <record id="pub_rising" model="mansmith.publication">
+        <field name="sequence">30</field>
+        <field name="index_label">03</field>
+        <field name="name">RISING: Inspiring Stories of Resilience and Hope</field>
+        <field name="editors">40th Anniversary Commemorative Edition · 50 Leaders</field>
+        <field name="format_label">Hardbound / Special Edition</field>
+        <field name="summary">Fifty candid leadership stories from Filipino founders and executives navigating pivotal transitions with grit, clarity, and commercial stewardship.</field>
+        <field name="topics">Founder Resilience · Trust Leadership · Long-Term Stewardship</field>
+        <field name="shopee_url">https://shopee.ph/search?keyword=RISING%20Mansmith%20and%20Fielders</field>
+    </record>
+</odoo>

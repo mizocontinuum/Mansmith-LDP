@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="mansmith_showcase_page_template" name="Mansmith Executive Showcase">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure o_mansmith_showcase_root">
+                <t t-call="mansmith_3d_showcase.s_mansmith_navbar"/>
+                <t t-call="mansmith_3d_showcase.s_mansmith_hero_featured"/>
+                <t t-call="mansmith_3d_showcase.s_mansmith_testimonials_3d"/>
+                <t t-call="mansmith_3d_showcase.s_mansmith_conferences_awards"/>
+                <t t-call="mansmith_3d_showcase.s_mansmith_courses_3d"/>
+                <t t-call="mansmith_3d_showcase.s_mansmith_practice_events"/>
+                <t t-call="mansmith_3d_showcase.s_mansmith_training_group"/>
+                <t t-call="mansmith_3d_showcase.s_mansmith_publications"/>
+                <t t-call="mansmith_3d_showcase.s_mansmith_inquiries_footer"/>
+                <owl-component name="mansmith_3d_showcase.DrawersAndModals" props='{}'/>
+            </div>
+        </t>
+    </template>
+
+    <record id="mansmith_showcase_view" model="ir.ui.view">
+        <field name="name">Mansmith Executive Showcase Page</field>
+        <field name="type">qweb</field>
+        <field name="key">mansmith_3d_showcase.mansmith_showcase_page_template</field>
+        <field name="arch" type="xml">
+            <t t-call="mansmith_3d_showcase.mansmith_showcase_page_template"/>
+        </field>
+    </record>
+
+    <record id="mansmith_showcase_page" model="website.page">
+        <field name="name">Mansmith Showcase</field>
+        <field name="is_published" eval="True"/>
+        <field name="url">/mansmith-showcase</field>
+        <field name="view_id" ref="mansmith_showcase_view"/>
+        <field name="website_indexed" eval="True"/>
+    </record>
+</odoo>

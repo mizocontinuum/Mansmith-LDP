@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mansmith_3d_showcase.ShowcaseApp">
+        <div class="o_mansmith_showcase_root ms-app-shell">
+            <a href="#main-content" class="ms-skip-link">Skip to main content</a>
+
+            <MansmithNavbar/>
+
+            <main id="main-content" tabindex="-1">
+                <FeaturedEvents/>
+                <Testimonials3D showQuickDock.bind="true"/>
+                <ConferencesAwards/>
+                <Courses3D/>
+                <PracticeEvents/>
+                <TrainingGroup/>
+                <PublicationsShowcase/>
+                <InquiriesFooter/>
+            </main>
+
+            <DrawersAndModals/>
+        </div>
+    </t>
+</templates>

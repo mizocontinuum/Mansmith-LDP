@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="s_mansmith_testimonials_3d" name="Mansmith 3D Testimonials Rotunda">
+        <section class="s_mansmith_testimonials_3d o_not_editable" data-name="Mansmith 3D Testimonials">
+            <owl-component name="mansmith_3d_showcase.Testimonials3D" props='{"showQuickDock": true}'/>
+        </section>
+    </template>
+</odoo>

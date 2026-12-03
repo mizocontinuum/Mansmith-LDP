@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mansmith_3d_showcase.InquiriesFooter">
+        <div class="o_mansmith_showcase_root">
+            <section
+                id="inquiries"
+                aria-labelledby="inquiries-heading"
+                class="ms-inquiries-section"
+            >
+                <div class="ms-container ms-section-pad">
+                    <div class="ms-inquiries-grid">
+                        <!-- Left Contact & About Column -->
+                        <div class="ms-inquiries-info">
+                            <p class="ms-eyebrow">Corporate Advisory &amp; Registrations</p>
+                            <h2 id="inquiries-heading" class="ms-title">Speak with the Mansmith Desk</h2>
+                            <p class="ms-lead">
+                                Coordinate group enrollments for the 2026 Prosperity Forum,
+                                design a private in-house leadership sprint, or explore custom
+                                corporate training cohorts for your organization.
+                            </p>
+
+                            <div class="ms-contact-list">
+                                <t t-foreach="contactChannels" t-as="ch" t-key="ch.label">
+                                    <a t-att-href="ch.href" class="ms-contact-card">
+                                        <span class="ms-contact-left">
+                                            <svg t-if="ch.kind === 'phone'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-gold-text" aria-hidden="true">
+                                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                            </svg>
+                                            <svg t-else="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-gold-text" aria-hidden="true">
+                                                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                                            </svg>
+                                            <span class="ms-contact-value ms-tabular" t-esc="ch.label"/>
+                                        </span>
+                                        <span class="ms-contact-tag" t-esc="ch.tag"/>
+                                    </a>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Right Validated Inquiry Form -->
+                        <div class="ms-inquiries-card">
+                            <t t-if="state.submitted">
+                                <div class="ms-inquiry-success">
+                                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-gold-text" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="m9 12 2 2 4-4"/>
+                                    </svg>
+                                    <h3 class="ms-inquiry-success-title">Inquiry Recorded</h3>
+                                    <p class="ms-inquiry-success-copy">
+                                        Thank you, <strong t-esc="state.name"/>.
+                                        Our program coordination desk has prepared your inquiry regarding
+                                        <span class="ms-gold-text ms-bold" t-esc="state.topic"/> and will respond via
+                                        <strong t-esc="state.email"/>.
+                                    </p>
+                                    <button type="button" t-on-click="onResetInquiry" class="ms-btn-outline">
+                                        Send another inquiry
+                                    </button>
+                                </div>
+                            </t>
+
+                            <form t-else="" t-on-submit.prevent="onSubmit" novalidate="novalidate" class="ms-inquiry-form">
+                                <div class="ms-form-row-2">
+                                    <div>
+                                        <label for="inq-name" class="ms-field-label">Full Name</label>
+                                        <input
+                                            id="inq-name"
+                                            type="text"
+                                            required="required"
+                                            t-model="state.name"
+                                            placeholder="Maria Santos"
+                                            class="ms-input"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label for="inq-org" class="ms-field-label">Company / Organization</label>
+                                        <input
+                                            id="inq-org"
+                                            type="text"
+                                            t-model="state.organization"
+                                            placeholder="Acme Holdings Inc."
+                                            class="ms-input"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div class="ms-form-row-2">
+                                    <div>
+                                        <label for="inq-email" class="ms-field-label">Work Email</label>
+                                        <input
+                                            id="inq-email"
+                                            type="email"
+                                            required="required"
+                                            t-model="state.email"
+                                            placeholder="maria@company.ph"
+                                            class="ms-input"
+                                        />
+                                    </div>
+                                    <div>
+                                        <label for="inq-phone" class="ms-field-label">Mobile Number (Optional)</label>
+                                        <input
+                                            id="inq-phone"
+                                            type="tel"
+                                            t-model="state.phone"
+                                            placeholder="0917 000 0000"
+                                            class="ms-input"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label for="inq-topic" class="ms-field-label">Program or Inquiry Subject</label>
+                                    <div role="group" aria-label="Quick topic presets" class="ms-preset-row">
+                                        <t t-foreach="topicPresets" t-as="preset" t-key="preset">
+                                            <button
+                                                type="button"
+                                                t-on-click="() => this.onSelectPreset(preset)"
+                                                t-att-class="state.topic === preset ? 'ms-preset-chip is-selected' : 'ms-preset-chip'"
+                                                t-esc="preset"
+                                            />
+                                        </t>
+                                    </div>
+                                    <input
+                                        id="inq-topic"
+                                        type="text"
+                                        t-model="state.topic"
+                                        class="ms-input is-spaced"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label for="inq-msg" class="ms-field-label">Team Size &amp; Objectives</label>
+                                    <textarea
+                                        id="inq-msg"
+                                        rows="4"
+                                        required="required"
+                                        t-model="state.message"
+                                        placeholder="Share preferred dates, number of participants, or team goals..."
+                                        class="ms-input ms-textarea"
+                                    />
+                                </div>
+
+                                <p t-if="state.error" role="alert" class="ms-form-error" t-esc="state.error"/>
+
+                                <div class="ms-form-footer">
+                                    <span class="ms-form-hint">Direct desk response during business hours (Mon–Fri).</span>
+                                    <button
+                                        type="submit"
+                                        t-att-disabled="state.submitting"
+                                        class="ms-btn-gold"
+                                    >
+                                        <t t-esc="state.submitting ? 'Submitting...' : 'Submit Program Inquiry'"/>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiet Studio Footer -->
+            <footer class="ms-footer">
+                <div class="ms-container ms-footer-inner">
+                    <div class="ms-footer-brand">
+                        <img
+                            t-att-src="logoUrl"
+                            alt="Mansmith and Fielders, Inc."
+                            width="550"
+                            height="190"
+                            class="ms-footer-logo"
+                        />
+                        <p class="ms-footer-copy">
+                            © 2026 Mansmith and Fielders, Inc. · Executive Seminars &amp; Thought Leadership
+                        </p>
+                    </div>
+
+                    <div class="ms-footer-links">
+                        <a href="#featured-events">Featured Events</a>
+                        <a href="#courses">Courses Offered</a>
+                        <a href="#training-group">Training Group</a>
+                        <a href="#publications">Publications</a>
+                        <button type="button" t-on-click="onOpenPrivacy">Privacy policy</button>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </t>
+</templates>

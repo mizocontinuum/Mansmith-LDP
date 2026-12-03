@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mansmith_3d_showcase.Testimonials3D">
+        <div
+            id="testimonials"
+            t-ref="sectionRoot"
+            class="o_mansmith_showcase_root o_mansmith_testimonials_3d"
+            t-on-mouseenter="onMouseEnter"
+            t-on-mousemove="onMouseMove"
+            t-on-mouseleave="onMouseLeave"
+        >
+            <div aria-hidden="true" class="ms-grid-bg"/>
+
+            <t t-if="state.webglAvailable">
+                <div t-ref="stageMount" aria-hidden="true" class="ms-webgl-mount"/>
+            </t>
+            <t t-else="">
+                <div aria-hidden="true" class="ms-webgl-fallback"/>
+            </t>
+
+            <div aria-hidden="true" class="ms-contrast-scrim"/>
+
+            <div class="ms-stage-inner">
+                <div class="ms-stage-header">
+                    <div>
+                        <p class="ms-eyebrow">Proven Commercial Impact</p>
+                        <h2 class="ms-title">What Leaders Achieve with Mansmith</h2>
+                    </div>
+
+                    <div class="ms-controls-cluster">
+                        <div
+                            t-if="state.webglAvailable"
+                            role="group"
+                            aria-label="3D stage camera angle"
+                            class="ms-cam-group"
+                        >
+                            <t t-foreach="cameraPresets" t-as="preset" t-key="preset.id">
+                                <button
+                                    type="button"
+                                    t-on-click="() => this.onSelectPreset(preset.id)"
+                                    t-att-class="state.cameraPreset === preset.id ? 'ms-cam-btn is-selected' : 'ms-cam-btn'"
+                                    t-esc="preset.label"
+                                />
+                            </t>
+                        </div>
+
+                        <button
+                            type="button"
+                            t-on-click="onToggleAutoOrbit"
+                            t-att-aria-pressed="state.autoOrbit ? 'true' : 'false'"
+                            t-att-class="state.autoOrbit ? 'ms-orbit-btn is-active' : 'ms-orbit-btn'"
+                        >
+                            <span t-esc="state.autoOrbit ? 'Pause Orbit' : 'Auto-Orbit'"/>
+                        </button>
+
+                        <span class="ms-counter ms-tabular" t-esc="counterLabel"/>
+
+                        <button type="button" t-on-click="onPrev" aria-label="Previous testimonial" class="ms-arrow-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m12 19-7-7 7-7"/>
+                                <path d="M19 12H5"/>
+                            </svg>
+                        </button>
+                        <button type="button" t-on-click="onNext" aria-label="Next testimonial" class="ms-arrow-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14"/>
+                                <path d="m12 5 7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Multi-Plane 3D Perspective Carousel -->
+                <div
+                    role="region"
+                    aria-roledescription="3D testimonial carousel"
+                    aria-label="Client leadership impact stories"
+                    tabindex="0"
+                    t-on-keydown="onStageKeyDown"
+                    t-on-pointerdown="onPointerDown"
+                    t-on-pointerup="onPointerUp"
+                    class="ms-carousel-perspective"
+                >
+                    <div class="ms-carousel-grid">
+                        <t t-foreach="testimonials" t-as="item" t-key="item.id">
+                            <figure
+                                t-att-class="getSlotClass(item_index)"
+                                t-att-style="getSlotStyle(item_index)"
+                                t-on-click="() => this.onSelectCard(item_index)"
+                            >
+                                <div class="ms-card-tilt-housing">
+                                    <div aria-hidden="true" class="ms-card-chassis">
+                                        <div class="ms-card-rim-bar"/>
+                                        <div class="ms-card-inner-bevel"/>
+                                        <div t-if="item_index === state.activeIndex" class="ms-card-specular-sheen"/>
+                                    </div>
+
+                                    <div class="ms-card-plane-top">
+                                        <div class="ms-card-metric-wrap">
+                                            <span aria-hidden="true" class="ms-quote-badge">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>
+                                                    <path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/>
+                                                </svg>
+                                            </span>
+                                            <div>
+                                                <p class="ms-metric-value ms-tabular" t-esc="item.metricValue"/>
+                                                <p class="ms-metric-label" t-esc="item.outcome"/>
+                                            </div>
+                                        </div>
+
+                                        <div class="ms-card-tag-wrap">
+                                            <span class="ms-tabular ms-gold-text ms-bold" t-esc="item.index"/>
+                                            <span aria-hidden="true" class="ms-muted-sep">·</span>
+                                            <span t-esc="item.programTag"/>
+                                        </div>
+                                    </div>
+
+                                    <blockquote class="ms-card-plane-quote">
+                                        &#8220;<t t-esc="item.quote"/>&#8221;
+                                    </blockquote>
+
+                                    <figcaption class="ms-card-plane-footer">
+                                        <span class="ms-card-author" t-esc="item.author"/>
+                                        <span class="ms-card-role" t-esc="item.role"/>
+                                    </figcaption>
+                                </div>
+                            </figure>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- 4-Column Outcome Selector Bar -->
+                <div role="tablist" aria-label="Select leadership testimonial" class="ms-outcome-tabs">
+                    <t t-foreach="testimonials" t-as="item" t-key="item.id">
+                        <button
+                            type="button"
+                            role="tab"
+                            t-att-aria-selected="item_index === state.activeIndex ? 'true' : 'false'"
+                            t-on-click="() => this.onSelectCard(item_index)"
+                            t-att-class="item_index === state.activeIndex ? 'ms-outcome-tab is-selected' : 'ms-outcome-tab'"
+                        >
+                            <span class="ms-tab-head">
+                                <span class="ms-tab-index ms-tabular">
+                                    <t t-esc="item.index"/> · <t t-esc="item.author"/>
+                                </span>
+                                <span class="ms-tab-metric ms-tabular" t-esc="item.metricValue"/>
+                            </span>
+                            <span class="ms-tab-outcome" t-esc="item.outcome"/>
+                        </button>
+                    </t>
+                </div>
+            </div>
+
+            <!-- Optional 6-Pathway Quick-Explore Dock -->
+            <div t-if="showQuickDock" class="ms-quick-dock">
+                <div class="ms-quick-dock-grid">
+                    <t t-foreach="quickPathways" t-as="link" t-key="link.label">
+                        <a t-att-href="link.href" class="ms-dock-link">
+                            <span class="ms-dock-icon">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"/>
+                                    <path d="m12 5 7 7-7 7"/>
+                                </svg>
+                            </span>
+                            <span class="ms-dock-text">
+                                <span class="ms-dock-label" t-esc="link.label"/>
+                                <span class="ms-dock-hint" t-esc="link.hint"/>
+                            </span>
+                        </a>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,796 @@
+/** @odoo-module **/
+
+const IMG_BASE = "/mansmith_3d_showcase/static/src/img";
+
+export const ASSET_URLS = {
+    logo: `${IMG_BASE}/mansmith-logo.png`,
+    prosperityForum: `${IMG_BASE}/prosperity-forum.jpg`,
+    booksTote: `${IMG_BASE}/mansmith-books-tote.png`,
+    businessSummit: `${IMG_BASE}/business_summit_stage_1796098113728.jpg`,
+    boardroomSeminar: `${IMG_BASE}/executive_boardroom_seminar_1796098113248.jpg`,
+    trackMarketing: `${IMG_BASE}/track_marketing_studio_1796107698501.jpg`,
+    trackInnovation: `${IMG_BASE}/track_innovation_studio_1796107698505.jpg`,
+    trackSalesMgmt: `${IMG_BASE}/track_sales_management_studio_1796107698780.jpg`,
+    trackSales: `${IMG_BASE}/track_sales_studio_1796107699298.jpg`,
+    trackStrategy: `${IMG_BASE}/track_strategy_studio_1796107699392.jpg`,
+    trackEntrepreneurship: `${IMG_BASE}/track_entrepreneurship_studio_1796107700940.jpg`,
+};
+
+export function formatPhp(amount) {
+    return `\u20b1${Number(amount || 0).toLocaleString("en-PH")}`;
+}
+
+export const FEATURED_EVENTS = [
+    {
+        id: "prosperity-forum-2026",
+        programId: "prog-prosperity-forum",
+        eyebrow: "Flagship Executive Forum",
+        title: "2026 Mansmith Prosperity Forum",
+        subtitle: "How to Pivot, Re-Think, and Rebuild Trust in a Soft Economy",
+        eventDateISO: "2026-12-02",
+        icsStartUTC: "20261202T053000Z",
+        icsEndUTC: "20261202T090000Z",
+        dateLabel: "Wednesday, December 2, 2026",
+        timeLabel: "1:30 PM – 5:00 PM",
+        formatLabel: "Live via Zoom",
+        image: ASSET_URLS.prosperityForum,
+        imageAlt:
+            "2026 Mansmith Prosperity Forum featuring Chiqui Escareal-Go and Josiah Go, December 2, 2026, Live via Zoom",
+        topics: [
+            "The Reasoning Stack",
+            "The Business Model Pivot",
+            "The Trust Leadership",
+        ],
+        speakers: [
+            { name: "Chiqui Escareal-Go", role: "Mansmith CEO" },
+            { name: "Josiah Go", role: "Mansmith Chairman" },
+        ],
+        pricePhp: 4500,
+    },
+    {
+        id: "market-driving-summit-2026",
+        programId: "prog-market-driving-summit",
+        eyebrow: "Annual Strategy Summit",
+        title: "Market-Driving Innovation Summit",
+        subtitle: "Redefining Category Boundaries When Conventional Demand Plateaus",
+        eventDateISO: "2026-10-15",
+        icsStartUTC: "20261015T010000Z",
+        icsEndUTC: "20261015T083000Z",
+        dateLabel: "Thursday, October 15, 2026",
+        timeLabel: "9:00 AM – 4:30 PM",
+        formatLabel: "Makati & Live Stream",
+        image: ASSET_URLS.businessSummit,
+        imageAlt:
+            "Executive speaker addressing senior leaders at the Mansmith Market-Driving Innovation Summit",
+        topics: [
+            "Value Curve Reconstruction",
+            "Channel Disruption & Pricing Power",
+            "Non-Customer Conversion Playbooks",
+        ],
+        speakers: [
+            { name: "Josiah Go", role: "Mansmith Chairman" },
+            { name: "Chiqui Escareal-Go", role: "Mansmith CEO" },
+        ],
+        pricePhp: 8500,
+    },
+    {
+        id: "inhouse-strategy-lab",
+        programId: "prog-inhouse-strategy",
+        eyebrow: "Custom Corporate Cohort",
+        title: "Executive Strategy & Pivot Lab",
+        subtitle: "Tailored Boardroom Workshops Calibrated to Your P&L and Industry Cycle",
+        eventDateISO: null,
+        dateLabel: "Scheduled by Cohort",
+        timeLabel: "Half-Day or Two-Day Intensive",
+        formatLabel: "On-Site or Live Virtual",
+        image: ASSET_URLS.boardroomSeminar,
+        imageAlt:
+            "Executive boardroom prepared for a private Mansmith in-house strategy workshop",
+        topics: [
+            "Diagnostic Growth Audit",
+            "Cross-Functional Alignment Sprint",
+            "90-Day Commercial Execution Plan",
+        ],
+        speakers: [{ name: "Mansmith Senior Faculty", role: "Lead Strategy Advisors" }],
+        pricePhp: 185000,
+    },
+];
+
+export const SEMINAR_PROGRAMS = [
+    {
+        id: "prog-prosperity-forum",
+        title: "2026 Mansmith Prosperity Forum",
+        subtitle: "How to Pivot, Re-Think, and Rebuild Trust in a Soft Economy",
+        category: "Conferences",
+        dateLabel: "Dec 2, 2026",
+        timeLabel: "1:30 PM – 5:00 PM",
+        formatLabel: "Live via Zoom",
+        faculty: "Chiqui Escareal-Go & Josiah Go",
+        pricePhp: 4500,
+        priceNote: "Per seat · Group rates available",
+        audience: "CEOs, Founders, General Managers, and Senior Commercial Leaders",
+        modules: [
+            {
+                code: "01",
+                title: "The Reasoning Stack",
+                summary:
+                    "Separate cyclical noise from structural market shifts using structured decision-making frameworks under budget pressure.",
+            },
+            {
+                code: "02",
+                title: "The Business Model Pivot",
+                summary:
+                    "Reconfigure cost structure, offer packaging, and revenue streams to protect margin without eroding brand equity.",
+            },
+            {
+                code: "03",
+                title: "The Trust Leadership",
+                summary:
+                    "Align frontline teams, partners, and customers through clear accountability and transparent communication in uncertain quarters.",
+            },
+        ],
+    },
+    {
+        id: "prog-market-driving-summit",
+        title: "Market-Driving Innovation Summit",
+        subtitle: "Creating uncontested value propositions across B2B and consumer markets",
+        category: "Conferences",
+        dateLabel: "Oct 15, 2026",
+        timeLabel: "9:00 AM – 4:30 PM",
+        formatLabel: "Makati & Hybrid",
+        faculty: "Josiah Go & Chiqui Escareal-Go",
+        pricePhp: 8500,
+        priceNote: "Full-day pass with digital workbook",
+        audience: "Chief Marketing Officers, Product Directors, and Category Heads",
+        modules: [
+            {
+                code: "01",
+                title: "Market-Driven vs. Market-Driving",
+                summary:
+                    "Contrast incremental customer listening with proactive category creation and new value architectures.",
+            },
+            {
+                code: "02",
+                title: "Rebuilding the Value Curve",
+                summary:
+                    "Identify which legacy industry standards to eliminate or reduce while amplifying high-margin differentiators.",
+            },
+            {
+                code: "03",
+                title: "Go-to-Market Commercialization",
+                summary:
+                    "Translate strategic positioning into trade terms, sales force incentives, and launch milestones.",
+            },
+        ],
+    },
+    {
+        id: "prog-b2b-account-growth",
+        title: "Strategic Key Account & B2B Sales Mastery",
+        subtitle: "Protecting margins and expanding wallet share in enterprise accounts",
+        category: "Public Schedule",
+        dateLabel: "Nov 12–13, 2026",
+        timeLabel: "9:00 AM – 12:30 PM",
+        formatLabel: "Live via Zoom",
+        faculty: "Mansmith Commercial Practice",
+        pricePhp: 7800,
+        priceNote: "2-morning certification track",
+        audience: "National Sales Managers, Key Account Directors, and B2B Leads",
+        modules: [
+            {
+                code: "01",
+                title: "Buying Committee Mapping",
+                summary:
+                    "Diagnose economic buyers, technical evaluators, and internal champions across complex procurement cycles.",
+            },
+            {
+                code: "02",
+                title: "Value-Based Negotiation",
+                summary:
+                    "Move conversations from unit-price discounting toward total cost of ownership and multi-year SLA commitments.",
+            },
+            {
+                code: "03",
+                title: "Account Expansion Playbooks",
+                summary:
+                    "Build quarterly business reviews that uncover cross-division upsell opportunities.",
+            },
+        ],
+    },
+    {
+        id: "prog-brand-architecture",
+        title: "Brand Positioning & Portfolio Architecture",
+        subtitle: "Clarifying brand roles to eliminate cannibalization across SKUs",
+        category: "Public Schedule",
+        dateLabel: "Nov 24, 2026",
+        timeLabel: "1:00 PM – 5:00 PM",
+        formatLabel: "Live via Zoom",
+        faculty: "Chiqui Escareal-Go",
+        pricePhp: 5200,
+        priceNote: "Per participant · Case kit included",
+        audience: "Brand Managers, Marketing Leads, and Founder-Operators",
+        modules: [
+            {
+                code: "01",
+                title: "Portfolio Role Audit",
+                summary:
+                    "Assign clear margin, traffic, and prestige roles across flagship, flanker, and value product tiers.",
+            },
+            {
+                code: "02",
+                title: "Sharp Differentiation Statements",
+                summary:
+                    "Craft verifiable brand promises grounded in operational proof points rather than generic claims.",
+            },
+        ],
+    },
+    {
+        id: "prog-inhouse-strategy",
+        title: "Executive Strategy & Pivot Lab (In-House)",
+        subtitle: "Bespoke team workshop calibrated to your company financials and competitive landscape",
+        category: "In-House",
+        dateLabel: "Custom Schedule",
+        timeLabel: "4 to 12 Hours",
+        formatLabel: "On-Site or Live Virtual",
+        faculty: "Mansmith Senior Faculty",
+        pricePhp: 185000,
+        priceNote: "Up to 25 executives · Includes pre-work audit",
+        audience: "Executive Committees, BU Heads, and Cross-Functional Leadership Teams",
+        modules: [
+            {
+                code: "01",
+                title: "Pre-Workshop Commercial Diagnostic",
+                summary:
+                    "Confidential review of your current product mix, channel economics, and competitor moves prior to session day.",
+            },
+            {
+                code: "02",
+                title: "Live Strategy Working Session",
+                summary:
+                    "Facilitated decision sprint applying Mansmith frameworks directly to your active annual operating plan.",
+            },
+            {
+                code: "03",
+                title: "90-Day Accountability Roadmap",
+                summary:
+                    "Defined KPI owners, milestone dates, and executive review cadence ready for immediate rollout.",
+            },
+        ],
+    },
+];
+
+export const TESTIMONIALS_DATA = [
+    {
+        id: "ipi-cebu-bioderm",
+        index: "01",
+        metricValue: "500%",
+        outcome: "5-Year Sales Growth",
+        quote:
+            "By applying the marketing knowledge we learned from regularly attending trainings by Mansmith & Fielders, we were able to grow the sales of Bioderm Family Soap 500% in five years. This, in a category that is growing by less than 5% a year. What’s more, our brand now has its own slice whenever a pie chart is presented to show market share. Whereas before, we were anonymously lumped under the slice called “others”. Thanks to Josiah. The one on one session with you was especially helpful!",
+        author: "Stanley",
+        role: "VP, IPI Cebu",
+        programTag: "Executive Marketing & Advisory",
+    },
+    {
+        id: "fmcg-channel-pivot",
+        index: "02",
+        metricValue: "Margin+",
+        outcome: "Pack-Price Architecture",
+        quote:
+            "Instead of defaulting to margin-eroding trade discounts during a slow quarter, our commercial leads rebuilt our pack-price architecture after attending the Mansmith strategy workshops. We protected contribution margin across modern trade while expanding regional distributor depth.",
+        author: "Commercial Director",
+        role: "Consumer Goods Enterprise, Metro Manila",
+        programTag: "Market-Driving Innovation",
+    },
+    {
+        id: "b2b-account-growth",
+        index: "03",
+        metricValue: "2 Qtrs",
+        outcome: "Multi-Year SLA Retainers",
+        quote:
+            "Our key account managers walked away with a common language for mapping enterprise buying committees. Within two quarters of our custom in-house cohort, our team moved renewal conversations from unit pricing to multi-year service agreements.",
+        author: "VP for Enterprise Sales",
+        role: "Industrial & Logistics Group",
+        programTag: "In-House Commercial Cohort",
+    },
+    {
+        id: "leadership-alignment",
+        index: "04",
+        metricValue: "90 Days",
+        outcome: "Cross-Team Ownership",
+        quote:
+            "Having both marketing and operations leaders in the same Mansmith workshop closed long-standing blind spots. Every department left with explicit 90-day ownership and clear metrics instead of generic frameworks.",
+        author: "Managing Director",
+        role: "Retail & Distribution Network",
+        programTag: "Executive Strategy Lab",
+    },
+];
+
+export const CONFERENCES_CATALOG = [
+    {
+        id: "conf-market-masters",
+        logoKey: "market-masters",
+        title: "Mansmith Market Masters Conference",
+        categoryLabel: "C-Suite · Flagship",
+        track: "Executive & Innovation",
+        tagline: "High-powered C-Suite executive Marketing Conference of the year",
+        overview:
+            "Mansmith’s flagship executive gathering bringing together top CEOs, chief marketing officers, and seasoned practitioners to examine strategic growth levers, category leadership, and boardroom case lessons.",
+        audience: "CEOs, Presidents, CMOs, and Senior Business Unit Heads",
+        highlights: [
+            "C-suite panels on navigating shifting consumer and macro headwinds",
+            "Market-driving transformation stories from top Philippine brands",
+            "Live executive Q&A and strategic takeaway synthesis",
+        ],
+    },
+    {
+        id: "conf-innovation-summit",
+        logoKey: "innovation",
+        title: "Mansmith Innovation Summit",
+        categoryLabel: "Innovation · Awardees",
+        track: "Executive & Innovation",
+        tagline: "Innovative insights from the Mansmith Innovation Awardees",
+        overview:
+            "An in-depth showcase featuring Mansmith Innovation Awardees unpacking how they redesigned products, customer experiences, and business models to unlock new growth.",
+        audience: "Founders, Product Innovators, Strategy Leads, and R&D Heads",
+        highlights: [
+            "Breakthrough product, service, and business-model case studies",
+            "Commercializing innovation from prototype to profitable scale",
+            "Direct lessons from recognized Filipino innovators",
+        ],
+    },
+    {
+        id: "conf-brand-summit",
+        logoKey: "brand-summit",
+        title: "Brand Summit",
+        categoryLabel: "Brand Building",
+        track: "Commercial & Brand",
+        tagline: "Insights from world-class brand builders",
+        overview:
+            "Focused on brand positioning, equity architecture, and creative distinction so brands earn enduring pricing power and customer preference.",
+        audience: "Brand Directors, Marketing Managers, and Category Leaders",
+        highlights: [
+            "Sharpening brand differentiation in crowded categories",
+            "Balancing short-term performance demand with long-term equity",
+            "Real-world turnaround lessons from leading brand stewards",
+        ],
+    },
+    {
+        id: "conf-sales-summit",
+        logoKey: "sales-summit",
+        title: "Sales Summit",
+        categoryLabel: "Commercial Sales",
+        track: "Commercial & Brand",
+        tagline: "Different Sales Perspectives from industry leaders",
+        overview:
+            "A practical commercial summit equipping sales leaders with modern channel playbooks, trade negotiation rigor, and frontline team coaching models.",
+        audience: "VP Sales, National Sales Managers, and Trade Marketing Leads",
+        highlights: [
+            "Multi-channel execution across modern trade, general trade, and digital",
+            "Protecting gross margin under promotional pressure",
+            "High-accountability sales coaching and territory discipline",
+        ],
+    },
+    {
+        id: "conf-b2b-summit",
+        logoKey: "b2b-summit",
+        title: "Mansmith B2B Summit",
+        categoryLabel: "Enterprise B2B",
+        track: "Commercial & Brand",
+        tagline:
+            "Strategies and secrets to developing successful B2B marketing and engagements",
+        overview:
+            "Dedicated exclusively to enterprise-to-enterprise commerce—from complex buying-committee alignment to consultative value propositions and key account expansion.",
+        audience: "B2B Directors, Enterprise Account Executives, and Industrial Marketers",
+        highlights: [
+            "Mapping multi-stakeholder enterprise procurement journeys",
+            "Value-based selling beyond lowest-bid price competition",
+            "Long-term client retention and account growth playbooks",
+        ],
+    },
+    {
+        id: "conf-ymma-summit",
+        logoKey: "ymma-summit",
+        title: "Young Market Masters Summit",
+        categoryLabel: "Next-Gen Leaders",
+        track: "Executive & Innovation",
+        tagline: "New Insights from the Young Market Masters Awardees",
+        overview:
+            "Featuring Mansmith YMMA winners under 35 sharing fresh playbooks on rapid brand turnarounds, digital-native execution, and entrepreneurial leadership.",
+        audience: "Rising Brand Managers, High-Potential Leaders, and Growth Teams",
+        highlights: [
+            "Playbooks behind award-winning campaigns by leaders aged 35 and under",
+            "Agile commercial testing with lean marketing budgets",
+            "Career acceleration lessons from recent YMMA recipients",
+        ],
+    },
+    {
+        id: "conf-day8-msme",
+        logoKey: "day8-msme",
+        title: "Day 8 MSME Summit",
+        categoryLabel: "MSMEs & Founders",
+        track: "MSME & Youth",
+        tagline: "Powered by Mansmith for MSMEs & Entrepreneurs",
+        overview:
+            "Built in partnership with Day 8 Business Academy to give small and medium enterprise owners practical blueprints on cash discipline, differentiation, and sustainable scaling.",
+        audience: "MSME Founders, Family Business Owners, and Growing Entrepreneurs",
+        highlights: [
+            "Breaking out of price wars through focused differentiation",
+            "Structuring lean operations and working-capital discipline",
+            "Scaling regional and niche businesses into resilient brands",
+        ],
+    },
+    {
+        id: "conf-senseitional",
+        logoKey: "senseitional",
+        title: "Senseitional Student Summit",
+        categoryLabel: "Youth & Academe",
+        track: "MSME & Youth",
+        tagline: "Powered by Mansmith for HS, College Students, Faculty & Parents",
+        overview:
+            "An interactive learning conference bridging classroom theory and real business judgment for students, educators, and parents.",
+        audience: "High School & College Students, Business Faculty, and Parents",
+        highlights: [
+            "Developing entrepreneurial thinking and practical career readiness",
+            "Real-world marketing case breakdowns tailored for young learners",
+            "Mentorship perspectives from practitioners and educators",
+        ],
+    },
+];
+
+export const AWARD_PROGRAMS = [
+    {
+        id: "award-innovation",
+        logoKey: "innovation",
+        acronym: "MIA",
+        name: "Mansmith Innovation Awards",
+        track: "Innovation & Sales",
+        cadence: "Annual Recognition · Global & Local",
+        tagline:
+            "This award seeks to recognize Filipino innovators and inspire future innovators, and for both to be celebrated not just in the Philippines but also globally.",
+        description:
+            "Recognizing trailblazing Filipino innovators transforming products, services, and business models across industries while inspiring the next wave of creators worldwide.",
+        eligibility:
+            "Filipino founders, intrapreneurs, and product/service teams delivering verifiable breakthrough innovation.",
+        criteria: [
+            "Market-driving value innovation beyond incremental tweaks",
+            "Commercial scalability, adoption, and operational proof",
+            "Inspirational impact for emerging Filipino innovators",
+        ],
+    },
+    {
+        id: "award-ymma",
+        logoKey: "ymma",
+        acronym: "YMMA",
+        name: "Mansmith Young Market Masters Awards",
+        track: "Marketing & Mentorship",
+        cadence: "Annual Recognition · Since 2006",
+        tagline:
+            "35 years and below, who excel in marketing, sales, digital, innovation and entrepreneurship.",
+        description:
+            "The premier national distinction honoring high-performing young Filipino leaders aged 35 and below who deliver measurable business turnarounds and category growth.",
+        eligibility:
+            "Marketing, sales, digital, innovation, and entrepreneurial leaders aged 35 years and below.",
+        criteria: [
+            "Measurable business turnaround or category growth impact",
+            "Originality in marketing, sales, digital, or product execution",
+            "Ethical leadership and community/team contribution",
+        ],
+    },
+    {
+        id: "award-mmma",
+        logoKey: "mmma",
+        acronym: "MMMA",
+        name: "Mansmith Market Masters Awards",
+        track: "Marketing & Mentorship",
+        cadence: "Senior Mentorship Recognition",
+        tagline:
+            "First and only mentoring recognition for senior marketers, based not on corporate performance, but on mentoring of Mansmith YMMA Winners.",
+        description:
+            "Created to honor seasoned marketing and commercial executives whose guidance and coaching helped shape Mansmith Young Market Masters Awardees.",
+        eligibility:
+            "Senior marketing executives and leaders who directly mentored Mansmith YMMA winners.",
+        criteria: [
+            "Direct mentorship of winning Mansmith YMMA awardees",
+            "Enduring talent development and leadership stewardship",
+            "Commitment to raising industry standards across generations",
+        ],
+    },
+    {
+        id: "award-we",
+        logoKey: "we-awards",
+        acronym: "WE AWARDS",
+        name: "The WE Awards for Purposeful Entrepreneurship",
+        track: "Entrepreneurship",
+        cadence: "Purposeful Entrepreneurship",
+        tagline:
+            "For successful entrepreneurs who are able to balance business and family while leading or helping communities to thrive.",
+        description:
+            "Celebrating values-driven entrepreneurs who build resilient, profitable enterprises without sacrificing family stewardship or community upliftment.",
+        eligibility:
+            "Founders and entrepreneurs demonstrating sustained business performance, family stewardship, and civic impact.",
+        criteria: [
+            "Sustained enterprise resilience and commercial discipline",
+            "Harmonious stewardship of family and business responsibilities",
+            "Active leadership helping communities and stakeholders thrive",
+        ],
+    },
+    {
+        id: "award-sales-masters",
+        logoKey: "sales-masters",
+        acronym: "MSMA",
+        name: "Mansmith Sales Masters Awards",
+        track: "Innovation & Sales",
+        cadence: "First-of-Its-Kind Sales Distinction",
+        tagline:
+            "The first-of-its-kind industry recognition honors sales professionals who aspire to drive the industry forward with integrity in the Philippines, inspiring networks along the way.",
+        description:
+            "Dedicated to exemplary Philippine sales leaders who elevate commercial discipline, ethical client relationships, and high-trust network leadership.",
+        eligibility:
+            "High-impact Philippine sales leaders, VPs, directors, and frontline commercial builders.",
+        criteria: [
+            "Consistent revenue and account excellence grounded in integrity",
+            "Elevating sales professionalism and coaching frontline networks",
+            "Long-term client trust and ethical trade execution",
+        ],
+    },
+];
+
+export const COURSE_DISCIPLINES = [
+    { id: "marketing", index: "01", label: "Marketing", courseCount: 24 },
+    { id: "sales", index: "02", label: "Sales", courseCount: 18 },
+    { id: "strategy", index: "03", label: "Strategy", courseCount: 16 },
+    { id: "innovation", index: "04", label: "Innovation", courseCount: 14 },
+];
+
+export const PRACTICE_TRACKS = [
+    {
+        id: "practice-marketing",
+        index: "01",
+        title: "Marketing",
+        courseCount: 24,
+        summary:
+            "Brand architecture, category differentiation, consumer insight translation, and defending price premiums across competitive markets.",
+        image: ASSET_URLS.trackMarketing,
+        imageAlt: "Minimalist dark obsidian glass prisms and brushed champagne gold growth bars",
+        keyTopics: [
+            "Brand Positioning & Portfolio Architecture",
+            "Value-Driven Pricing & Margin Defense",
+            "Consumer Segmentation Strategy",
+        ],
+        linkedProgramId: "prog-brand-architecture",
+        linkedProgramTitle: "Brand Positioning & Portfolio Architecture",
+    },
+    {
+        id: "practice-innovation",
+        index: "02",
+        title: "Innovation",
+        courseCount: 14,
+        summary:
+            "Market-driving value curve reconstruction, non-customer conversion, and disciplined product-to-commercialization scale.",
+        image: ASSET_URLS.trackInnovation,
+        imageAlt: "Warm luminous filament inside a dark smoked glass sphere on basalt stone",
+        keyTopics: [
+            "Value Curve Reconstruction",
+            "Non-Customer Conversion Playbooks",
+            "Rapid Venture & Offer Validation",
+        ],
+        linkedProgramId: "prog-market-driving-summit",
+        linkedProgramTitle: "Market-Driving Innovation Summit",
+    },
+    {
+        id: "practice-sales-management",
+        index: "03",
+        title: "Sales Management",
+        courseCount: 10,
+        summary:
+            "Territory cadence, trade channel economics, quota architecture, and high-accountability coaching for commercial directors.",
+        image: ASSET_URLS.trackSalesMgmt,
+        imageAlt: "Brushed brass ascending trajectory sculpture with dark obsidian blocks in a boardroom",
+        keyTopics: [
+            "Distribution & Channel Economics",
+            "High-Accountability Sales Coaching",
+            "Trade Margin & Promotion Governance",
+        ],
+        linkedProgramId: "prog-b2b-account-growth",
+        linkedProgramTitle: "Strategic Key Account & B2B Sales Mastery",
+    },
+    {
+        id: "practice-sales",
+        index: "04",
+        title: "Sales",
+        courseCount: 18,
+        summary:
+            "Enterprise buying-committee mapping, consultative negotiation, and long-term account expansion beyond price discounting.",
+        image: ASSET_URLS.trackSales,
+        imageAlt: "Two executives reviewing financial performance charts on a dark walnut table",
+        keyTopics: [
+            "Buying Committee Alignment",
+            "Value-Based B2B Negotiation",
+            "Multi-Year Account Expansion",
+        ],
+        linkedProgramId: "prog-b2b-account-growth",
+        linkedProgramTitle: "Strategic Key Account & B2B Sales Mastery",
+    },
+    {
+        id: "practice-strategy",
+        index: "05",
+        title: "Strategy",
+        courseCount: 16,
+        summary:
+            "Executive reasoning frameworks, business model pivots, competitive counter-moves, and trust leadership in soft cycles.",
+        image: ASSET_URLS.trackStrategy,
+        imageAlt: "Brushed gold and matte black anodized chess king on a dark slate grid board",
+        keyTopics: [
+            "The Reasoning Stack",
+            "The Business Model Pivot",
+            "Capital & Portfolio Focus",
+        ],
+        linkedProgramId: "prog-prosperity-forum",
+        linkedProgramTitle: "2026 Mansmith Prosperity Forum",
+    },
+    {
+        id: "practice-entrepreneurship",
+        index: "06",
+        title: "Entrepreneurship",
+        courseCount: 12,
+        summary:
+            "Opportunity spotting, resilient business model engineering, and working-capital discipline for founders and MSME leaders.",
+        image: ASSET_URLS.trackEntrepreneurship,
+        imageAlt: "Architectural drafting desk with eyeglasses, matte black pen, and brass compass at dusk",
+        keyTopics: [
+            "Opportunity Spotting & Validation",
+            "Resilient Business Model Design",
+            "90-Day Commercial Execution",
+        ],
+        linkedProgramId: "prog-inhouse-strategy",
+        linkedProgramTitle: "Executive Strategy & Pivot Lab (In-House)",
+    },
+];
+
+export const TRAINING_GROUP_DIVISIONS = [
+    {
+        id: "div-in-house",
+        index: "01",
+        logoKey: "in-house",
+        name: "In-House Seminar",
+        shortLabel: "Enterprise Advisory",
+        audienceLabel: "Corporate Teams",
+        track: "Corporate & Executive",
+        accentFrom: "#E8C74E",
+        accentTo: "#64748B",
+        tagline: "Over 1000 companies helped by Mansmith top notch speakers",
+        overview:
+            "Tailored boardroom and company-wide learning engagements built around your active commercial numbers, product portfolio, and competitive challenges—facilitated directly by Mansmith’s senior practitioner faculty.",
+        idealFor: "Executive Committees, Business Unit Heads, and Commercial Teams",
+        deliveryFormat: "On-Site Boardroom or Live Virtual Cohort",
+        highlights: [
+            "Pre-session diagnostic calibrated to your P&L and channel realities",
+            "Custom case exercises across marketing, sales, strategy, and innovation",
+            "1,000+ Philippine and regional corporations served across industries",
+        ],
+    },
+    {
+        id: "div-continuum",
+        index: "02",
+        logoKey: "continuum",
+        name: "Continuum Academy Inc.",
+        shortLabel: "Innovation Hub",
+        audienceLabel: "Business Model Architects",
+        track: "Corporate & Executive",
+        accentFrom: "#2395B8",
+        accentTo: "#133E68",
+        tagline: "Business Model and Innovation Hub of Mansmith",
+        overview:
+            "Mansmith’s dedicated capability center for business model innovation, value-curve reconstruction, and category creation—guiding leadership teams from incremental tweaks to durable competitive moats.",
+        idealFor: "CEOs, Strategy Officers, Product Leads, and Transformation Teams",
+        deliveryFormat: "Executive Sprints, Innovation Labs & Advisory Workshops",
+        highlights: [
+            "Proprietary business model canvas and profit-engine diagnostics",
+            "Market-driving innovation frameworks for uncontested growth",
+            "Structured commercialization roadmaps from prototype to scale",
+        ],
+    },
+    {
+        id: "div-day8",
+        index: "03",
+        logoKey: "day8",
+        name: "Day 8 Business Academy",
+        shortLabel: "SME Learning Platform",
+        audienceLabel: "MSMEs & Founders",
+        track: "SME & Youth",
+        accentFrom: "#E8C74E",
+        accentTo: "#3E757B",
+        tagline:
+            "Subscription-based platform for SMEs looking for affordable, yet high-impact online business courses",
+        overview:
+            "An accessible, practitioner-led digital learning academy empowering small and medium enterprise founders and operators with practical playbooks in marketing, finance, operations, and scaling.",
+        idealFor: "SME Owners, Family Business Successors, and Growing Startups",
+        deliveryFormat: "On-Demand Subscription Library & MSME Summits",
+        highlights: [
+            "Bite-sized, immediately actionable modules priced for growing MSMEs",
+            "Foundational playbooks on cash discipline, pricing, and differentiation",
+            "Access to seasoned entrepreneurs and Mansmith practitioner mentors",
+        ],
+    },
+    {
+        id: "div-sensei",
+        index: "04",
+        logoKey: "sensei",
+        name: "Sensei Academy",
+        shortLabel: "Next-Gen Readiness",
+        audienceLabel: "High School & College",
+        track: "SME & Youth",
+        accentFrom: "#2BB673",
+        accentTo: "#28A9E0",
+        tagline:
+            "Offering classes not usually taught in schools for high school and college students",
+        overview:
+            "Bridging the gap between academic theory and real-world commercial judgment through engaging classes in practical marketing, entrepreneurship, decision-making, and career readiness.",
+        idealFor: "High School & College Students, Student Leaders, and Faculty",
+        deliveryFormat: "Interactive Youth Workshops & Senseitional Summits",
+        highlights: [
+            "Real-world business thinking and street-smart career foundations",
+            "Hands-on case challenges that sharpen communication and judgment",
+            "Mentorship exposure to young market masters and industry builders",
+        ],
+    },
+    {
+        id: "div-coach",
+        index: "05",
+        logoKey: "coach",
+        name: "Coach Institute",
+        shortLabel: "Corporate Achievers",
+        audienceLabel: "People & Service Leaders",
+        track: "Corporate & Executive",
+        accentFrom: "#C8372D",
+        accentTo: "#E67E22",
+        tagline:
+            "Change management, people management, customer service and presentation skills, and more",
+        overview:
+            "The Corporate Achievers Institute equips managers and frontline professionals with essential human-performance capabilities—from leading organizational change to executive presence and service excellence.",
+        idealFor: "Middle Managers, Team Leads, HR Partners, and Frontline Staff",
+        deliveryFormat: "Facilitated Corporate Workshops & Skill Bootcamps",
+        highlights: [
+            "Change management and people leadership for high-trust teams",
+            "Executive presentation skills and persuasive stakeholder communication",
+            "Customer service architecture that turns frontline moments into loyalty",
+        ],
+    },
+];
+
+export const FEATURED_BOOKS = [
+    {
+        id: "mentors-lens-8ps",
+        index: "01",
+        title: "The Mansmith Mentors' Lens: The 8 P's of Marketing",
+        editors: "Edited by Chiqui Escareal-Go · With Mansmith Mentors",
+        format: "Paperback Anthology",
+        summary:
+            "Essential practitioner perspectives uniting positioning, product, packaging, pricing, placement, people, promotions, and profit protection in one desk reference.",
+        topics: "Value Architecture · Brand Positioning · Channel Execution",
+        shopeeUrl: "https://shopee.ph/search?keyword=The%20Mansmith%20Mentors%20Lens",
+    },
+    {
+        id: "marketing-breakthroughs",
+        index: "02",
+        title: "Marketing Breakthroughs from Trials",
+        editors: "Edited by Chiqui Escareal-Go & Ned Roberto",
+        format: "Turnaround Case Volume",
+        summary:
+            "First-hand Philippine business turnaround lessons documenting how brands overcame stagnant categories, trade pressure, and commercial headwinds.",
+        topics: "Turnaround Strategy · Pricing Discipline · Category Growth",
+        shopeeUrl:
+            "https://shopee.ph/search?keyword=Marketing%20Breakthroughs%20from%20Trials%20Mansmith",
+    },
+    {
+        id: "rising-50-leaders",
+        index: "03",
+        title: "RISING: Inspiring Stories of Resilience and Hope",
+        editors: "40th Anniversary Commemorative Edition · 50 Leaders",
+        format: "Hardbound / Special Edition",
+        summary:
+            "Fifty candid leadership stories from Filipino founders and executives navigating pivotal transitions with grit, clarity, and commercial stewardship.",
+        topics: "Founder Resilience · Trust Leadership · Long-Term Stewardship",
+        shopeeUrl: "https://shopee.ph/search?keyword=RISING%20Mansmith%20and%20Fielders",
+    },
+];

@@ -1,0 +1,671 @@
+/* Mansmith 3D Showcase - Modals, Drawers, Toast & Floating Utilities */
+
+.o_mansmith_showcase_root .ms-toast {
+    position: fixed;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    z-index: 50;
+    display: flex;
+    max-width: 24rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(232, 199, 78, 0.45);
+    background-color: #0e111d;
+    color: #ffffff;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75);
+}
+
+.o_mansmith_showcase_root .ms-toast-copy {
+    min-width: 0;
+    flex: 1;
+}
+
+.o_mansmith_showcase_root .ms-toast-kicker {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #e8c74e;
+}
+
+.o_mansmith_showcase_root .ms-toast-title {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.o_mansmith_showcase_root .ms-toast-close {
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0.25rem;
+}
+
+.o_mansmith_showcase_root .ms-back-top-btn {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    z-index: 40;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: #0e111d;
+    color: #e8c74e;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+.o_mansmith_showcase_root .ms-back-top-btn:hover {
+    border-color: #e8c74e;
+    background-color: #151a2e;
+}
+
+.o_mansmith_showcase_root .ms-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(4, 5, 10, 0.82);
+    backdrop-filter: blur(12px);
+}
+
+.o_mansmith_showcase_root .ms-modal-backdrop.is-top {
+    align-items: flex-start;
+    padding-top: 4rem;
+}
+
+@media (min-width: 640px) {
+    .o_mansmith_showcase_root .ms-modal-backdrop.is-top {
+        padding-top: 6rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-modal-panel {
+    max-height: 90vh;
+    width: 100%;
+    max-width: 36rem;
+    overflow-y: auto;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: #0e111d;
+    padding: 1.5rem;
+    color: #f1f5f9;
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.85);
+}
+
+.o_mansmith_showcase_root .ms-modal-panel.is-wide {
+    max-width: 42rem;
+}
+
+.o_mansmith_showcase_root .ms-modal-panel.is-medium {
+    max-width: 32rem;
+}
+
+.o_mansmith_showcase_root .ms-modal-panel.is-narrow {
+    max-width: 28rem;
+}
+
+@media (min-width: 640px) {
+    .o_mansmith_showcase_root .ms-modal-panel {
+        padding: 2rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-modal-top-bar {
+    margin: -1.5rem -1.5rem 1.5rem;
+    height: 6px;
+}
+
+@media (min-width: 640px) {
+    .o_mansmith_showcase_root .ms-modal-top-bar {
+        margin: -2rem -2rem 1.5rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.o_mansmith_showcase_root .ms-modal-title {
+    margin: 0.5rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-modal-title.is-sm {
+    margin-top: 0;
+    font-size: 1.25rem;
+}
+
+.o_mansmith_showcase_root .ms-modal-sub {
+    margin: 0.35rem 0 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root .ms-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: #151a2e;
+    color: #cbd5e1;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.o_mansmith_showcase_root .ms-close-btn:hover {
+    border-color: #e8c74e;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-modal-copy {
+    margin: 1.25rem 0 0;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root .ms-modal-info-box {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #07080f;
+    font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+    .o_mansmith_showcase_root .ms-modal-info-box.is-two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.o_mansmith_showcase_root .ms-info-kicker {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root .ms-info-val {
+    display: block;
+    margin-top: 0.2rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-modal-section {
+    margin-top: 1.5rem;
+}
+
+.o_mansmith_showcase_root .ms-modal-sec-title {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #e8c74e;
+}
+
+.o_mansmith_showcase_root .ms-module-list {
+    margin-top: 0.75rem;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.o_mansmith_showcase_root .ms-module-card {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #07080f;
+}
+
+.o_mansmith_showcase_root .ms-module-code {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #e8c74e;
+}
+
+.o_mansmith_showcase_root .ms-module-title {
+    margin: 0.25rem 0 0;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-module-sum {
+    margin: 0.35rem 0 0;
+    font-size: 0.875rem;
+    color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root .ms-bullet-list {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.65rem;
+    font-size: 0.875rem;
+    color: #e2e8f0;
+}
+
+.o_mansmith_showcase_root .ms-bullet-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.o_mansmith_showcase_root .ms-bullet-list .ms-diamond {
+    margin-top: 0.5rem;
+}
+
+.o_mansmith_showcase_root .ms-modal-foot {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .o_mansmith_showcase_root .ms-modal-foot {
+        flex-direction: row;
+    }
+    .o_mansmith_showcase_root .ms-modal-foot.is-split {
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+.o_mansmith_showcase_root .ms-price-note-inline {
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+/* Registration Cart Drawer */
+.o_mansmith_showcase_root .ms-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: flex-end;
+    background-color: rgba(4, 5, 10, 0.82);
+    backdrop-filter: blur(12px);
+}
+
+.o_mansmith_showcase_root .ms-drawer-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 28rem;
+    height: 100%;
+    border-left: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: #0e111d;
+    padding: 1.5rem;
+    color: #f1f5f9;
+}
+
+.o_mansmith_showcase_root .ms-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.o_mansmith_showcase_root .ms-drawer-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.o_mansmith_showcase_root .ms-drawer-title {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 1.25rem;
+}
+
+.o_mansmith_showcase_root .ms-drawer-state-card {
+    padding: 1.75rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: #07080f;
+    text-align: center;
+}
+
+.o_mansmith_showcase_root .ms-state-title {
+    margin: 0.75rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-state-copy {
+    margin: 0.5rem 0 1.25rem;
+    font-size: 0.875rem;
+    color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root .ms-state-ref {
+    margin: 0 0 1rem;
+    font-size: 0.75rem;
+    color: #e8c74e;
+}
+
+.o_mansmith_showcase_root .ms-cart-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.o_mansmith_showcase_root .ms-cart-item {
+    padding: 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #07080f;
+}
+
+.o_mansmith_showcase_root .ms-cart-item-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.o_mansmith_showcase_root .ms-cart-item-title {
+    margin: 0.15rem 0 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-cart-item-sub {
+    margin: 0.15rem 0 0;
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root .ms-trash-btn {
+    border: 0;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 0.25rem;
+}
+
+.o_mansmith_showcase_root .ms-trash-btn:hover {
+    color: #fb7185;
+}
+
+.o_mansmith_showcase_root .ms-cart-item-foot {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.o_mansmith_showcase_root .ms-qty-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: #151a2e;
+}
+
+.o_mansmith_showcase_root .ms-qty-box button {
+    border: 0;
+    background: transparent;
+    color: #cbd5e1;
+    cursor: pointer;
+    padding: 0.25rem;
+}
+
+.o_mansmith_showcase_root .ms-qty-box span {
+    min-width: 1.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-cart-item-total {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-drawer-foot {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.o_mansmith_showcase_root .ms-tier-alert {
+    margin: 0 0 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(232, 199, 78, 0.4);
+    background-color: rgba(232, 199, 78, 0.1);
+    font-size: 0.75rem;
+    color: #fbf0c4;
+}
+
+.o_mansmith_showcase_root .ms-subtotal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root .ms-subtotal-row strong {
+    font-size: 1.25rem;
+    color: #ffffff;
+}
+
+/* Account & Privacy */
+.o_mansmith_showcase_root .ms-account-body {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.o_mansmith_showcase_root .ms-member-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #07080f;
+}
+
+.o_mansmith_showcase_root .ms-member-name {
+    margin: 0;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-member-email {
+    margin: 0;
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root .ms-account-bag-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(232, 199, 78, 0.4);
+    background-color: #07080f;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.o_mansmith_showcase_root .ms-text-gold-link {
+    border: 0;
+    background: transparent;
+    color: #e8c74e;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.o_mansmith_showcase_root .ms-privacy-copy {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root .ms-privacy-copy a {
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #e8c74e;
+}
+
+/* Search Modal */
+.o_mansmith_showcase_root .ms-search-panel {
+    width: 100%;
+    max-width: 42rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-color: #0e111d;
+    color: #f1f5f9;
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.85);
+}
+
+.o_mansmith_showcase_root .ms-search-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.o_mansmith_showcase_root .ms-search-field {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.o_mansmith_showcase_root .ms-search-field:focus {
+    outline: none;
+}
+
+.o_mansmith_showcase_root .ms-search-results {
+    max-height: 65vh;
+    overflow-y: auto;
+    padding: 1.25rem;
+}
+
+.o_mansmith_showcase_root .ms-search-empty {
+    padding: 2.5rem 0;
+    text-align: center;
+}
+
+.o_mansmith_showcase_root .ms-search-groups {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.o_mansmith_showcase_root .ms-search-group-list {
+    margin-top: 0.5rem;
+    display: grid;
+    gap: 0.45rem;
+}
+
+.o_mansmith_showcase_root .ms-search-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #07080f;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+}
+
+.o_mansmith_showcase_root .ms-search-row:hover {
+    border-color: rgba(232, 199, 78, 0.6);
+}
+
+.o_mansmith_showcase_root .ms-search-row-title {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-search-row-sub {
+    display: block;
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .o_mansmith_showcase_root * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

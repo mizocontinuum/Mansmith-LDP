@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mansmith_3d_showcase.PracticeEvents">
+        <section id="practice-events" aria-labelledby="practice-tracks-heading" class="o_mansmith_showcase_root ms-practice-section">
+            <div aria-hidden="true" class="ms-practice-glow"/>
+
+            <div class="ms-container ms-section-pad">
+                <!-- Part 1: 6 Executive Practice Tracks -->
+                <div class="ms-section-split-head">
+                    <div>
+                        <p class="ms-eyebrow">Curriculum Disciplines</p>
+                        <h2 id="practice-tracks-heading" class="ms-title">Executive Practice Tracks</h2>
+                    </div>
+                    <p class="ms-lead-right">
+                        Select a core discipline to inspect flagship curriculum topics and
+                        2026 executive outlines.
+                    </p>
+                </div>
+
+                <div class="ms-practice-grid">
+                    <t t-foreach="tracks" t-as="track" t-key="track.id">
+                        <button
+                            type="button"
+                            t-att-aria-pressed="state.selectedTrackId === track.id ? 'true' : 'false'"
+                            t-on-click="() => this.onToggleTrack(track.id)"
+                            t-att-class="state.selectedTrackId === track.id ? 'ms-track-card is-selected' : 'ms-track-card'"
+                        >
+                            <div class="ms-track-thumb">
+                                <img
+                                    t-if="!state.failedImages[track.id]"
+                                    t-att-src="track.image"
+                                    t-att-alt="track.imageAlt"
+                                    t-on-error="() => this.onImageError(track.id)"
+                                    class="ms-track-thumb-img"
+                                />
+                                <div t-else="" class="ms-track-thumb-fallback">Tracks</div>
+                                <div aria-hidden="true" class="ms-track-thumb-fade"/>
+                            </div>
+
+                            <div class="ms-track-body">
+                                <div class="ms-track-top">
+                                    <span class="ms-track-kicker ms-tabular">
+                                        <t t-esc="track.index"/> · <t t-esc="track.courseCount"/> Courses
+                                    </span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-track-arrow" aria-hidden="true">
+                                        <path d="M7 7h10v10"/>
+                                        <path d="M7 17 17 7"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="ms-track-title" t-esc="track.title"/>
+                                    <p class="ms-track-topic" t-esc="track.keyTopics[0]"/>
+                                </div>
+                            </div>
+                        </button>
+                    </t>
+                </div>
+
+                <!-- Selected Practice Track Disclosure Panel -->
+                <div t-if="selectedTrack" class="ms-track-disclosure">
+                    <div class="ms-track-disclosure-head">
+                        <div>
+                            <p class="ms-eyebrow ms-tabular">
+                                <t t-esc="selectedTrack.index"/> · <t t-esc="selectedTrack.title"/> Practice · <t t-esc="selectedTrack.courseCount"/> Executive Courses
+                            </p>
+                            <p class="ms-disclosure-summary" t-esc="selectedTrack.summary"/>
+                        </div>
+
+                        <div class="ms-disclosure-actions">
+                            <button
+                                type="button"
+                                t-on-click="() => this.onViewOutline(selectedTrack.linkedProgramId)"
+                                class="ms-btn-outline"
+                            >
+                                <span>View <t t-esc="selectedTrack.linkedProgramTitle"/></span>
+                            </button>
+                            <button
+                                type="button"
+                                t-on-click="() => this.onInquireTrack(selectedTrack.title)"
+                                class="ms-btn-gold"
+                            >
+                                <span>Request <t t-esc="selectedTrack.title"/> Syllabus</span>
+                            </button>
+                            <button
+                                type="button"
+                                t-on-click="onCloseTrack"
+                                aria-label="Close practice track details"
+                                class="ms-arrow-btn"
+                            >
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M18 6 6 18"/>
+                                    <path d="m6 6 12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ms-disclosure-topics">
+                        <t t-foreach="selectedTrack.keyTopics" t-as="topic" t-key="topic">
+                            <div class="ms-disclosure-topic-chip">
+                                <span class="ms-gold-text ms-bold ms-tabular" t-esc="'0' + (topic_index + 1)"/>
+                                <span t-esc="topic"/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- Part 2: Upcoming Events 3-Card Stage -->
+                <div class="ms-upcoming-block">
+                    <div class="ms-section-split-head">
+                        <div>
+                            <p class="ms-eyebrow">2026 Executive Calendar</p>
+                            <h2 class="ms-title">Upcoming Events</h2>
+                            <p class="ms-lead">
+                                Check out what’s new in our company — select any session on
+                                the right to preview it on stage.
+                            </p>
+                        </div>
+
+                        <div class="ms-stepper-bar">
+                            <div class="ms-cam-group">
+                                <button type="button" t-on-click="() => this.onCycleSpotlight(-1)" aria-label="Previous upcoming event" class="ms-cam-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="m12 19-7-7 7-7"/>
+                                        <path d="M19 12H5"/>
+                                    </svg>
+                                </button>
+                                <span class="ms-counter ms-tabular" t-esc="spotlightCounterLabel"/>
+                                <button type="button" t-on-click="() => this.onCycleSpotlight(1)" aria-label="Next upcoming event" class="ms-cam-btn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M5 12h14"/>
+                                        <path d="m12 5 7 7-7 7"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <button type="button" t-on-click="onSeeAllEvents" class="ms-see-all-btn">
+                                <span>See all</span>
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M5 12h14"/>
+                                    <path d="m12 5 7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ms-upcoming-grid">
+                        <!-- Active Left Spotlight -->
+                        <article class="ms-spotlight-card">
+                            <div class="ms-spotlight-media">
+                                <img
+                                    t-if="!state.failedImages[spotlightEvent.id]"
+                                    t-att-src="spotlightMedia.image"
+                                    t-att-alt="spotlightMedia.imageAlt"
+                                    t-on-error="() => this.onImageError(spotlightEvent.id)"
+                                    t-att-class="spotlightMedia.isPoster ? 'ms-img-cover is-top' : 'ms-img-cover'"
+                                />
+                                <div t-else="" class="ms-spotlight-fallback">
+                                    <p t-esc="spotlightEvent.title"/>
+                                </div>
+                                <div aria-hidden="true" class="ms-spotlight-fade"/>
+                            </div>
+
+                            <div class="ms-spotlight-body">
+                                <div>
+                                    <div class="ms-spotlight-top">
+                                        <div>
+                                            <div class="ms-spotlight-meta">
+                                                <span class="ms-tabular ms-gold-text">
+                                                    <t t-esc="spotlightEvent.timeLabel"/> (Asia/Manila)
+                                                </span>
+                                                <span aria-hidden="true">·</span>
+                                                <span t-esc="spotlightEvent.formatLabel"/>
+                                            </div>
+                                            <h3 class="ms-spotlight-title" t-esc="spotlightEvent.title"/>
+                                        </div>
+
+                                        <div class="ms-date-plinth">
+                                            <span class="ms-date-month" t-esc="spotlightMedia.month"/>
+                                            <span class="ms-date-day ms-tabular" t-esc="spotlightMedia.day"/>
+                                        </div>
+                                    </div>
+
+                                    <p class="ms-spotlight-sub" t-esc="spotlightEvent.subtitle"/>
+                                    <p class="ms-spotlight-faculty">
+                                        <strong t-esc="spotlightEvent.faculty"/> · <span t-esc="spotlightModuleNames"/>
+                                    </p>
+                                </div>
+
+                                <div class="ms-spotlight-footer">
+                                    <div>
+                                        <p class="ms-price ms-tabular" t-esc="formatPrice(spotlightEvent.pricePhp)"/>
+                                        <p class="ms-price-note" t-esc="spotlightEvent.priceNote"/>
+                                    </div>
+
+                                    <div class="ms-btn-cluster">
+                                        <button
+                                            type="button"
+                                            t-on-click="() => this.onViewOutline(spotlightEvent.id)"
+                                            class="ms-btn-outline"
+                                        >
+                                            Course Outline
+                                        </button>
+                                        <button
+                                            type="button"
+                                            t-on-click="() => this.onAddProgram(spotlightEvent)"
+                                            t-att-class="getQty(spotlightEvent.id) &gt; 0 ? 'ms-btn-gold-outline ms-tabular' : 'ms-btn-gold'"
+                                        >
+                                            <t t-if="getQty(spotlightEvent.id) &gt; 0">
+                                                Add Seat (<t t-esc="getQty(spotlightEvent.id)"/>)
+                                            </t>
+                                            <t t-else="">Reserve Seat</t>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Right Interactive Event Queue -->
+                        <div class="ms-upcoming-queue">
+                            <t t-foreach="queuedEvents" t-as="program" t-key="program.id">
+                                <article class="ms-queue-card">
+                                    <button
+                                        type="button"
+                                        t-on-click="() => this.onSelectEvent(program.id)"
+                                        class="ms-queue-trigger"
+                                    >
+                                        <div class="ms-queue-row">
+                                            <div class="ms-queue-thumb">
+                                                <img
+                                                    t-att-src="getMediaFor(program.id).image"
+                                                    t-att-alt="getMediaFor(program.id).imageAlt"
+                                                    t-att-class="getMediaFor(program.id).isPoster ? 'ms-img-cover is-top' : 'ms-img-cover'"
+                                                />
+                                            </div>
+                                            <div class="ms-queue-meta">
+                                                <div class="ms-queue-kicker-row">
+                                                    <span class="ms-gold-text ms-tabular">
+                                                        <t t-esc="getMediaFor(program.id).month"/> <t t-esc="getMediaFor(program.id).day"/> · <t t-esc="program.category"/>
+                                                    </span>
+                                                    <span class="ms-queue-hint">Spotlight</span>
+                                                </div>
+                                                <h3 class="ms-queue-title" t-esc="program.title"/>
+                                            </div>
+                                        </div>
+                                        <p class="ms-queue-sub" t-esc="program.subtitle"/>
+                                        <p class="ms-queue-hours ms-tabular">
+                                            <t t-esc="program.timeLabel"/> (Asia/Manila) · <t t-esc="program.formatLabel"/> · <t t-esc="program.faculty"/>
+                                        </p>
+                                    </button>
+
+                                    <div class="ms-queue-actions">
+                                        <span class="ms-price-sm ms-tabular" t-esc="formatPrice(program.pricePhp)"/>
+                                        <div class="ms-btn-cluster">
+                                            <button
+                                                type="button"
+                                                t-on-click="() => this.onViewOutline(program.id)"
+                                                class="ms-btn-outline is-sm"
+                                            >
+                                                Outline
+                                            </button>
+                                            <button
+                                                type="button"
+                                                t-on-click="() => this.onAddProgram(program)"
+                                                t-att-class="getQty(program.id) &gt; 0 ? 'ms-btn-gold-outline is-sm ms-tabular' : 'ms-btn-gold is-sm'"
+                                            >
+                                                <t t-if="getQty(program.id) &gt; 0">Add (<t t-esc="getQty(program.id)"/>)</t>
+                                                <t t-else="">Reserve</t>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </article>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </t>
+</templates>

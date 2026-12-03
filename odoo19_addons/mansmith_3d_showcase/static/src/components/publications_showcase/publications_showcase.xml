@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mansmith_3d_showcase.PublicationsShowcase">
+        <section
+            id="publications"
+            aria-labelledby="publications-heading"
+            t-on-mousemove="onMouseMove"
+            t-on-mouseleave="onMouseLeave"
+            class="o_mansmith_showcase_root o_mansmith_publications"
+        >
+            <div aria-hidden="true" class="ms-grid-bg"/>
+            <div aria-hidden="true" class="ms-pub-aura" t-att-style="auraStyle"/>
+
+            <div class="ms-pub-shell">
+                <div aria-hidden="true" class="ms-gold-rim-top"/>
+
+                <div class="ms-pub-grid">
+                    <!-- Left Column: Square Cropped Official Mansmith Books & Tote Gallery Print -->
+                    <div class="ms-pub-media-col">
+                        <div class="ms-pub-perspective">
+                            <div t-ref="galleryFrame" class="ms-pub-gallery-frame" t-att-style="galleryFrameStyle">
+                                <t t-if="!state.imageFailed">
+                                    <div class="ms-pub-crop-box">
+                                        <div class="ms-pub-crop-zoom">
+                                            <img
+                                                t-att-src="booksImageUrl"
+                                                alt="Mansmith and Fielders canvas tote bag featuring The Mansmith Mentors' Lens, Marketing Breakthroughs from Trials, and RISING"
+                                                referrerpolicy="no-referrer"
+                                                t-on-error="onImageError"
+                                                class="ms-pub-crop-img"
+                                            />
+                                        </div>
+                                        <div aria-hidden="true" class="ms-pub-crop-vignette"/>
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <div class="ms-pub-fallback">
+                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="ms-gold-text" aria-hidden="true">
+                                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                                        </svg>
+                                        <p class="ms-pub-fallback-title">Mansmith Mentor Books</p>
+                                        <p class="ms-pub-fallback-sub">
+                                            Official practitioner editions available online via Shopee.
+                                        </p>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+
+                        <div class="ms-pub-caption">
+                            <span class="ms-pub-caption-kicker">Featured Desk Trio</span>
+                            <span class="ms-pub-caption-meta">Mansmith Canvas Tote &amp; 3 Mentor Volumes</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Editorial Copy, Numbered Dossier & Actions -->
+                    <div class="ms-pub-copy-col">
+                        <div>
+                            <p class="ms-eyebrow">Mansmith Mentor Editions · Official E-Commerce</p>
+                            <h2 id="publications-heading" class="ms-title">
+                                Favorite Books by Mansmith Mentors, Now Available Online
+                            </h2>
+                            <p class="ms-lead">
+                                Good news for leaders and marketing teams—grab printed copies
+                                of our bestselling faculty books today through our official Shopee
+                                storefront, or coordinate volume sets for corporate cohorts.
+                            </p>
+
+                            <div role="tablist" aria-label="Featured mentor books" class="ms-book-list">
+                                <t t-foreach="books" t-as="book" t-key="book.id">
+                                    <button
+                                        type="button"
+                                        role="tab"
+                                        t-att-aria-selected="book_index === state.selectedBookIndex ? 'true' : 'false'"
+                                        t-on-click="() => this.onSelectBook(book_index)"
+                                        t-att-class="book_index === state.selectedBookIndex ? 'ms-book-row is-selected' : 'ms-book-row'"
+                                    >
+                                        <div class="ms-book-row-inner">
+                                            <div class="ms-book-row-copy">
+                                                <div class="ms-book-kicker">
+                                                    <span class="ms-tabular ms-book-index" t-esc="book.index"/>
+                                                    <span aria-hidden="true" class="ms-book-sep">·</span>
+                                                    <span class="ms-book-format" t-esc="book.format"/>
+                                                </div>
+
+                                                <h3 class="ms-book-title" t-esc="book.title"/>
+                                                <p class="ms-book-editors" t-esc="book.editors"/>
+
+                                                <div t-if="book_index === state.selectedBookIndex" class="ms-book-details">
+                                                    <p class="ms-book-summary" t-esc="book.summary"/>
+                                                    <p class="ms-book-topics" t-esc="book.topics"/>
+                                                </div>
+                                            </div>
+
+                                            <svg
+                                                width="16"
+                                                height="16"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2"
+                                                aria-hidden="true"
+                                                class="ms-book-chevron"
+                                            >
+                                                <path d="m9 18 6-6-6-6"/>
+                                            </svg>
+                                        </div>
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+
+                        <div class="ms-pub-actions-bar">
+                            <div class="ms-btn-cluster">
+                                <a
+                                    t-att-href="activeBook.shopeeUrl"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="ms-btn-gold ms-btn-sheen"
+                                >
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                                        <path d="M3 6h18"/>
+                                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                                    </svg>
+                                    <span>Buy on Shopee</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M15 3h6v6"/>
+                                        <path d="M10 14 21 3"/>
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                    </svg>
+                                </a>
+
+                                <button type="button" t-on-click="onBulkOrdersClick" class="ms-btn-outline">
+                                    <span>Bulk Team Orders</span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-gold-text" aria-hidden="true">
+                                        <path d="M5 12h14"/>
+                                        <path d="m12 5 7 7-7 7"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <a
+                                t-att-href="shopeeStoreUrl"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="ms-pub-store-link"
+                            >
+                                <span>Browse all titles on Shopee</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M15 3h6v6"/>
+                                    <path d="M10 14 21 3"/>
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </t>
+</templates>

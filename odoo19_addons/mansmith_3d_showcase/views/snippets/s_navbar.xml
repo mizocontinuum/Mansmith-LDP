@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="s_mansmith_navbar" name="Mansmith Studio Navbar">
+        <section class="s_mansmith_navbar o_not_editable" data-name="Mansmith Navbar">
+            <owl-component name="mansmith_3d_showcase.Navbar" props='{}'/>
+        </section>
+    </template>
+</odoo>
