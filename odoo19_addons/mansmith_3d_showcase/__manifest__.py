@@ -67,6 +67,8 @@ and modular SCSS styling:
             'mansmith_3d_showcase/static/src/components/publications_showcase/publications_showcase.js',
             'mansmith_3d_showcase/static/src/components/partners_showcase/partners_showcase.xml',
             'mansmith_3d_showcase/static/src/components/partners_showcase/partners_showcase.js',
+            'mansmith_3d_showcase/static/src/components/footer_cinema/footer_cinema.xml',
+            'mansmith_3d_showcase/static/src/components/footer_cinema/footer_cinema.js',
             'mansmith_3d_showcase/static/src/components/inquiries_footer/inquiries_footer.xml',
             'mansmith_3d_showcase/static/src/components/inquiries_footer/inquiries_footer.js',
             'mansmith_3d_showcase/static/src/components/drawers_modals/drawers_modals.xml',

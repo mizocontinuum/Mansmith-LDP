@@ -8,7 +8,6 @@ import {
     PARTNERS_SPRITE_SIZE,
     PARTNER_TIERS,
 } from "../../data/mansmith_catalog";
-import { mansmithStore } from "../../services/mansmith_store_service";
 
 const FILTER_OPTIONS = [
     { id: "all", label: "All Partners" },
@@ -24,7 +23,6 @@ export class PartnersShowcase extends Component {
     };
 
     setup() {
-        this.store = useState(mansmithStore);
         this.partnersImageUrl = PARTNERS_IMAGE_URL;
         this.tiers = PARTNER_TIERS;
         this.partners = PARTNERS_CATALOG;
@@ -32,16 +30,8 @@ export class PartnersShowcase extends Component {
 
         this.state = useState({
             activeTier: "all",
-            selectedPartnerId: PARTNERS_CATALOG[0].id,
             imageFailed: false,
         });
-    }
-
-    get visibleTiers() {
-        if (this.state.activeTier === "all") {
-            return this.tiers;
-        }
-        return this.tiers.filter((t) => t.id === this.state.activeTier);
     }
 
     get platinumPartners() {
@@ -54,13 +44,6 @@ export class PartnersShowcase extends Component {
 
     get mediaPartners() {
         return this.partners.filter((p) => p.tierId === "media");
-    }
-
-    get activePartner() {
-        return (
-            this.partners.find((p) => p.id === this.state.selectedPartnerId) ||
-            this.partners[0]
-        );
     }
 
     get showAllTiers() {
@@ -100,29 +83,10 @@ export class PartnersShowcase extends Component {
 
     onSelectFilter(tierId) {
         this.state.activeTier = tierId;
-        if (tierId !== "all") {
-            const firstMatch = this.partners.find((p) => p.tierId === tierId);
-            if (firstMatch && this.activePartner.tierId !== tierId) {
-                this.state.selectedPartnerId = firstMatch.id;
-            }
-        }
-    }
-
-    onSelectPartner(partner) {
-        this.state.selectedPartnerId = partner.id;
     }
 
     onImageError() {
         this.state.imageFailed = true;
-    }
-
-    onPartnerInquiryClick(topic) {
-        const inquiriesEl = document.getElementById("inquiries");
-        if (inquiriesEl) {
-            this.store.jumpToInquiry(topic || "Corporate Partnership & Sponsorship");
-        } else if (this.props.inquiryUrl) {
-            window.location.assign(this.props.inquiryUrl);
-        }
     }
 }
 

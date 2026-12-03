@@ -158,32 +158,8 @@
                 </div>
             </section>
 
-            <!-- Quiet Studio Footer -->
-            <footer class="ms-footer">
-                <div class="ms-container ms-footer-inner">
-                    <div class="ms-footer-brand">
-                        <img
-                            t-att-src="logoUrl"
-                            alt="Mansmith and Fielders, Inc."
-                            width="550"
-                            height="190"
-                            class="ms-footer-logo"
-                        />
-                        <p class="ms-footer-copy">
-                            © 2026 Mansmith and Fielders, Inc. · Executive Seminars &amp; Thought Leadership
-                        </p>
-                    </div>
-
-                    <div class="ms-footer-links">
-                        <a href="#featured-events">Featured Events</a>
-                        <a href="#courses">Courses Offered</a>
-                        <a href="#training-group">Training Group</a>
-                        <a href="#publications">Publications</a>
-                        <a href="#partners">Partners</a>
-                        <button type="button" t-on-click="onOpenPrivacy">Privacy policy</button>
-                    </div>
-                </div>
-            </footer>
+            <!-- Cinematic Dark Footer -->
+            <FooterCinema/>
         </div>
     </t>
 </templates>

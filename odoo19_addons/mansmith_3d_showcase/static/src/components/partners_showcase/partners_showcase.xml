@@ -48,12 +48,7 @@
 
                         <div class="ms-partners-grid is-cols-4">
                             <t t-foreach="platinumPartners" t-as="partner" t-key="partner.id">
-                                <button
-                                    type="button"
-                                    t-on-click="() => this.onSelectPartner(partner)"
-                                    t-att-aria-pressed="state.selectedPartnerId === partner.id ? 'true' : 'false'"
-                                    t-att-class="state.selectedPartnerId === partner.id ? 'ms-partner-card is-platinum is-selected' : 'ms-partner-card is-platinum'"
-                                >
+                                <article class="ms-partner-card is-platinum">
                                     <div aria-hidden="true" class="ms-partner-card-rim"/>
                                     <div class="ms-partner-plinth">
                                         <t t-if="!state.imageFailed">
@@ -76,7 +71,7 @@
                                         <span class="ms-partner-name" t-esc="partner.name"/>
                                         <span class="ms-partner-sector" t-esc="partner.sector"/>
                                     </div>
-                                </button>
+                                </article>
                             </t>
                         </div>
                     </div>
@@ -91,12 +86,7 @@
 
                             <div class="ms-partners-grid is-cols-2">
                                 <t t-foreach="institutionalPartners" t-as="partner" t-key="partner.id">
-                                    <button
-                                        type="button"
-                                        t-on-click="() => this.onSelectPartner(partner)"
-                                        t-att-aria-pressed="state.selectedPartnerId === partner.id ? 'true' : 'false'"
-                                        t-att-class="state.selectedPartnerId === partner.id ? 'ms-partner-card is-selected' : 'ms-partner-card'"
-                                    >
+                                    <article class="ms-partner-card">
                                         <div aria-hidden="true" class="ms-partner-card-rim"/>
                                         <div class="ms-partner-plinth">
                                             <t t-if="!state.imageFailed">
@@ -119,7 +109,7 @@
                                             <span class="ms-partner-name" t-esc="partner.name"/>
                                             <span class="ms-partner-sector" t-esc="partner.sector"/>
                                         </div>
-                                    </button>
+                                    </article>
                                 </t>
                             </div>
                         </div>
@@ -132,12 +122,7 @@
 
                             <div class="ms-partners-grid is-cols-2">
                                 <t t-foreach="mediaPartners" t-as="partner" t-key="partner.id">
-                                    <button
-                                        type="button"
-                                        t-on-click="() => this.onSelectPartner(partner)"
-                                        t-att-aria-pressed="state.selectedPartnerId === partner.id ? 'true' : 'false'"
-                                        t-att-class="state.selectedPartnerId === partner.id ? 'ms-partner-card is-selected' : 'ms-partner-card'"
-                                    >
+                                    <article class="ms-partner-card">
                                         <div aria-hidden="true" class="ms-partner-card-rim"/>
                                         <div class="ms-partner-plinth">
                                             <t t-if="!state.imageFailed">
@@ -160,7 +145,7 @@
                                             <span class="ms-partner-name" t-esc="partner.name"/>
                                             <span class="ms-partner-sector" t-esc="partner.sector"/>
                                         </div>
-                                    </button>
+                                    </article>
                                 </t>
                             </div>
                         </div>
@@ -170,21 +155,14 @@
                 <!-- Single Filtered Tier Focus View -->
                 <t t-else="">
                     <div class="ms-partners-tier-block">
-                        <div class="ms-partners-tier-head">
-                            <div>
-                                <h3 class="ms-partners-tier-title" t-esc="singleTierMeta.label"/>
-                                <p class="ms-partners-tier-desc" t-esc="singleTierMeta.description"/>
-                            </div>
+                        <div class="ms-partners-tier-head is-single">
+                            <h3 class="ms-partners-tier-title" t-esc="singleTierMeta.label"/>
+                            <p class="ms-partners-tier-desc" t-esc="singleTierMeta.description"/>
                         </div>
 
                         <div t-att-class="singleTierPartners.length &gt; 2 ? 'ms-partners-grid is-cols-4' : 'ms-partners-grid is-cols-2'">
                             <t t-foreach="singleTierPartners" t-as="partner" t-key="partner.id">
-                                <button
-                                    type="button"
-                                    t-on-click="() => this.onSelectPartner(partner)"
-                                    t-att-aria-pressed="state.selectedPartnerId === partner.id ? 'true' : 'false'"
-                                    t-att-class="state.selectedPartnerId === partner.id ? 'ms-partner-card is-selected' : 'ms-partner-card'"
-                                >
+                                <article class="ms-partner-card">
                                     <div aria-hidden="true" class="ms-partner-card-rim"/>
                                     <div class="ms-partner-plinth">
                                         <t t-if="!state.imageFailed">
@@ -207,36 +185,11 @@
                                         <span class="ms-partner-name" t-esc="partner.name"/>
                                         <span class="ms-partner-sector" t-esc="partner.sector"/>
                                     </div>
-                                </button>
+                                </article>
                             </t>
                         </div>
                     </div>
                 </t>
-
-                <!-- Interactive Partner Spotlight & Sponsorship Action Bar -->
-                <div class="ms-partner-spotlight">
-                    <div class="ms-partner-spotlight-copy">
-                        <p class="ms-eyebrow is-xs ms-tabular">
-                            <t t-esc="activePartner.index"/> · <t t-esc="activePartner.tierLabel"/> · <t t-esc="activePartner.sector"/>
-                        </p>
-                        <h3 class="ms-partner-spotlight-name" t-esc="activePartner.name"/>
-                        <p class="ms-partner-spotlight-desc" t-esc="activePartner.roleNote"/>
-                    </div>
-
-                    <div class="ms-partner-spotlight-actions">
-                        <button
-                            type="button"
-                            t-on-click="() => this.onPartnerInquiryClick('Corporate Partnership &amp; Sponsorship')"
-                            class="ms-btn-gold"
-                        >
-                            <span>Become a Partner</span>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path d="M5 12h14"/>
-                                <path d="m12 5 7 7-7 7"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
             </div>
         </section>
     </t>

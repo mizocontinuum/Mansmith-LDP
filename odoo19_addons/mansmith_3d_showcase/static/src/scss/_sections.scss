@@ -3485,39 +3485,66 @@
 }
 
 .o_mansmith_showcase_root .ms-partners-tier-block {
-    margin-top: 2.25rem;
+    margin-top: 2.5rem;
 }
 
 .o_mansmith_showcase_root .ms-partners-tier-head {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.75rem;
-    margin-bottom: 1.15rem;
-    padding-bottom: 0.65rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    margin-bottom: 1.35rem;
+    text-align: center;
+}
+
+.o_mansmith_showcase_root .ms-partners-tier-head:not(.is-single)::before,
+.o_mansmith_showcase_root .ms-partners-tier-head:not(.is-single)::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    min-width: 1.5rem;
+}
+
+.o_mansmith_showcase_root .ms-partners-tier-head:not(.is-single)::before {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), rgba(244, 196, 36, 0.45));
+}
+
+.o_mansmith_showcase_root .ms-partners-tier-head:not(.is-single)::after {
+    background: linear-gradient(90deg, rgba(244, 196, 36, 0.45), rgba(255, 255, 255, 0.04));
 }
 
 .o_mansmith_showcase_root .ms-partners-tier-head.is-compact {
-    margin-bottom: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.o_mansmith_showcase_root .ms-partners-tier-head.is-single {
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid rgba(244, 196, 36, 0.2);
 }
 
 .o_mansmith_showcase_root .ms-partners-tier-title {
     margin: 0;
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #ffffff;
+    text-align: center;
+    text-wrap: balance;
+    color: #f6e3a0;
+    flex-shrink: 0;
 }
 
 .o_mansmith_showcase_root .ms-partners-tier-desc {
-    margin: 0.35rem 0 0;
+    margin: 0.35rem auto 0;
     font-size: 0.875rem;
-    color: #94a3b8;
-    max-width: 40rem;
+    line-height: 1.55;
+    color: #cbd5e1;
+    max-width: 38rem;
+    text-align: center;
 }
 
 .o_mansmith_showcase_root .ms-partners-grid {
@@ -3569,7 +3596,6 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     background-color: #0d132b;
     text-align: left;
-    cursor: pointer;
     box-shadow:
         0 18px 40px -24px rgba(0, 0, 0, 0.85),
         inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -3585,16 +3611,6 @@
     background-color: #101734;
 }
 
-.o_mansmith_showcase_root .ms-partner-card.is-selected {
-    border-color: rgba(244, 196, 36, 0.82);
-    background-color: #121a3a;
-}
-
-.o_mansmith_showcase_root .ms-partner-card:focus-visible {
-    outline: 2px solid #f4c424;
-    outline-offset: 2px;
-}
-
 .o_mansmith_showcase_root .ms-partner-card-rim {
     height: 3px;
     width: 100%;
@@ -3602,8 +3618,7 @@
     transition: background 0.18s ease;
 }
 
-.o_mansmith_showcase_root .ms-partner-card:hover .ms-partner-card-rim,
-.o_mansmith_showcase_root .ms-partner-card.is-selected .ms-partner-card-rim {
+.o_mansmith_showcase_root .ms-partner-card:hover .ms-partner-card-rim {
     background: linear-gradient(90deg, #b8871d, #f4c424, #d99f12);
 }
 
@@ -3672,63 +3687,10 @@
     color: #ffffff;
 }
 
-.o_mansmith_showcase_root .ms-partner-card.is-selected .ms-partner-name {
-    color: #fbf0c4;
-}
-
 .o_mansmith_showcase_root .ms-partner-sector {
     font-size: 0.75rem;
     line-height: 1.35;
     color: #94a3b8;
-}
-
-.o_mansmith_showcase_root .ms-partner-spotlight {
-    margin-top: 2.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    padding: 1.35rem 1.5rem;
-    border-radius: 0.9rem;
-    border: 1px solid rgba(244, 196, 36, 0.35);
-    background-color: #0d132b;
-    box-shadow:
-        0 20px 44px -26px rgba(0, 0, 0, 0.9),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-@media (min-width: 768px) {
-    .o_mansmith_showcase_root .ms-partner-spotlight {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        padding: 1.5rem 1.85rem;
-    }
-}
-
-.o_mansmith_showcase_root .ms-partner-spotlight-copy {
-    min-width: 0;
-    flex: 1;
-}
-
-.o_mansmith_showcase_root .ms-partner-spotlight-name {
-    margin: 0.35rem 0 0;
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: #ffffff;
-}
-
-.o_mansmith_showcase_root .ms-partner-spotlight-desc {
-    margin: 0.45rem 0 0;
-    max-width: 44rem;
-    font-size: 0.875rem;
-    line-height: 1.55;
-    color: #cbd5e1;
-}
-
-.o_mansmith_showcase_root .ms-partner-spotlight-actions {
-    flex-shrink: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3984,75 +3946,309 @@
     color: #cbd5e1;
 }
 
-.o_mansmith_showcase_root .ms-footer {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+.o_mansmith_showcase_root .ms-footer-cinema {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    color: #ffffff;
     background-color: #050816;
-    padding: 2.5rem 0;
-    color: #e2e8f0;
+    border-top: 1px solid rgba(244, 196, 36, 0.22);
 }
 
-.o_mansmith_showcase_root .ms-footer-inner {
+.o_mansmith_showcase_root .ms-footer-cinema-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: #050816;
+    background-image: url("/mansmith_3d_showcase/static/src/img/executive_boardroom_seminar_1796098113248.jpg");
+    background-size: cover;
+    background-position: center 42%;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(244, 196, 36, 0.1), transparent 60%),
+        linear-gradient(
+            180deg,
+            rgba(5, 8, 22, 0.9) 0%,
+            rgba(7, 11, 30, 0.78) 52%,
+            rgba(5, 8, 22, 0.96) 100%
+        );
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-content {
+    position: relative;
+    z-index: 10;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding-top: 70px;
+    padding-bottom: 60px;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-top {
+    display: flex;
+    flex-direction: column;
     justify-content: space-between;
-    gap: 1.5rem;
+    align-items: flex-start;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    gap: 3rem;
 }
 
-@media (min-width: 640px) {
-    .o_mansmith_showcase_root .ms-footer-inner {
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-footer-cinema-top {
         flex-direction: row;
+        padding-left: 60px;
+        padding-right: 60px;
+        gap: 0;
     }
 }
 
-.o_mansmith_showcase_root .ms-footer-brand {
+.o_mansmith_showcase_root .ms-footer-cinema-left {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-footer-cinema-left {
+        width: 30%;
+    }
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-logo-row {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    text-align: center;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
 }
 
-@media (min-width: 640px) {
-    .o_mansmith_showcase_root .ms-footer-brand {
-        align-items: flex-start;
-        text-align: left;
-    }
-}
-
-.o_mansmith_showcase_root .ms-footer-logo {
-    height: 2rem;
+.o_mansmith_showcase_root .ms-footer-cinema-logo {
+    height: 2.25rem;
     width: auto;
+    display: block;
+    object-fit: contain;
 }
 
-.o_mansmith_showcase_root .ms-footer-copy {
-    margin: 0;
-    font-size: 0.75rem;
-    color: #94a3b8;
+.o_mansmith_showcase_root .ms-footer-cinema-desc {
+    margin: 14px 0 0;
+    font-size: 14px;
+    line-height: 1.625;
+    color: #e2e8f0;
+    max-width: 320px;
 }
 
-.o_mansmith_showcase_root .ms-footer-links {
+.o_mansmith_showcase_root .ms-footer-cinema-form-wrap {
+    margin-top: 1.5rem;
+    width: 100%;
+    max-width: 360px;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-pill {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 0.5rem 1.25rem;
-    font-size: 0.75rem;
+    background-color: rgba(13, 19, 43, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 9999px;
+    padding: 6px 6px 6px 18px;
+    backdrop-filter: blur(10px);
+    transition: border-color 0.16s ease;
 }
 
-.o_mansmith_showcase_root .ms-footer-links a,
-.o_mansmith_showcase_root .ms-footer-links button {
+.o_mansmith_showcase_root .ms-footer-cinema-pill:focus-within {
+    border-color: rgba(244, 196, 36, 0.65);
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-input {
+    flex: 1;
+    min-width: 0;
     border: 0;
     background: transparent;
-    color: #cbd5e1;
-    font-size: inherit;
-    text-decoration: none;
-    cursor: pointer;
-    padding: 0.35rem 0;
-    transition: color 0.15s ease;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
 }
 
-.o_mansmith_showcase_root .ms-footer-links a:hover,
-.o_mansmith_showcase_root .ms-footer-links button:hover {
-    color: #f4c424;
+.o_mansmith_showcase_root .ms-footer-cinema-input::placeholder {
+    color: rgba(255, 255, 255, 0.68);
 }
+
+@keyframes ms-footer-sub-enter {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-sub-btn {
+    border: 0;
+    background-color: rgba(244, 196, 36, 0.24);
+    color: #fbf0c4;
+    border-radius: 9999px;
+    padding: 8px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-sub-btn:hover {
+    background-color: #f4c424;
+    color: #070b1e;
+}
+
+.o_mansmith_showcase_root .ms-footer-sub-label {
+    display: inline-block;
+    animation: ms-footer-sub-enter 0.22s ease both;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-error {
+    margin: 0.45rem 0 0 0.9rem;
+    font-size: 12px;
+    font-weight: 500;
+    color: #fda4af;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-social {
+    margin-top: 1.75rem;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-follow {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #f0cb4b;
+    margin-bottom: 0.75rem;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-social-row {
+    display: flex;
+    gap: 10px;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-tile {
+    width: 36px;
+    height: 36px;
+    border-radius: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background-color: rgba(13, 19, 43, 0.72);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-tile:hover {
+    background-color: rgba(244, 196, 36, 0.22);
+    border-color: rgba(244, 196, 36, 0.65);
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-copied {
+    margin: 0.5rem 0 0;
+    font-size: 12px;
+    color: #f6e3a0;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-right {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: flex-start;
+}
+
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-footer-cinema-right {
+        width: 60%;
+        gap: 5rem;
+        justify-content: flex-end;
+    }
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-col-head {
+    margin: 0 0 1.5rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #f0cb4b;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-link {
+    display: inline-block;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 2.4;
+    color: #e2e8f0;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-link:hover {
+    color: #f6e3a0;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-wordmark {
+    display: block;
+    width: 100%;
+    padding: 0 1.5rem;
+    margin-top: 40px;
+    text-align: center;
+    font-size: clamp(64px, 15.5vw, 220px);
+    font-weight: 900;
+    text-transform: lowercase;
+    letter-spacing: -4px;
+    line-height: 1;
+    background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(244, 196, 36, 0.28)),
+        url("/mansmith_3d_showcase/static/src/img/business_summit_stage_1796098113728.jpg");
+    background-size: cover;
+    background-position: 62% 52%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    filter: brightness(1.35) contrast(1.12);
+    user-select: none;
+}
+
+@media (max-width: 768px) {
+    .o_mansmith_showcase_root .ms-footer-cinema-wordmark {
+        font-size: clamp(50px, 15.5vw, 120px);
+        letter-spacing: -2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_mansmith_showcase_root .ms-footer-sub-label {
+        animation: none;
+    }
+}
+

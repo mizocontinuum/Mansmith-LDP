@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mansmith_3d_showcase.FooterCinema">
+        <footer class="ms-footer ms-footer-cinema">
+            <!-- Full-bleed dark hills backdrop with 60% black overlay -->
+            <div aria-hidden="true" class="ms-footer-cinema-bg ms-footer-cinema-overlay"/>
+
+            <div class="ms-footer-cinema-content">
+                <div class="ms-footer-cinema-top">
+                    <!-- Left Block: Logo, Description, Pill Subscribe Form, Social Tiles -->
+                    <div class="ms-footer-cinema-left">
+                        <div class="ms-footer-cinema-logo-row">
+                            <img
+                                t-att-src="logoUrl"
+                                alt="Mansmith and Fielders, Inc."
+                                referrerpolicy="no-referrer"
+                                width="550"
+                                height="190"
+                                class="ms-footer-cinema-logo"
+                            />
+                        </div>
+
+                        <p class="ms-footer-cinema-desc">
+                            Building the next generation of Philippine business leadership. Mansmith equips
+                            executives, marketers, and founders with a complete ecosystem for strategy forums,
+                            capability programs, and advisory insights.
+                        </p>
+
+                        <form
+                            t-on-submit.prevent="onSubscribeSubmit"
+                            novalidate="novalidate"
+                            class="ms-footer-cinema-form-wrap"
+                        >
+                            <div class="ms-footer-cinema-pill">
+                                <label for="footer-subscribe-email" class="ms-sr-only">Email address</label>
+                                <input
+                                    id="footer-subscribe-email"
+                                    type="email"
+                                    required="required"
+                                    t-model="state.email"
+                                    placeholder="you@company.ph"
+                                    class="ms-footer-cinema-input"
+                                />
+                                <button type="submit" class="ms-footer-cinema-sub-btn">
+                                    <span
+                                        t-key="state.isSubscribed ? 'sub' : 'idle'"
+                                        t-att-class="state.isSubscribed ? 'ms-footer-sub-label is-done' : 'ms-footer-sub-label'"
+                                        t-esc="state.isSubscribed ? 'Subscribed!' : 'Subscribe'"
+                                    />
+                                </button>
+                            </div>
+                            <p t-if="state.error" role="alert" class="ms-footer-cinema-error" t-esc="state.error"/>
+                        </form>
+
+                        <div class="ms-footer-cinema-social">
+                            <span class="ms-footer-cinema-follow">FOLLOW US:</span>
+                            <div class="ms-footer-cinema-social-row">
+                                <t t-foreach="socialItems" t-as="item" t-key="item.id">
+                                    <button
+                                        type="button"
+                                        t-att-aria-label="item.label"
+                                        t-att-title="item.handle"
+                                        t-on-click="() => this.onSocialClick(item)"
+                                        class="ms-footer-cinema-tile"
+                                    >
+                                        <svg t-if="item.id === 'x'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.736-8.835L1.254 2.25H8.08l4.259 5.622L18.244 2.25z"/>
+                                        </svg>
+                                        <svg t-elif="item.id === 'linkedin'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                                            <rect x="2" y="9" width="4" height="12"/>
+                                            <circle cx="4" cy="4" r="2"/>
+                                        </svg>
+                                        <svg t-elif="item.id === 'youtube'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+                                            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#050816"/>
+                                        </svg>
+                                        <svg t-else="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true">
+                                            <rect x="2" y="2" width="20" height="20" rx="5"/>
+                                            <circle cx="12" cy="12" r="5"/>
+                                            <circle cx="17.5" cy="6.5" r="1" fill="white" stroke="none"/>
+                                        </svg>
+                                    </button>
+                                </t>
+                            </div>
+                            <p t-if="state.copiedLabel" role="status" class="ms-footer-cinema-copied">
+                                Handle copied: <t t-esc="state.copiedLabel"/>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Block: Three Editorial Navigation Columns -->
+                    <nav aria-label="Footer navigation" class="ms-footer-cinema-right">
+                        <div class="ms-footer-cinema-col">
+                            <h4 class="ms-footer-cinema-col-head">Quick Links</h4>
+                            <ul class="ms-footer-cinema-list">
+                                <t t-foreach="quickLinks" t-as="lnk" t-key="lnk.label">
+                                    <li>
+                                        <a
+                                            t-att-href="'#' + lnk.targetId"
+                                            t-on-click.prevent="() => this.onNavLinkClick(lnk.targetId)"
+                                            class="ms-footer-cinema-link"
+                                            t-esc="lnk.label"
+                                        />
+                                    </li>
+                                </t>
+                            </ul>
+                        </div>
+
+                        <div class="ms-footer-cinema-col">
+                            <h4 class="ms-footer-cinema-col-head">Company</h4>
+                            <ul class="ms-footer-cinema-list">
+                                <t t-foreach="companyLinks" t-as="lnk" t-key="lnk.label">
+                                    <li>
+                                        <a
+                                            t-att-href="'#' + lnk.targetId"
+                                            t-on-click.prevent="() => this.onNavLinkClick(lnk.targetId)"
+                                            class="ms-footer-cinema-link"
+                                            t-esc="lnk.label"
+                                        />
+                                    </li>
+                                </t>
+                            </ul>
+                        </div>
+
+                        <div class="ms-footer-cinema-col">
+                            <h4 class="ms-footer-cinema-col-head">Policies</h4>
+                            <ul class="ms-footer-cinema-list">
+                                <li>
+                                    <a
+                                        href="#publications"
+                                        t-on-click.prevent="() => this.onNavLinkClick('publications')"
+                                        class="ms-footer-cinema-link"
+                                    >
+                                        Publications
+                                    </a>
+                                </li>
+                                <li>
+                                    <button
+                                        type="button"
+                                        t-on-click="onOpenPrivacy"
+                                        class="ms-footer-cinema-link"
+                                    >
+                                        Terms &amp; Conditions
+                                    </button>
+                                </li>
+                                <li>
+                                    <button
+                                        type="button"
+                                        t-on-click="onOpenPrivacy"
+                                        class="ms-footer-cinema-link"
+                                    >
+                                        Privacy Policy
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+
+                <!-- Signature Image-Clipped Giant Wordmark -->
+                <span aria-hidden="true" class="ms-footer-cinema-wordmark">mansmith</span>
+            </div>
+        </footer>
+    </t>
+</templates>

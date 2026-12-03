@@ -2,8 +2,8 @@
 
 import { Component, useEffect, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
-import { ASSET_URLS } from "../../data/mansmith_catalog";
 import { mansmithStore } from "../../services/mansmith_store_service";
+import { FooterCinema } from "../footer_cinema/footer_cinema";
 
 const TOPIC_PRESETS = [
     "2026 Mansmith Prosperity Forum",
@@ -24,10 +24,10 @@ const CONTACT_CHANNELS = [
 export class InquiriesFooter extends Component {
     static template = "mansmith_3d_showcase.InquiriesFooter";
     static props = {};
+    static components = { FooterCinema };
 
     setup() {
         this.store = useState(mansmithStore);
-        this.logoUrl = ASSET_URLS.logo;
         this.topicPresets = TOPIC_PRESETS;
         this.contactChannels = CONTACT_CHANNELS;
 
