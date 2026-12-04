@@ -13,6 +13,8 @@ import { MansmithShowcaseApp } from "../odoo_addons/mansmith_3d_showcase/static/
 // 4. Import QWeb XML Templates from the Odoo addon
 import navbarXml from "../odoo_addons/mansmith_3d_showcase/static/src/components/navbar/navbar.xml?raw";
 import aboutPageXml from "../odoo_addons/mansmith_3d_showcase/static/src/components/about_page/about_page.xml?raw";
+import awardsPageXml from "../odoo_addons/mansmith_3d_showcase/static/src/components/awards_page/awards_page.xml?raw";
+import conferencesPageXml from "../odoo_addons/mansmith_3d_showcase/static/src/components/conferences_page/conferences_page.xml?raw";
 import featuredEventsXml from "../odoo_addons/mansmith_3d_showcase/static/src/components/featured_events/featured_events.xml?raw";
 import testimonials3dXml from "../odoo_addons/mansmith_3d_showcase/static/src/components/testimonials_3d/testimonials_3d.xml?raw";
 import conferencesAwardsXml from "../odoo_addons/mansmith_3d_showcase/static/src/components/conferences_awards/conferences_awards.xml?raw";
@@ -37,6 +39,8 @@ function stripXmlWrapper(raw) {
 const combinedTemplates = `<templates xml:space="preserve">\n${[
     navbarXml,
     aboutPageXml,
+    awardsPageXml,
+    conferencesPageXml,
     featuredEventsXml,
     testimonials3dXml,
     conferencesAwardsXml,

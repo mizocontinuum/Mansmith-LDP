@@ -14,7 +14,8 @@ const QUICK_LINKS = [
 
 const COMPANY_LINKS = [
     { label: "About Us", page: "about", targetId: "about-us" },
-    { label: "Conferences", targetId: "conferences" },
+    { label: "Conferences", page: "conferences", targetId: "conferences" },
+    { label: "Awards", page: "awards", targetId: "awards" },
     { label: "Training Group", targetId: "training-group" },
     { label: "Partners", targetId: "partners" },
 ];
@@ -54,8 +55,8 @@ export class FooterCinema extends Component {
     }
 
     onNavLinkClick(target) {
-        if (target && typeof target === "object" && target.page === "about") {
-            this.store.openPage("about");
+        if (target && typeof target === "object" && target.page) {
+            this.store.openPage(target.page);
             return;
         }
         const targetId = typeof target === "string" ? target : target?.targetId;

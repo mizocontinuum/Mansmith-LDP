@@ -1592,79 +1592,302 @@ html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partners-title {
 
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partner-card {
     border-color: rgba(15, 23, 42, 0.1);
-    background: #f8fafc;
-    box-shadow: 0 18px 38px -26px rgba(15, 23, 42, 0.14);
+    background: #ffffff;
+    box-shadow: 0 18px 38px -28px rgba(15, 23, 42, 0.14);
 }
 
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partner-card:hover {
     border-color: #e4b622;
-    background: linear-gradient(135deg, #fffdf5 0%, #ffffff 100%);
-    box-shadow: 0 22px 42px -24px rgba(15, 23, 42, 0.18);
+    background: linear-gradient(145deg, #fffdf8 0%, #ffffff 100%);
+    box-shadow: 0 24px 44px -26px rgba(15, 23, 42, 0.18);
 }
 
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partner-avatar {
-    border-color: rgba(217, 159, 18, 0.65);
-    box-shadow: 0 12px 24px -14px rgba(15, 23, 42, 0.25);
+    border-color: rgba(217, 159, 18, 0.72);
+    box-shadow: 0 16px 32px -14px rgba(15, 23, 42, 0.22);
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partner-name {
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-partner-focus {
     color: #9a6b0c;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partner-role {
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-role.ms-partner-role-wrap {
     color: #1e293b;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partner-cta {
-    color: #0f172a;
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-partner-bio {
+    color: #475569;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partner-cta:hover {
-    color: #9a6b0c;
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-partner-footer {
+    border-top-color: rgba(15, 23, 42, 0.08);
 }
 
-/* 12. About Us: Speakers Bureau Section */
+/* 12. About Us: Speakers Bureau Editorial Showcase */
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speakers-section {
     background-color: #ffffff;
     border-bottom-color: rgba(15, 23, 42, 0.08);
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speakers-header {
-    border-color: rgba(15, 23, 42, 0.1);
-}
-
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speakers-title {
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-showcase {
     color: #0f172a;
+    border-top-color: rgba(15, 23, 42, 0.1);
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speakers-sub {
-    color: #475569;
-}
-
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speaker-card {
-    border-color: rgba(15, 23, 42, 0.1);
-    background: #f8fafc;
-    box-shadow: 0 16px 34px -26px rgba(15, 23, 42, 0.14);
-}
-
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speaker-card:hover {
-    border-color: #e4b622;
-    background: linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);
-    box-shadow: 0 20px 38px -24px rgba(15, 23, 42, 0.18);
-}
-
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speaker-avatar {
-    border-color: rgba(217, 159, 18, 0.65);
-    box-shadow: 0 12px 24px -14px rgba(15, 23, 42, 0.25);
-}
-
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speaker-name {
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-showcase::selection,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-showcase *::selection {
+    background-color: rgba(217, 159, 18, 0.16);
     color: #9a6b0c;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speaker-role {
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-eyebrow,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-serif-accent,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-email {
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-headline {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-subhead {
+    color: #475569;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-role,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-count,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-drag-hint {
+    color: #64748b;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-nav-btn {
+    background-color: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-nav-btn:hover:not(:disabled) {
+    background-color: #fffdf5;
+    border-color: #d99f12;
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-media {
+    background: linear-gradient(160deg, #f8fafc 0%, #f1f5f9 100%);
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow: 0 18px 36px -26px rgba(15, 23, 42, 0.16);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-card:hover .ms-sb-media {
+    border-color: #e4b622;
+    background: linear-gradient(160deg, #fffdf7 0%, #f8fafc 100%);
+    box-shadow: 0 24px 44px -24px rgba(15, 23, 42, 0.2);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-media-idx {
+    color: #9a6b0c;
+    background-color: rgba(255, 255, 255, 0.9);
+    border-color: rgba(217, 159, 18, 0.28);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-studio-aura {
+    background: radial-gradient(
+        circle,
+        rgba(217, 159, 18, 0.14) 0%,
+        rgba(15, 23, 42, 0.04) 48%,
+        transparent 72%
+    );
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-studio-ring {
+    border-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speaker-avatar {
+    border-color: rgba(217, 159, 18, 0.72);
+    box-shadow: 0 16px 32px -14px rgba(15, 23, 42, 0.22);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-name {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-social-link {
+    color: #94a3b8;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-social-link:hover {
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-progress-bar {
+    background-color: #e2e8f0;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-sb-progress-fill {
+    background: linear-gradient(90deg, #b8871d 0%, #e4b622 100%);
+}
+
+/* 13. Conferences Page */
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-hero-section {
+    background-color: #ffffff;
+    border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-main-title {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-title-rule,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-closing-rule {
+    background: linear-gradient(90deg, rgba(217, 159, 18, 0.25) 0%, #d99f12 50%, rgba(217, 159, 18, 0.25) 100%);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-intro-lead {
     color: #1e293b;
 }
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-card {
+    border-color: rgba(15, 23, 42, 0.09);
+    background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+    box-shadow: 0 16px 34px -26px rgba(15, 23, 42, 0.14);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-card::before {
+    background: linear-gradient(90deg, transparent 0%, #d99f12 50%, transparent 100%);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-card:hover {
+    border-color: rgba(217, 159, 18, 0.65);
+    box-shadow: 0 22px 42px -26px rgba(15, 23, 42, 0.2);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-card-kicker {
+    color: #64748b;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-emblem {
+    border-color: rgba(15, 23, 42, 0.1);
+    background-color: #f8fafc;
+    box-shadow: 0 6px 14px -10px rgba(15, 23, 42, 0.2);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-card-title {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-card-audience {
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-card-detail,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-closing-text {
+    color: #334155;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-conf-summits-section {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-stage-aura {
+    background: radial-gradient(
+        ellipse 62% 50% at 50% 48%,
+        rgba(217, 159, 18, 0.09) 0%,
+        rgba(22, 70, 132, 0.05) 45%,
+        transparent 74%
+    );
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-edge-fade.is-left {
+    background: linear-gradient(90deg, #fbfcfe 0%, rgba(251, 252, 254, 0.72) 45%, rgba(251, 252, 254, 0) 100%);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-edge-fade.is-right {
+    background: linear-gradient(270deg, #fbfcfe 0%, rgba(251, 252, 254, 0.72) 45%, rgba(251, 252, 254, 0) 100%);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-heading,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-active-title {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-active-num {
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-active-caption {
+    color: #475569;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-card {
+    border-color: rgba(15, 23, 42, 0.11);
+    box-shadow: 0 22px 46px -22px rgba(15, 23, 42, 0.16);
+}
+
+@keyframes msCfCenterPulseLight {
+    0% {
+        box-shadow:
+            0 20px 44px -20px rgba(15, 23, 42, 0.16),
+            0 0 0 0 rgba(217, 159, 18, 0.34);
+    }
+    55% {
+        box-shadow:
+            0 32px 64px -18px rgba(15, 23, 42, 0.24),
+            0 0 38px -6px rgba(217, 159, 18, 0.32),
+            0 0 0 2px rgba(217, 159, 18, 0.28);
+    }
+    100% {
+        box-shadow:
+            0 28px 58px -22px rgba(15, 23, 42, 0.22),
+            0 0 28px -10px rgba(217, 159, 18, 0.2),
+            0 0 0 1px rgba(217, 159, 18, 0.2);
+    }
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-card.is-center {
+    border-color: rgba(217, 159, 18, 0.68);
+    box-shadow:
+        0 28px 58px -22px rgba(15, 23, 42, 0.22),
+        0 0 28px -10px rgba(217, 159, 18, 0.2),
+        0 0 0 1px rgba(217, 159, 18, 0.2);
+    animation-name: msCfCenterPulseLight;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-card:not(.is-center):hover {
+    border-color: rgba(217, 159, 18, 0.68);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-scrim {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.28) 0%, rgba(15, 23, 42, 0.03) 100%);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-mini-nav {
+    background-color: #ffffff;
+    border-color: #e2e8f0;
+    color: #334155;
+    box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.18);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-mini-nav:hover {
+    background-color: #ffffff;
+    border-color: #d99f12;
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-dot {
+    background-color: #cbd5e1;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-dot:hover {
+    background-color: rgba(217, 159, 18, 0.65);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-dot.is-active {
+    background-color: #d99f12;
+}
+
+
 
 
 

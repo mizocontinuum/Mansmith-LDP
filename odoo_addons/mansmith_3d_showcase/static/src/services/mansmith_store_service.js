@@ -25,6 +25,12 @@ function loadInitialPage() {
         if (hash === "#about-us" || hash === "#about") {
             return "about";
         }
+        if (hash === "#conferences-page" || hash === "#conferences") {
+            return "conferences";
+        }
+        if (hash === "#awards-page" || hash === "#awards") {
+            return "awards";
+        }
     } catch {
         // Ignore location access restrictions
     }
@@ -72,7 +78,12 @@ function createMansmithStore() {
         memberEmail: "",
         inquiryTopic: "2026 Mansmith Prosperity Forum",
         activePage: initialPage,
-        activeNav: initialPage === "about" ? "about" : "home",
+        activeNav:
+            initialPage === "about" ||
+            initialPage === "conferences" ||
+            initialPage === "awards"
+                ? initialPage
+                : "home",
 
         setTheme(mode) {
             const next = mode === "dark" ? "dark" : "light";
@@ -204,12 +215,25 @@ function createMansmithStore() {
         },
 
         openPage(page, sectionId = null) {
-            const nextPage = page === "about" ? "about" : "home";
+            const nextPage =
+                page === "about"
+                    ? "about"
+                    : page === "conferences"
+                      ? "conferences"
+                      : page === "awards"
+                        ? "awards"
+                        : "home";
             store.activePage = nextPage;
-            if (nextPage === "about") {
-                store.activeNav = "about";
+            if (nextPage === "about" || nextPage === "conferences" || nextPage === "awards") {
+                store.activeNav = nextPage;
+                const nextHash =
+                    nextPage === "about"
+                        ? "#about-us"
+                        : nextPage === "conferences"
+                          ? "#conferences"
+                          : "#awards";
                 try {
-                    window.history?.replaceState?.(null, "", "#about-us");
+                    window.history?.replaceState?.(null, "", nextHash);
                 } catch {
                     // Ignore history restrictions
                 }

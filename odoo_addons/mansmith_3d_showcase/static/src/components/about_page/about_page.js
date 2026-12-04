@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, useState } from "@odoo/owl";
+import { Component, onMounted, onWillUnmount, useRef, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { mansmithStore } from "../../services/mansmith_store_service";
 
@@ -111,14 +111,20 @@ const MANAGING_PARTNERS = [
     {
         index: "01",
         name: "Josiah Go",
+        email: "info@mansmith.net",
+        focus: "Innovation & Market Strategy",
         role: "Chairman and Chief Innovation Strategist",
+        bio: "Guiding C-suite leaders across Asia on market-driving innovation, business models, and competitive strategy.",
         cropClass: "ms-about-partner-img is-josiah",
         inquiryTopic: "Executive Advisory with Josiah Go",
     },
     {
         index: "02",
         name: "Chiqui Escareal-Go",
+        email: "info@mansmith.net",
+        focus: "Behavioral & Consumer Strategy",
         role: "CEO and Chief Behavioral Strategist",
+        bio: "Translating deep consumer behavior and organizational insight into high-impact executive capability.",
         cropClass: "ms-about-partner-img is-chiqui",
         inquiryTopic: "Executive Advisory with Chiqui Escareal-Go",
     },
@@ -128,51 +134,65 @@ const SPEAKERS_BUREAU = [
     {
         index: "01",
         name: "Quennie Cua",
+        email: "info@mansmith.net",
         role: "Chief Marketing Strategist",
-        rowClass: "is-top-row",
         cropClass: "ms-speaker-img is-r1-c1",
+        delayStyle: "--sb-delay: 0.4s; --sb-dist: 60px;",
+        inquiryTopic: "Speakers Bureau Inquiry: Quennie Cua (Chief Marketing Strategist)",
     },
     {
         index: "02",
         name: "Ronnie Traballo",
+        email: "info@mansmith.net",
         role: "Chief Sales Strategist",
-        rowClass: "is-top-row",
         cropClass: "ms-speaker-img is-r1-c2",
+        delayStyle: "--sb-delay: 0.5s; --sb-dist: 60px;",
+        inquiryTopic: "Speakers Bureau Inquiry: Ronnie Traballo (Chief Sales Strategist)",
     },
     {
         index: "03",
         name: "Gary De Ocampo",
+        email: "info@mansmith.net",
         role: "Chief Insight Strategist",
-        rowClass: "is-top-row",
         cropClass: "ms-speaker-img is-r1-c3",
+        delayStyle: "--sb-delay: 0.6s; --sb-dist: 60px;",
+        inquiryTopic: "Speakers Bureau Inquiry: Gary De Ocampo (Chief Insight Strategist)",
     },
     {
         index: "04",
         name: "Malu Dy Buncio",
+        email: "info@mansmith.net",
         role: "Chief Business Development Strategist",
-        rowClass: "is-top-row",
         cropClass: "ms-speaker-img is-r1-c4",
+        delayStyle: "--sb-delay: 0.7s; --sb-dist: 60px;",
+        inquiryTopic: "Speakers Bureau Inquiry: Malu Dy Buncio (Chief Business Development Strategist)",
     },
     {
         index: "05",
         name: "Donald Patrick Lim",
+        email: "info@mansmith.net",
         role: "Chief Digital Marketing Strategist",
-        rowClass: "is-bottom-row",
         cropClass: "ms-speaker-img is-r2-c1",
+        delayStyle: "--sb-delay: 0.8s; --sb-dist: 60px;",
+        inquiryTopic: "Speakers Bureau Inquiry: Donald Patrick Lim (Chief Digital Marketing Strategist)",
     },
     {
         index: "06",
         name: "Albet Buddahim",
+        email: "info@mansmith.net",
         role: "Chief Marketing Capability Strategist",
-        rowClass: "is-bottom-row",
         cropClass: "ms-speaker-img is-r2-c2",
+        delayStyle: "--sb-delay: 0.9s; --sb-dist: 60px;",
+        inquiryTopic: "Speakers Bureau Inquiry: Albet Buddahim (Chief Marketing Capability Strategist)",
     },
     {
         index: "07",
         name: "Ramon Barredo",
+        email: "info@mansmith.net",
         role: "Chief Alliance Strategist",
-        rowClass: "is-bottom-row is-last",
         cropClass: "ms-speaker-img is-r2-c3",
+        delayStyle: "--sb-delay: 1s; --sb-dist: 60px;",
+        inquiryTopic: "Speakers Bureau Inquiry: Ramon Barredo (Chief Alliance Strategist)",
     },
 ];
 
@@ -193,10 +213,188 @@ export class AboutPage extends Component {
         this.partnersPhotoUrl = "/assets/aistudio/image_d40672f5.png";
         this.speakersPhotoUrl = "/assets/aistudio/image_6cef5fdb.png";
 
+        this.sbShowcaseRef = useRef("sbShowcase");
+        this.sbTrackRef = useRef("sbTrack");
+
         this.state = useState({
             learnMoreOpen: false,
             imageError: false,
+            speakersInView: false,
+            sbDragging: false,
+            sbCanScrollPrev: false,
+            sbCanScrollNext: true,
+            sbProgressPct: 45,
         });
+
+        this._sbDrag = {
+            active: false,
+            dragging: false,
+            pointerId: null,
+            startX: 0,
+            startY: 0,
+            startScrollLeft: 0,
+        };
+        this._sbJustDragged = false;
+        this._sbObserver = null;
+        this._sbFallbackTimer = null;
+
+        onMounted(() => {
+            this._initSpeakersReveal();
+            this.onSbScroll();
+        });
+
+        onWillUnmount(() => {
+            if (this._sbObserver) {
+                this._sbObserver.disconnect();
+                this._sbObserver = null;
+            }
+            if (this._sbFallbackTimer) {
+                window.clearTimeout(this._sbFallbackTimer);
+                this._sbFallbackTimer = null;
+            }
+        });
+    }
+
+    _initSpeakersReveal() {
+        const el = this.sbShowcaseRef.el;
+        if (!el) {
+            this.state.speakersInView = true;
+            return;
+        }
+        if (typeof IntersectionObserver === "undefined") {
+            this.state.speakersInView = true;
+            return;
+        }
+        this._sbObserver = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (entry.isIntersecting) {
+                        this.state.speakersInView = true;
+                        if (this._sbObserver) {
+                            this._sbObserver.disconnect();
+                            this._sbObserver = null;
+                        }
+                        break;
+                    }
+                }
+            },
+            { rootMargin: "0px 0px -80px 0px", threshold: 0.05 }
+        );
+        this._sbObserver.observe(el);
+
+        this._sbFallbackTimer = window.setTimeout(() => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight + 120) {
+                this.state.speakersInView = true;
+            }
+        }, 450);
+    }
+
+    onSbScroll() {
+        const track = this.sbTrackRef.el;
+        if (!track) return;
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        const cur = track.scrollLeft;
+        this.state.sbCanScrollPrev = cur > 8;
+        this.state.sbCanScrollNext = maxScroll > 8 && cur < maxScroll - 8;
+        if (maxScroll <= 0) {
+            this.state.sbProgressPct = 100;
+        } else {
+            const ratio = Math.min(1, Math.max(0, cur / maxScroll));
+            this.state.sbProgressPct = Math.round(28 + ratio * 72);
+        }
+    }
+
+    onScrollSpeakers(dir) {
+        const track = this.sbTrackRef.el;
+        if (!track) return;
+        const card = track.querySelector(".ms-sb-card");
+        const step = card ? card.getBoundingClientRect().width + 36 : track.clientWidth * 0.72;
+        track.scrollBy({
+            left: dir * step,
+            behavior: "smooth",
+        });
+    }
+
+    onSbPointerDown(ev) {
+        if (ev.pointerType === "mouse" && ev.button !== 0) return;
+        if (ev.target && ev.target.closest("a, button")) return;
+        const track = this.sbTrackRef.el;
+        if (!track) return;
+        this._sbDrag = {
+            active: true,
+            dragging: false,
+            pointerId: ev.pointerId,
+            startX: ev.clientX,
+            startY: ev.clientY,
+            startScrollLeft: track.scrollLeft,
+        };
+    }
+
+    onSbPointerMove(ev) {
+        if (!this._sbDrag.active || ev.pointerId !== this._sbDrag.pointerId) return;
+        const track = this.sbTrackRef.el;
+        if (!track) return;
+        const dx = ev.clientX - this._sbDrag.startX;
+        const dy = ev.clientY - this._sbDrag.startY;
+
+        if (!this._sbDrag.dragging) {
+            if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+                this._sbDrag.dragging = true;
+                this.state.sbDragging = true;
+                try {
+                    track.setPointerCapture?.(ev.pointerId);
+                } catch (_err) {
+                    /* ignore */
+                }
+            } else if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+                this._sbDrag.active = false;
+                return;
+            }
+        }
+
+        if (this._sbDrag.dragging) {
+            track.scrollLeft = this._sbDrag.startScrollLeft - dx;
+        }
+    }
+
+    onSbPointerUp(ev) {
+        if (!this._sbDrag.active || ev.pointerId !== this._sbDrag.pointerId) return;
+        const track = this.sbTrackRef.el;
+        const wasDragging = this._sbDrag.dragging;
+        try {
+            if (track && track.hasPointerCapture?.(ev.pointerId)) {
+                track.releasePointerCapture(ev.pointerId);
+            }
+        } catch (_err) {
+            /* ignore */
+        }
+        this._sbDrag.active = false;
+        this._sbDrag.dragging = false;
+        this.state.sbDragging = false;
+
+        if (wasDragging) {
+            this._sbJustDragged = true;
+            window.setTimeout(() => {
+                this._sbJustDragged = false;
+            }, 80);
+        }
+    }
+
+    onSbPointerCancel(ev) {
+        if (!this._sbDrag.active && !this.state.sbDragging) return;
+        if (this._sbDrag.dragging && ev?.type === "mouseleave") return;
+        const track = this.sbTrackRef.el;
+        try {
+            if (track && ev?.pointerId != null && track.hasPointerCapture?.(ev.pointerId)) {
+                track.releasePointerCapture(ev.pointerId);
+            }
+        } catch (_err) {
+            /* ignore */
+        }
+        this._sbDrag.active = false;
+        this._sbDrag.dragging = false;
+        this.state.sbDragging = false;
     }
 
     onImageError() {
@@ -215,7 +413,13 @@ export class AboutPage extends Component {
         this.store.openPage("home", sectionId);
     }
 
+    onSpeakerSocial(speaker, network) {
+        if (this._sbJustDragged) return;
+        this.store.showToast(`${speaker.name} · Mansmith Faculty (${network})`);
+    }
+
     onContactDesk(topic) {
+        if (this._sbJustDragged) return;
         this.store.jumpToInquiry(
             typeof topic === "string" && topic
                 ? topic

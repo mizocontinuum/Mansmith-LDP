@@ -4844,9 +4844,8 @@
 
 /* Partners Showcase (Top of Leadership & Faculty Section) */
 .o_mansmith_showcase_root .ms-about-partners {
-    margin-bottom: 3.5rem;
-    padding-bottom: 3.25rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 0;
+    padding-bottom: 3rem;
 }
 
 .o_mansmith_showcase_root .ms-about-partners-header {
@@ -4854,95 +4853,116 @@
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 0.5rem 1rem;
-    padding-bottom: 1.15rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 1.75rem;
+}
+
+.o_mansmith_showcase_root .ms-about-partners-eyebrow {
+    margin-bottom: 0.65rem;
 }
 
 .o_mansmith_showcase_root .ms-about-partners-title {
-    margin: 0.45rem 0 0;
+    margin: 0;
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
     font-weight: 800;
     letter-spacing: -0.025em;
-    line-height: 1.14;
+    line-height: 1.12;
     color: #ffffff;
 }
 
 .o_mansmith_showcase_root .ms-about-partners-grid {
-    margin-top: 1.35rem;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.25rem;
+    gap: 1.5rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
     .o_mansmith_showcase_root .ms-about-partners-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
+        gap: 1.75rem;
     }
 }
 
 .o_mansmith_showcase_root .ms-about-partner-card {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 1.25rem;
-    padding: 1.5rem 1.45rem;
-    border-radius: 1rem;
+    gap: 1.35rem;
+    padding: 1.25rem;
+    border-radius: 24px;
     border: 1px solid rgba(255, 255, 255, 0.1);
-    background: linear-gradient(135deg, #0f1633 0%, #0b1024 100%);
-    box-shadow:
-        0 20px 44px -26px rgba(0, 0, 0, 0.82),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    background: linear-gradient(145deg, rgba(19, 28, 66, 0.62) 0%, rgba(11, 17, 41, 0.88) 100%);
+    box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.82);
+    min-width: 0;
     transition:
-        border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (min-width: 520px) {
+@media (min-width: 560px) {
     .o_mansmith_showcase_root .ms-about-partner-card {
         flex-direction: row;
-        align-items: center;
-        text-align: left;
-        gap: 1.5rem;
-        padding: 1.6rem 1.75rem;
+        align-items: stretch;
+        gap: 1.4rem;
+        padding: 1.35rem;
     }
 }
 
 .o_mansmith_showcase_root .ms-about-partner-card:hover {
     border-color: rgba(244, 196, 36, 0.48);
     transform: translateY(-2px);
-    box-shadow:
-        0 24px 48px -24px rgba(0, 0, 0, 0.88),
-        0 0 0 1px rgba(244, 196, 36, 0.14);
+    box-shadow: 0 28px 54px -26px rgba(0, 0, 0, 0.9);
+}
+
+.o_mansmith_showcase_root .ms-partner-media {
+    appearance: none;
+    padding: 0;
+    margin-bottom: 0;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 18px;
+}
+
+@media (min-width: 560px) {
+    .o_mansmith_showcase_root .ms-partner-media {
+        flex: 0 0 196px;
+        width: 196px;
+        align-self: center;
+    }
+}
+
+@media (min-width: 900px) {
+    .o_mansmith_showcase_root .ms-partner-media {
+        flex: 0 0 176px;
+        width: 176px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .o_mansmith_showcase_root .ms-partner-media {
+        flex: 0 0 212px;
+        width: 212px;
+    }
+}
+
+.o_mansmith_showcase_root .ms-partner-media:focus-visible {
+    outline: 2px solid #f4c424;
+    outline-offset: 3px;
 }
 
 .o_mansmith_showcase_root .ms-about-partner-avatar {
     position: relative;
     flex-shrink: 0;
-    width: 118px;
-    height: 118px;
+    width: 72%;
+    height: auto;
+    aspect-ratio: 1 / 1;
     border-radius: 9999px;
     overflow: hidden;
-    border: 2px solid rgba(244, 196, 36, 0.58);
+    border: 3px solid rgba(244, 196, 36, 0.65);
     background-color: #eab308;
-    box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.75);
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
-}
-
-@media (min-width: 1024px) {
-    .o_mansmith_showcase_root .ms-about-partner-avatar {
-        width: 128px;
-        height: 128px;
-    }
-}
-
-.o_mansmith_showcase_root .ms-about-partner-card:hover .ms-about-partner-avatar {
-    transform: scale(1.03);
-    border-color: #f4c424;
+    box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.72);
 }
 
 /* Exact circular portrait crops from /assets/aistudio/image_d40672f5.png (1768x1084) */
@@ -4966,207 +4986,371 @@
     top: -81.4516%;
 }
 
-.o_mansmith_showcase_root .ms-about-partner-body {
+.o_mansmith_showcase_root .ms-partner-info {
     flex: 1;
     min-width: 0;
-}
-
-.o_mansmith_showcase_root .ms-about-partner-meta {
     display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 0.6rem;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.15rem 0;
 }
 
-.o_mansmith_showcase_root .ms-about-partner-name {
-    margin: 0;
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: 1.25rem;
-    font-weight: 800;
-    letter-spacing: -0.015em;
-    line-height: 1.2;
+.o_mansmith_showcase_root .ms-partner-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.o_mansmith_showcase_root .ms-partner-focus {
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     color: #f4c424;
+    margin-bottom: 0.35rem;
 }
 
-.o_mansmith_showcase_root .ms-about-partner-role {
-    margin: 0.35rem 0 0;
-    font-size: 0.9375rem;
+.o_mansmith_showcase_root .ms-partner-name {
+    font-size: 1.4rem;
+    margin-bottom: 0.25rem;
+}
+
+.o_mansmith_showcase_root .ms-sb-role.ms-partner-role-wrap {
+    margin: 0 0 0.65rem;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
     font-weight: 600;
-    line-height: 1.5;
     color: #e2e8f0;
 }
 
-.o_mansmith_showcase_root .ms-about-partner-cta {
-    margin-top: 0.95rem;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    display: inline-flex;
+.o_mansmith_showcase_root .ms-partner-bio {
+    margin: 0 0 0.75rem;
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.58;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root .ms-partner-email {
+    margin-bottom: 0;
+}
+
+.o_mansmith_showcase_root .ms-partner-footer {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.45rem;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: #fbf0c4;
-    cursor: pointer;
-    transition: color 0.16s ease;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.o_mansmith_showcase_root .ms-about-partner-cta svg {
-    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.o_mansmith_showcase_root .ms-about-partner-cta:hover {
-    color: #f4c424;
-}
-
-.o_mansmith_showcase_root .ms-about-partner-cta:hover svg {
-    transform: translateX(3px);
-}
-
-.o_mansmith_showcase_root .ms-about-partner-cta:focus-visible {
-    outline: 2px solid #f4c424;
-    outline-offset: 4px;
-    border-radius: 0.25rem;
+.o_mansmith_showcase_root .ms-sb-socials.ms-partner-socials {
+    width: auto;
+    gap: 1.25rem;
 }
 
 /* ============================================================================
- * 12. ABOUT US: SPEAKERS BUREAU SECTION
+ * 12. ABOUT US: SPEAKERS BUREAU EDITORIAL SHOWCASE
  * ========================================================================= */
 .o_mansmith_showcase_root .ms-speakers-section {
     position: relative;
     background-color: #080d24;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     padding: 4rem 0 4.75rem;
+    overflow: hidden;
 }
 
 @media (min-width: 1024px) {
     .o_mansmith_showcase_root .ms-speakers-section {
-        padding: 4.5rem 0 5.5rem;
+        padding: 4.75rem 0 5.75rem;
     }
 }
 
-.o_mansmith_showcase_root .ms-speakers-header {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+.o_mansmith_showcase_root .ms-sb-showcase {
+    margin-top: 0;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #f8fafc;
 }
 
-@media (min-width: 900px) {
-    .o_mansmith_showcase_root .ms-speakers-header {
+.o_mansmith_showcase_root .ms-sb-showcase::selection,
+.o_mansmith_showcase_root .ms-sb-showcase *::selection {
+    background-color: rgba(244, 196, 36, 0.22);
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-sb-showcase:not(.is-inview) .ms-sb-reveal {
+    opacity: 0;
+    transform: translateY(var(--sb-dist, 40px));
+    filter: blur(10px);
+}
+
+.o_mansmith_showcase_root .ms-sb-showcase.is-inview .ms-sb-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0px);
+    transition:
+        opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1) var(--sb-delay, 0s),
+        transform 0.8s cubic-bezier(0.23, 1, 0.32, 1) var(--sb-delay, 0s),
+        filter 0.8s cubic-bezier(0.23, 1, 0.32, 1) var(--sb-delay, 0s);
+}
+
+.o_mansmith_showcase_root .ms-sb-head-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2.25rem;
+}
+
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-sb-head-row {
         flex-direction: row;
         align-items: flex-end;
         justify-content: space-between;
+        margin-bottom: 2.75rem;
     }
 }
 
-.o_mansmith_showcase_root .ms-speakers-head-copy {
-    max-width: 42rem;
+.o_mansmith_showcase_root .ms-sb-header {
+    max-width: 760px;
 }
 
-.o_mansmith_showcase_root .ms-speakers-title {
-    margin: 0.45rem 0 0;
+.o_mansmith_showcase_root .ms-sb-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #f4c424;
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.85rem;
+}
+
+.o_mansmith_showcase_root .ms-sb-eyebrow-rule {
+    width: 1.75rem;
+    height: 2px;
+    background-color: currentColor;
+    flex-shrink: 0;
+    border-radius: 9999px;
+}
+
+.o_mansmith_showcase_root .ms-sb-headline {
+    margin: 0 0 0.85rem;
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+    font-size: clamp(1.85rem, 3.4vw, 2.75rem);
     font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.14;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
     color: #ffffff;
 }
 
-.o_mansmith_showcase_root .ms-speakers-sub {
-    margin: 0.65rem 0 0;
-    font-size: 0.96875rem;
-    line-height: 1.62;
+.o_mansmith_showcase_root .ms-sb-serif-accent {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-sb-subhead {
+    margin: 0;
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    max-width: 580px;
+    font-weight: 400;
     color: #cbd5e1;
 }
 
-.o_mansmith_showcase_root .ms-speakers-head-meta {
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-sb-subhead {
+        font-size: 1.0625rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-sb-toolbar {
     display: flex;
     align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
 }
 
-.o_mansmith_showcase_root .ms-speakers-grid {
-    margin-top: 1.75rem;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.15rem;
+.o_mansmith_showcase_root .ms-sb-count {
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #94a3b8;
 }
 
-@media (min-width: 640px) and (max-width: 1023px) {
-    .o_mansmith_showcase_root .ms-speakers-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.25rem;
+.o_mansmith_showcase_root .ms-sb-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.o_mansmith_showcase_root .ms-sb-nav-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: #0f1633;
+    color: #f8fafc;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        background-color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.o_mansmith_showcase_root .ms-sb-nav-btn:hover:not(:disabled) {
+    border-color: #f4c424;
+    color: #f4c424;
+    background-color: #151e45;
+}
+
+.o_mansmith_showcase_root .ms-sb-nav-btn:disabled {
+    opacity: 0.32;
+    cursor: not-allowed;
+}
+
+.o_mansmith_showcase_root .ms-sb-nav-btn:focus-visible {
+    outline: 2px solid #f4c424;
+    outline-offset: 2px;
+}
+
+.o_mansmith_showcase_root .ms-sb-track-wrap {
+    position: relative;
+}
+
+.o_mansmith_showcase_root .ms-sb-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 1.5rem;
+    padding-bottom: 1.75rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    cursor: grab;
+    user-select: none;
+}
+
+.o_mansmith_showcase_root .ms-sb-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.o_mansmith_showcase_root .ms-sb-scroll.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+}
+
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-sb-scroll {
+        gap: 2rem;
     }
+}
 
-    .o_mansmith_showcase_root .ms-speaker-card.is-last {
-        grid-column: 1 / -1;
+.o_mansmith_showcase_root .ms-sb-card {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+    min-width: 0;
+}
+
+@media (min-width: 640px) {
+    .o_mansmith_showcase_root .ms-sb-card {
+        flex: 0 0 48%;
     }
 }
 
 @media (min-width: 1024px) {
-    .o_mansmith_showcase_root .ms-speakers-grid {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-        gap: 1.25rem;
-    }
-
-    .o_mansmith_showcase_root .ms-speaker-card.is-top-row {
-        grid-column: span 3;
-    }
-
-    .o_mansmith_showcase_root .ms-speaker-card.is-bottom-row {
-        grid-column: span 4;
+    .o_mansmith_showcase_root .ms-sb-card {
+        flex: 0 0 calc(25% - 24px);
     }
 }
 
-.o_mansmith_showcase_root .ms-speaker-card {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    padding: 1.35rem 1.35rem 1.75rem;
-    border-radius: 1rem;
+.o_mansmith_showcase_root .ms-sb-media {
+    position: relative;
+    aspect-ratio: 1 / 1.25;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #131c42 0%, #0b1129 100%);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    background: linear-gradient(180deg, #0f1633 0%, #0b1024 100%);
-    box-shadow:
-        0 18px 40px -26px rgba(0, 0, 0, 0.8),
-        inset 0 1px 0 rgba(255, 255, 255, 0.05);
-    transition:
-        border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    margin-bottom: 1.35rem;
+    box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.8);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.o_mansmith_showcase_root .ms-speaker-card:hover {
-    border-color: rgba(244, 196, 36, 0.5);
-    transform: translateY(-2px);
-    box-shadow:
-        0 24px 46px -24px rgba(0, 0, 0, 0.88),
-        0 0 0 1px rgba(244, 196, 36, 0.14);
+.o_mansmith_showcase_root .ms-sb-card:hover .ms-sb-media {
+    border-color: rgba(244, 196, 36, 0.55);
+    box-shadow: 0 28px 54px -24px rgba(0, 0, 0, 0.9);
 }
 
-.o_mansmith_showcase_root .ms-speaker-card-head {
+.o_mansmith_showcase_root .ms-sb-media-idx {
+    position: absolute;
+    top: 1.125rem;
+    left: 1.125rem;
+    z-index: 3;
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: rgba(244, 196, 36, 0.88);
+    padding: 0.25rem 0.55rem;
+    border-radius: 9999px;
+    background-color: rgba(8, 13, 36, 0.68);
+    border: 1px solid rgba(244, 196, 36, 0.28);
+    backdrop-filter: blur(6px);
+}
+
+.o_mansmith_showcase_root .ms-sb-zoom-stage {
+    position: absolute;
+    inset: 0;
     display: flex;
     align-items: center;
-    gap: 0.7rem;
+    justify-content: center;
+    transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
 }
 
-.o_mansmith_showcase_root .ms-speaker-body {
-    margin-top: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 1.1rem;
+.o_mansmith_showcase_root .ms-sb-card:hover .ms-sb-zoom-stage {
+    transform: scale(1.1);
 }
 
-@media (min-width: 640px) and (max-width: 1023px) {
-    .o_mansmith_showcase_root .ms-speaker-card.is-last .ms-speaker-body {
-        flex-direction: row;
-        text-align: left;
-        gap: 1.5rem;
-    }
+.o_mansmith_showcase_root .ms-sb-studio-aura {
+    position: absolute;
+    width: 82%;
+    aspect-ratio: 1 / 1;
+    border-radius: 9999px;
+    background: radial-gradient(
+        circle,
+        rgba(244, 196, 36, 0.22) 0%,
+        rgba(244, 196, 36, 0.05) 48%,
+        transparent 72%
+    );
+    pointer-events: none;
+}
+
+.o_mansmith_showcase_root .ms-sb-studio-ring {
+    position: absolute;
+    width: 82%;
+    aspect-ratio: 1 / 1;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
 }
 
 .o_mansmith_showcase_root .ms-speaker-avatar {
@@ -5176,15 +5360,16 @@
     height: 118px;
     border-radius: 9999px;
     overflow: hidden;
-    border: 2px solid rgba(244, 196, 36, 0.58);
+    border: 2px solid rgba(244, 196, 36, 0.65);
     background-color: #eab308;
-    box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.75);
-    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
+    box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.72);
 }
 
-.o_mansmith_showcase_root .ms-speaker-card:hover .ms-speaker-avatar {
-    transform: scale(1.04);
-    border-color: #f4c424;
+.o_mansmith_showcase_root .ms-speaker-avatar.ms-sb-portrait {
+    width: 72%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-width: 3px;
 }
 
 /* Exact circular portrait crops from /assets/aistudio/image_6cef5fdb.png (1370x1062) */
@@ -5233,34 +5418,1505 @@
     top: -292.9907%;
 }
 
-.o_mansmith_showcase_root .ms-speaker-copy {
-    min-width: 0;
+.o_mansmith_showcase_root .ms-sb-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 0.25rem;
 }
 
-.o_mansmith_showcase_root .ms-speaker-name {
-    margin: 0;
+.o_mansmith_showcase_root .ms-sb-name {
+    margin: 0 0 0.25rem;
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: 1.0625rem;
+    font-size: 1.25rem;
     font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 1.25;
-    color: #f4c424;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    color: #ffffff;
 }
 
-.o_mansmith_showcase_root .ms-speaker-role {
-    margin: 0.35rem 0 0;
+.o_mansmith_showcase_root .ms-sb-email {
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
     font-size: 0.875rem;
     font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #f4c424;
+    margin-bottom: 0.2rem;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.o_mansmith_showcase_root .ms-sb-email:hover {
+    opacity: 0.8;
+}
+
+.o_mansmith_showcase_root .ms-sb-email:focus-visible {
+    outline: 2px solid #f4c424;
+    outline-offset: 2px;
+    border-radius: 3px;
+}
+
+.o_mansmith_showcase_root .ms-sb-role {
+    margin: 0 0 1.15rem;
+    width: 100%;
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
     line-height: 1.45;
-    color: #e2e8f0;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_mansmith_showcase_root .ms-sb-socials {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    width: 100%;
+}
+
+.o_mansmith_showcase_root .ms-sb-social-link {
+    color: #64748b;
+    font-size: 1.0625rem;
+    line-height: 1;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.24s ease;
+}
+
+.o_mansmith_showcase_root .ms-sb-social-link:hover {
+    color: #f4c424;
+    transform: translateY(-2px);
+}
+
+.o_mansmith_showcase_root .ms-sb-social-link:focus-visible {
+    outline: 2px solid #f4c424;
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.o_mansmith_showcase_root .ms-sb-progress-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+.o_mansmith_showcase_root .ms-sb-progress-bar {
+    flex: 1;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.o_mansmith_showcase_root .ms-sb-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #b8871d 0%, #f4c424 100%);
+    border-radius: 9999px;
+    transition: width 0.2s ease-out;
+}
+
+.o_mansmith_showcase_root .ms-sb-drag-hint {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #64748b;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .o_mansmith_showcase_root .ms-speaker-card,
-    .o_mansmith_showcase_root .ms-speaker-avatar {
+    .o_mansmith_showcase_root .ms-sb-showcase:not(.is-inview) .ms-sb-reveal,
+    .o_mansmith_showcase_root .ms-sb-showcase.is-inview .ms-sb-reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
         transition: none;
     }
+
+    .o_mansmith_showcase_root .ms-sb-zoom-stage,
+    .o_mansmith_showcase_root .ms-sb-social-link {
+        transition: none;
+    }
+
+    .o_mansmith_showcase_root .ms-sb-card:hover .ms-sb-zoom-stage {
+        transform: none;
+    }
 }
+
+/* ============================================================================
+ * 13. CONFERENCES PAGE
+ * ========================================================================= */
+.o_mansmith_showcase_root .ms-conf-hero-section {
+    position: relative;
+    overflow: clip;
+    background-color: #070b1e;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 1.75rem 0 4.5rem;
+}
+
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-conf-hero-section {
+        padding: 2.25rem 0 5.5rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-conf-inner {
+    position: relative;
+    z-index: 2;
+}
+
+.o_mansmith_showcase_root .ms-conf-editorial-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 50rem;
+    margin: 0.9rem auto 0;
+}
+
+.o_mansmith_showcase_root .ms-conf-main-title {
+    margin: 0.45rem 0 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    text-wrap: balance;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-conf-title-rule {
+    margin-top: 0.95rem;
+    width: 6rem;
+    height: 2px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, rgba(244, 196, 36, 0.25) 0%, #f4c424 50%, rgba(244, 196, 36, 0.25) 100%);
+}
+
+.o_mansmith_showcase_root .ms-conf-intro-lead {
+    margin: 1.35rem 0 0;
+    max-width: 58ch;
+    font-size: 1.09375rem;
+    font-weight: 500;
+    line-height: 1.72;
+    color: #e2e8f0;
+}
+
+.o_mansmith_showcase_root .ms-conf-tabs {
+    margin-top: 1.85rem;
+    justify-content: center;
+}
+
+.o_mansmith_showcase_root .ms-conf-bento {
+    margin-top: 2.6rem;
+    display: grid;
+    gap: 1.35rem;
+}
+
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-conf-bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .o_mansmith_showcase_root .ms-conf-card.is-span-wide {
+        grid-column: 1 / -1;
+    }
+
+    .o_mansmith_showcase_root .ms-conf-card.is-span-wide .ms-conf-card-detail {
+        max-width: 78ch;
+    }
+}
+
+.o_mansmith_showcase_root .ms-conf-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1rem;
+    padding: 1.7rem 1.75rem 1.85rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(180deg, rgba(16, 23, 52, 0.96) 0%, #0b1026 100%);
+    box-shadow: 0 20px 42px -28px rgba(0, 0, 0, 0.85);
+    transition:
+        border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.o_mansmith_showcase_root .ms-conf-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, rgba(244, 196, 36, 0.85) 50%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    pointer-events: none;
+}
+
+.o_mansmith_showcase_root .ms-conf-card:hover {
+    border-color: rgba(244, 196, 36, 0.42);
+    transform: translateY(-2px);
+    box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.92);
+}
+
+.o_mansmith_showcase_root .ms-conf-card:hover::before {
+    opacity: 1;
+}
+
+.o_mansmith_showcase_root .ms-conf-card-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.o_mansmith_showcase_root .ms-conf-card-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.o_mansmith_showcase_root .ms-conf-card-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 0.2rem;
+}
+
+.o_mansmith_showcase_root .ms-conf-emblem {
+    flex-shrink: 0;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 0.8rem;
+    background-color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.o_mansmith_showcase_root .ms-conf-card:hover .ms-conf-emblem {
+    transform: scale(1.03);
+}
+
+.o_mansmith_showcase_root .ms-conf-card-titles {
+    min-width: 0;
+}
+
+.o_mansmith_showcase_root .ms-conf-card-title {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1.22rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-conf-card-audience {
+    margin: 0.28rem 0 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #f6e3a0;
+}
+
+.o_mansmith_showcase_root .ms-conf-card-detail {
+    margin: 0;
+    font-size: 0.96875rem;
+    line-height: 1.74;
+    color: #dbe4f0;
+    max-width: 62ch;
+}
+
+/* Unboxed Editorial Closing Statement */
+.o_mansmith_showcase_root .ms-conf-closing-note {
+    margin: 3.25rem auto 0;
+    max-width: 48rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.o_mansmith_showcase_root .ms-conf-closing-rule {
+    width: 4.5rem;
+    height: 1.5px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, rgba(244, 196, 36, 0.2) 0%, #f4c424 50%, rgba(244, 196, 36, 0.2) 100%);
+}
+
+.o_mansmith_showcase_root .ms-conf-closing-text {
+    margin: 1.35rem 0 0;
+    max-width: 60ch;
+    font-size: 1.03125rem;
+    font-weight: 500;
+    line-height: 1.76;
+    color: #cbd5e1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_mansmith_showcase_root .ms-conf-card,
+    .o_mansmith_showcase_root .ms-conf-card::before,
+    .o_mansmith_showcase_root .ms-conf-emblem {
+        transition: none;
+    }
+
+    .o_mansmith_showcase_root .ms-conf-card:hover,
+    .o_mansmith_showcase_root .ms-conf-card:hover .ms-conf-emblem {
+        transform: none;
+    }
+}
+
+/* Section 2: Symmetric 3D Architectural Coverflow Summit Showcase */
+.o_mansmith_showcase_root .ms-conf-summits-section {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(180deg, #090e24 0%, #070b1e 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 4.5rem 0 5.5rem;
+}
+
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-conf-summits-section {
+        padding: 5.5rem 0 6.5rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-cf-stage-aura {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse 62% 50% at 50% 48%,
+        rgba(244, 196, 36, 0.12) 0%,
+        rgba(22, 70, 132, 0.14) 42%,
+        transparent 74%
+    );
+}
+
+.o_mansmith_showcase_root .ms-cf-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.o_mansmith_showcase_root .ms-cf-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-cf-header {
+        margin-bottom: 2.5rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-cf-heading {
+    margin: 0.45rem 0 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-cf-carousel {
+    position: relative;
+    z-index: 1;
+    isolation: isolate;
+    width: 100%;
+    overflow: hidden;
+    padding: 0.75rem 0 1rem;
+    margin-bottom: 1.25rem;
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+}
+
+.o_mansmith_showcase_root .ms-cf-carousel.is-dragging {
+    cursor: grabbing;
+}
+
+.o_mansmith_showcase_root .ms-cf-edge-fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(1.25rem, 4.5vw, 4.75rem);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.o_mansmith_showcase_root .ms-cf-edge-fade.is-left {
+    left: 0;
+    background: linear-gradient(90deg, #080c21 0%, rgba(8, 12, 33, 0.72) 45%, rgba(8, 12, 33, 0) 100%);
+}
+
+.o_mansmith_showcase_root .ms-cf-edge-fade.is-right {
+    right: 0;
+    background: linear-gradient(270deg, #080c21 0%, rgba(8, 12, 33, 0.72) 45%, rgba(8, 12, 33, 0) 100%);
+}
+
+.o_mansmith_showcase_root .ms-cf-stage {
+    position: relative;
+    height: 274px;
+    width: 100%;
+    perspective: 1200px;
+    --cf-drag-x: 0px;
+}
+
+@media (min-width: 480px) {
+    .o_mansmith_showcase_root .ms-cf-stage {
+        height: 306px;
+    }
+}
+
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-cf-stage {
+        height: 340px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-cf-stage {
+        height: 380px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .o_mansmith_showcase_root .ms-cf-stage {
+        height: 416px;
+    }
+}
+
+.o_mansmith_showcase_root .ms-cf-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    --cf-y: 0px;
+    --cf-hover-y: 0px;
+    --cf-scale: 1;
+    --cf-card-opacity: 1;
+    opacity: var(--cf-card-opacity);
+    transform: translate(-50%, -50%)
+        translate3d(calc(var(--cf-x, 0px) + var(--cf-drag-x, 0px)), calc(var(--cf-y, 0px) + var(--cf-hover-y, 0px)), 0)
+        rotateY(var(--cf-rot, 0deg))
+        scale(var(--cf-scale));
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: #ffffff;
+    overflow: hidden;
+    cursor: pointer;
+    -webkit-user-drag: none;
+    will-change: transform, width, height, opacity;
+    box-shadow: 0 22px 46px -22px rgba(0, 0, 0, 0.85);
+    transition:
+        width 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
+        box-shadow 0.44s ease;
+}
+
+.o_mansmith_showcase_root .ms-cf-carousel.is-dragging .ms-cf-card {
+    transition:
+        width 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.06s linear,
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
+        box-shadow 0.44s ease;
+}
+
+.o_mansmith_showcase_root .ms-cf-card:focus-visible {
+    outline: 2px solid #f4c424;
+    outline-offset: 4px;
+}
+
+@keyframes msCfCenterPulse {
+    0% {
+        box-shadow:
+            0 24px 52px -20px rgba(0, 0, 0, 0.9),
+            0 0 0 0 rgba(244, 196, 36, 0.45);
+    }
+    55% {
+        box-shadow:
+            0 36px 76px -18px rgba(0, 0, 0, 0.96),
+            0 0 54px -6px rgba(244, 196, 36, 0.46),
+            0 0 0 2px rgba(244, 196, 36, 0.34);
+    }
+    100% {
+        box-shadow:
+            0 32px 68px -20px rgba(0, 0, 0, 0.94),
+            0 0 36px -12px rgba(244, 196, 36, 0.28),
+            0 0 0 1px rgba(244, 196, 36, 0.26);
+    }
+}
+
+@keyframes msCfEnterRight {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate3d(calc(var(--cf-x, 0px) + 140px), calc(var(--cf-y, 0px) + 12px), 0) rotateY(-18deg) scale(0.84);
+    }
+    100% {
+        opacity: var(--cf-card-opacity, 1);
+        transform: translate(-50%, -50%) translate3d(calc(var(--cf-x, 0px) + var(--cf-drag-x, 0px)), calc(var(--cf-y, 0px) + var(--cf-hover-y, 0px)), 0) rotateY(var(--cf-rot, 0deg)) scale(var(--cf-scale));
+    }
+}
+
+@keyframes msCfEnterLeft {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate3d(calc(var(--cf-x, 0px) - 140px), calc(var(--cf-y, 0px) + 12px), 0) rotateY(18deg) scale(0.84);
+    }
+    100% {
+        opacity: var(--cf-card-opacity, 1);
+        transform: translate(-50%, -50%) translate3d(calc(var(--cf-x, 0px) + var(--cf-drag-x, 0px)), calc(var(--cf-y, 0px) + var(--cf-hover-y, 0px)), 0) rotateY(var(--cf-rot, 0deg)) scale(var(--cf-scale));
+    }
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-enter-right {
+    animation: msCfEnterRight 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-enter-left {
+    animation: msCfEnterLeft 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-center {
+    border-color: rgba(244, 196, 36, 0.82);
+    box-shadow:
+        0 32px 68px -20px rgba(0, 0, 0, 0.94),
+        0 0 36px -12px rgba(244, 196, 36, 0.28),
+        0 0 0 1px rgba(244, 196, 36, 0.26);
+    animation: msCfCenterPulse 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.o_mansmith_showcase_root .ms-cf-card:not(.is-center):hover {
+    --cf-card-opacity: 1;
+    --cf-hover-y: -8px;
+    --cf-scale: 1.03;
+    --cf-rot: 0deg;
+    border-color: rgba(244, 196, 36, 0.72);
+}
+
+.o_mansmith_showcase_root .ms-cf-card:active {
+    --cf-scale: 0.985;
+}
+
+.o_mansmith_showcase_root .ms-cf-card-rim {
+    height: 3px;
+    width: 100%;
+    flex-shrink: 0;
+    background: rgba(15, 23, 42, 0.08);
+    transition: background 0.25s ease;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-center .ms-cf-card-rim {
+    height: 4px;
+    background: linear-gradient(90deg, #b8871d, #f4c424, #d99f12);
+}
+
+.o_mansmith_showcase_root .ms-cf-card-plaque {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+    background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f5f7fb 100%);
+    transition: background 0.28s ease;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-dist-1 .ms-cf-card-plaque {
+    background: linear-gradient(180deg, #f8fafd 0%, #eef2f8 100%);
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-dist-2 .ms-cf-card-plaque {
+    background: linear-gradient(180deg, #f1f5fa 0%, #e5ecf4 100%);
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-dist-3 .ms-cf-card-plaque {
+    background: #e7edf5;
+}
+
+.o_mansmith_showcase_root .ms-cf-card:not(.is-center):hover .ms-cf-card-plaque {
+    background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f5f7fb 100%);
+}
+
+.o_mansmith_showcase_root .ms-cf-artwork {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s ease;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-dist-1 .ms-cf-artwork {
+    opacity: 0.9;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-dist-2 .ms-cf-artwork {
+    opacity: 0.8;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-dist-3 .ms-cf-artwork {
+    opacity: 0.72;
+}
+
+.o_mansmith_showcase_root .ms-cf-card:not(.is-center):hover .ms-cf-artwork {
+    opacity: 1;
+}
+
+.o_mansmith_showcase_root .ms-cf-card-footband {
+    position: relative;
+    width: 100%;
+    flex-shrink: 0;
+    background-color: transparent;
+}
+
+.o_mansmith_showcase_root .ms-cf-card-wedge {
+    display: block;
+    width: 100%;
+    height: 18px;
+    margin-bottom: -1px;
+    pointer-events: none;
+}
+
+.o_mansmith_showcase_root .ms-cf-card-base {
+    background-color: #0d132b;
+    padding: 0.3rem 1.35rem 0.7rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.o_mansmith_showcase_root .ms-cf-card-idx {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #f4c424;
+    flex-shrink: 0;
+}
+
+.o_mansmith_showcase_root .ms-cf-card-base-rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(244, 196, 36, 0.5) 0%, rgba(255, 255, 255, 0.1) 100%);
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-dist-2 .ms-cf-card-wedge {
+    height: 10px;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-dist-2 .ms-cf-card-base {
+    padding: 0.15rem 0.7rem 0.4rem;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-dist-2 .ms-cf-card-idx {
+    font-size: 0.625rem;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-dist-3 .ms-cf-card-rim,
+.o_mansmith_showcase_root .ms-cf-card.is-dist-3 .ms-cf-card-footband,
+.o_mansmith_showcase_root .ms-cf-card.is-dist-4 .ms-cf-card-rim,
+.o_mansmith_showcase_root .ms-cf-card.is-dist-4 .ms-cf-card-footband {
+    display: none;
+}
+
+.o_mansmith_showcase_root .ms-cf-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(15, 23, 42, 0.05) 100%);
+    transition: opacity 0.34s ease;
+    pointer-events: none;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-center .ms-cf-scrim,
+.o_mansmith_showcase_root .ms-cf-card:not(.is-center):hover .ms-cf-scrim {
+    opacity: 0;
+}
+
+/* Compact Mobile Coverflow Ladder (< 480px) */
+.o_mansmith_showcase_root .ms-cf-card.is-offset-0 {
+    width: 236px;
+    height: 236px;
+    border-radius: 30px;
+    z-index: 4;
+    --cf-x: 0px;
+    --cf-y: 0px;
+    --cf-rot: 0deg;
+    --cf-card-opacity: 1;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-offset-0 .ms-cf-artwork {
+    transform: scale(0.92);
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-offset--1 {
+    width: 146px;
+    height: 146px;
+    border-radius: 22px;
+    z-index: 3;
+    --cf-x: -184px;
+    --cf-y: 14px;
+    --cf-rot: 8deg;
+    --cf-card-opacity: 1;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-offset-1 {
+    width: 146px;
+    height: 146px;
+    border-radius: 22px;
+    z-index: 3;
+    --cf-x: 184px;
+    --cf-y: 14px;
+    --cf-rot: -8deg;
+    --cf-card-opacity: 1;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-dist-1 .ms-cf-artwork {
+    transform: scale(0.56);
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-offset--2 {
+    width: 84px;
+    height: 84px;
+    border-radius: 16px;
+    z-index: 2;
+    --cf-x: -300px;
+    --cf-y: 24px;
+    --cf-rot: 13deg;
+    --cf-card-opacity: 0.94;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-offset-2 {
+    width: 84px;
+    height: 84px;
+    border-radius: 16px;
+    z-index: 2;
+    --cf-x: 300px;
+    --cf-y: 24px;
+    --cf-rot: -13deg;
+    --cf-card-opacity: 0.94;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-dist-2 .ms-cf-artwork {
+    transform: scale(0.32);
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-offset--3 {
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+    z-index: 1;
+    --cf-x: -386px;
+    --cf-y: 32px;
+    --cf-rot: 16deg;
+    --cf-card-opacity: 0;
+    pointer-events: none;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-offset-3 {
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+    z-index: 1;
+    --cf-x: 386px;
+    --cf-y: 32px;
+    --cf-rot: -16deg;
+    --cf-card-opacity: 0;
+    pointer-events: none;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-offset--4 {
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+    z-index: 0;
+    --cf-x: -454px;
+    --cf-y: 38px;
+    --cf-rot: 18deg;
+    --cf-card-opacity: 0;
+    pointer-events: none;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-offset-4 {
+    width: 50px;
+    height: 50px;
+    border-radius: 13px;
+    z-index: 0;
+    --cf-x: 454px;
+    --cf-y: 38px;
+    --cf-rot: -18deg;
+    --cf-card-opacity: 0;
+    pointer-events: none;
+}
+
+.o_mansmith_showcase_root .ms-cf-card.is-dist-3 .ms-cf-artwork,
+.o_mansmith_showcase_root .ms-cf-card.is-dist-4 .ms-cf-artwork {
+    transform: scale(0.2);
+}
+
+/* Large Mobile / Phablet Coverflow Ladder (480px .. 767px) */
+@media (min-width: 480px) {
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-0 {
+        width: 268px;
+        height: 268px;
+        border-radius: 32px;
+        --cf-x: 0px;
+        --cf-y: 0px;
+        --cf-rot: 0deg;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-0 .ms-cf-artwork {
+        transform: scale(1);
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--1 {
+        width: 170px;
+        height: 170px;
+        border-radius: 26px;
+        --cf-x: -224px;
+        --cf-y: 16px;
+        --cf-rot: 8deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-1 {
+        width: 170px;
+        height: 170px;
+        border-radius: 26px;
+        --cf-x: 224px;
+        --cf-y: 16px;
+        --cf-rot: -8deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-1 .ms-cf-artwork {
+        transform: scale(0.66);
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--2 {
+        width: 98px;
+        height: 98px;
+        border-radius: 18px;
+        --cf-x: -370px;
+        --cf-y: 26px;
+        --cf-rot: 13deg;
+        --cf-card-opacity: 0.96;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-2 {
+        width: 98px;
+        height: 98px;
+        border-radius: 18px;
+        --cf-x: 370px;
+        --cf-y: 26px;
+        --cf-rot: -13deg;
+        --cf-card-opacity: 0.96;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-2 .ms-cf-artwork {
+        transform: scale(0.37);
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--3 {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        --cf-x: -464px;
+        --cf-y: 34px;
+        --cf-rot: 16deg;
+        --cf-card-opacity: 0.86;
+        pointer-events: auto;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-3 {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        --cf-x: 464px;
+        --cf-y: 34px;
+        --cf-rot: -16deg;
+        --cf-card-opacity: 0.86;
+        pointer-events: auto;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--4 {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        --cf-x: -544px;
+        --cf-y: 42px;
+        --cf-rot: 18deg;
+        --cf-card-opacity: 0;
+        pointer-events: none;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-4 {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        --cf-x: 544px;
+        --cf-y: 42px;
+        --cf-rot: -18deg;
+        --cf-card-opacity: 0;
+        pointer-events: none;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-3 .ms-cf-artwork,
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-4 .ms-cf-artwork {
+        transform: scale(0.22);
+    }
+}
+
+/* Tablet Portrait Coverflow Ladder (768px .. 1023px) */
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-0 {
+        width: 292px;
+        height: 292px;
+        border-radius: 34px;
+        --cf-x: 0px;
+        --cf-y: 0px;
+        --cf-rot: 0deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-0 .ms-cf-artwork {
+        transform: scale(1.08);
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--1 {
+        width: 196px;
+        height: 196px;
+        border-radius: 28px;
+        --cf-x: -258px;
+        --cf-y: 18px;
+        --cf-rot: 8deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-1 {
+        width: 196px;
+        height: 196px;
+        border-radius: 28px;
+        --cf-x: 258px;
+        --cf-y: 18px;
+        --cf-rot: -8deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-1 .ms-cf-artwork {
+        transform: scale(0.74);
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--2 {
+        width: 118px;
+        height: 118px;
+        border-radius: 22px;
+        --cf-x: -424px;
+        --cf-y: 30px;
+        --cf-rot: 13deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-2 {
+        width: 118px;
+        height: 118px;
+        border-radius: 22px;
+        --cf-x: 424px;
+        --cf-y: 30px;
+        --cf-rot: -13deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-2 .ms-cf-artwork {
+        transform: scale(0.44);
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--3 {
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+        --cf-x: -528px;
+        --cf-y: 40px;
+        --cf-rot: 16deg;
+        --cf-card-opacity: 0.9;
+        pointer-events: auto;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-3 {
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+        --cf-x: 528px;
+        --cf-y: 40px;
+        --cf-rot: -16deg;
+        --cf-card-opacity: 0.9;
+        pointer-events: auto;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--4 {
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+        --cf-x: -632px;
+        --cf-y: 48px;
+        --cf-rot: 18deg;
+        --cf-card-opacity: 0;
+        pointer-events: none;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-4 {
+        width: 58px;
+        height: 58px;
+        border-radius: 14px;
+        --cf-x: 632px;
+        --cf-y: 48px;
+        --cf-rot: -18deg;
+        --cf-card-opacity: 0;
+        pointer-events: none;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-3 .ms-cf-artwork,
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-4 .ms-cf-artwork {
+        transform: scale(0.24);
+    }
+}
+
+/* Laptop / Tablet Landscape Coverflow Ladder (1024px .. 1279px) */
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-0 {
+        width: 326px;
+        height: 326px;
+        border-radius: 38px;
+        --cf-x: 0px;
+        --cf-y: 0px;
+        --cf-rot: 0deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-0 .ms-cf-artwork {
+        transform: scale(1.2);
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--1 {
+        width: 226px;
+        height: 226px;
+        border-radius: 32px;
+        --cf-x: -298px;
+        --cf-y: 22px;
+        --cf-rot: 8deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-1 {
+        width: 226px;
+        height: 226px;
+        border-radius: 32px;
+        --cf-x: 298px;
+        --cf-y: 22px;
+        --cf-rot: -8deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-1 .ms-cf-artwork {
+        transform: scale(0.84);
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--2 {
+        width: 138px;
+        height: 138px;
+        border-radius: 24px;
+        --cf-x: -494px;
+        --cf-y: 36px;
+        --cf-rot: 13deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-2 {
+        width: 138px;
+        height: 138px;
+        border-radius: 24px;
+        --cf-x: 494px;
+        --cf-y: 36px;
+        --cf-rot: -13deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-2 .ms-cf-artwork {
+        transform: scale(0.52);
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--3 {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        --cf-x: -610px;
+        --cf-y: 46px;
+        --cf-rot: 16deg;
+        --cf-card-opacity: 0.9;
+        pointer-events: auto;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-3 {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        --cf-x: 610px;
+        --cf-y: 46px;
+        --cf-rot: -16deg;
+        --cf-card-opacity: 0.9;
+        pointer-events: auto;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--4 {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        --cf-x: -726px;
+        --cf-y: 54px;
+        --cf-rot: 18deg;
+        --cf-card-opacity: 0;
+        pointer-events: none;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-4 {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+        --cf-x: 726px;
+        --cf-y: 54px;
+        --cf-rot: -18deg;
+        --cf-card-opacity: 0;
+        pointer-events: none;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-3 .ms-cf-artwork,
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-4 .ms-cf-artwork {
+        transform: scale(0.25);
+    }
+}
+
+/* Desktop Coverflow Ladder (>= 1280px: 364 -> 256 -> 156 -> 64) */
+@media (min-width: 1280px) {
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-0 {
+        width: 364px;
+        height: 364px;
+        border-radius: 40px;
+        --cf-x: 0px;
+        --cf-y: 0px;
+        --cf-rot: 0deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-0 .ms-cf-artwork {
+        transform: scale(1.32);
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--1 {
+        width: 256px;
+        height: 256px;
+        border-radius: 36px;
+        --cf-x: -340px;
+        --cf-y: 26px;
+        --cf-rot: 8deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-1 {
+        width: 256px;
+        height: 256px;
+        border-radius: 36px;
+        --cf-x: 340px;
+        --cf-y: 26px;
+        --cf-rot: -8deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-1 .ms-cf-artwork {
+        transform: scale(0.94);
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--2 {
+        width: 156px;
+        height: 156px;
+        border-radius: 28px;
+        --cf-x: -566px;
+        --cf-y: 42px;
+        --cf-rot: 13deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-2 {
+        width: 156px;
+        height: 156px;
+        border-radius: 28px;
+        --cf-x: 566px;
+        --cf-y: 42px;
+        --cf-rot: -13deg;
+        --cf-card-opacity: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-2 .ms-cf-artwork {
+        transform: scale(0.58);
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--3 {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        --cf-x: -700px;
+        --cf-y: 54px;
+        --cf-rot: 16deg;
+        --cf-card-opacity: 0.9;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-3 {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        --cf-x: 700px;
+        --cf-y: 54px;
+        --cf-rot: -16deg;
+        --cf-card-opacity: 0.9;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset--4 {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        --cf-x: -832px;
+        --cf-y: 62px;
+        --cf-rot: 18deg;
+        --cf-card-opacity: 0;
+        pointer-events: none;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-offset-4 {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        --cf-x: 832px;
+        --cf-y: 62px;
+        --cf-rot: -18deg;
+        --cf-card-opacity: 0;
+        pointer-events: none;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-3 .ms-cf-artwork,
+    .o_mansmith_showcase_root .ms-cf-card.is-dist-4 .ms-cf-artwork {
+        transform: scale(0.26);
+    }
+}
+
+/* Cross-Fading Active Summit Readout Below Coverflow */
+.o_mansmith_showcase_root .ms-cf-details {
+    max-width: 40rem;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@keyframes msCfDetailSwapNext {
+    from {
+        opacity: 0;
+        transform: translateX(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes msCfDetailSwapPrev {
+    from {
+        opacity: 0;
+        transform: translateX(-18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.o_mansmith_showcase_root .ms-cf-details-swap {
+    min-height: 9rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    animation: msCfDetailSwapNext 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.o_mansmith_showcase_root .ms-cf-details-swap.is-dir-prev {
+    animation-name: msCfDetailSwapPrev;
+}
+
+.o_mansmith_showcase_root .ms-cf-active-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #f4c424;
+    margin-bottom: 0.35rem;
+}
+
+.o_mansmith_showcase_root .ms-cf-active-title {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-cf-active-caption {
+    margin: 0.45rem 0 0;
+    max-width: 46ch;
+    font-size: 1.03125rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    text-wrap: balance;
+}
+
+.o_mansmith_showcase_root .ms-cf-active-actions {
+    margin-top: 1.35rem;
+}
+
+.o_mansmith_showcase_root .ms-cf-controls {
+    margin-top: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.o_mansmith_showcase_root .ms-cf-mini-nav {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: #0d132b;
+    color: #cbd5e1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.o_mansmith_showcase_root .ms-cf-mini-nav:hover {
+    border-color: #f4c424;
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-cf-mini-nav:focus-visible {
+    outline: 2px solid #f4c424;
+    outline-offset: 2px;
+}
+
+.o_mansmith_showcase_root .ms-cf-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.o_mansmith_showcase_root .ms-cf-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.24);
+    cursor: pointer;
+    transition:
+        width 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.2s ease;
+}
+
+.o_mansmith_showcase_root .ms-cf-dot:hover {
+    background-color: rgba(244, 196, 36, 0.65);
+}
+
+.o_mansmith_showcase_root .ms-cf-dot.is-active {
+    width: 1.5rem;
+    background-color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-mark-b2b-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.28em;
+    color: #0f172a;
+}
+
+.o_mansmith_showcase_root .ms-mark-day8-head {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-start;
+}
+
+.o_mansmith_showcase_root .ms-mark-day8-arc {
+    margin-left: -0.2rem;
+    margin-top: -0.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_mansmith_showcase_root .ms-cf-card,
+    .o_mansmith_showcase_root .ms-cf-card-rim,
+    .o_mansmith_showcase_root .ms-cf-artwork,
+    .o_mansmith_showcase_root .ms-cf-scrim,
+    .o_mansmith_showcase_root .ms-cf-mini-nav,
+    .o_mansmith_showcase_root .ms-cf-dot {
+        transition: none;
+    }
+
+    .o_mansmith_showcase_root .ms-cf-card.is-center,
+    .o_mansmith_showcase_root .ms-cf-card.is-enter-right,
+    .o_mansmith_showcase_root .ms-cf-card.is-enter-left,
+    .o_mansmith_showcase_root .ms-cf-details-swap {
+        animation: none;
+    }
+}
+
+
 
 
 

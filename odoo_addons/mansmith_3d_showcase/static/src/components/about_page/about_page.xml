@@ -219,7 +219,10 @@
                     <div id="about-partners" class="ms-about-partners">
                         <div class="ms-about-partners-header">
                             <div>
-                                <span class="ms-eyebrow">Executive Leadership</span>
+                                <div class="ms-sb-eyebrow ms-about-partners-eyebrow">
+                                    <span aria-hidden="true" class="ms-sb-eyebrow-rule"/>
+                                    <span>Executive Leadership</span>
+                                </div>
                                 <h2 class="ms-about-partners-title">Partners</h2>
                             </div>
                             <span class="ms-values-meta ms-tabular">Principal Strategists</span>
@@ -227,81 +230,232 @@
 
                         <div class="ms-about-partners-grid">
                             <t t-foreach="partners" t-as="partner" t-key="partner.index">
-                                <article class="ms-about-partner-card">
-                                    <div class="ms-about-partner-avatar">
-                                        <img
-                                            t-att-src="partnersPhotoUrl"
-                                            t-att-alt="partner.name + ' — ' + partner.role"
-                                            loading="lazy"
-                                            referrerpolicy="no-referrer"
-                                            t-att-class="partner.cropClass"
-                                        />
-                                    </div>
-                                    <div class="ms-about-partner-body">
-                                        <div class="ms-about-partner-meta">
-                                            <span class="ms-value-num ms-tabular" t-esc="partner.index"/>
-                                            <span aria-hidden="true" class="ms-value-rule"/>
+                                <article class="ms-sb-card ms-about-partner-card">
+                                    <button
+                                        type="button"
+                                        t-on-click="() => this.onContactDesk(partner.inquiryTopic)"
+                                        t-att-aria-label="'Request Executive Advisory with ' + partner.name"
+                                        class="ms-sb-media ms-partner-media"
+                                    >
+                                        <span class="ms-sb-media-idx ms-tabular" t-esc="partner.index"/>
+                                        <div class="ms-sb-zoom-stage">
+                                            <div aria-hidden="true" class="ms-sb-studio-aura"/>
+                                            <div aria-hidden="true" class="ms-sb-studio-ring"/>
+                                            <div class="ms-about-partner-avatar ms-sb-portrait">
+                                                <img
+                                                    t-att-src="partnersPhotoUrl"
+                                                    t-att-alt="partner.name + ' — ' + partner.role"
+                                                    loading="lazy"
+                                                    draggable="false"
+                                                    referrerpolicy="no-referrer"
+                                                    t-att-class="partner.cropClass"
+                                                />
+                                            </div>
                                         </div>
-                                        <h3 class="ms-about-partner-name" t-esc="partner.name"/>
-                                        <p class="ms-about-partner-role" t-esc="partner.role"/>
-                                        <button
-                                            type="button"
-                                            t-on-click="() => this.onContactDesk(partner.inquiryTopic)"
-                                            class="ms-about-partner-cta"
-                                        >
-                                            <span>Inquire for Advisory</span>
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M5 12h14"/>
-                                                <path d="m12 5 7 7-7 7"/>
-                                            </svg>
-                                        </button>
+                                    </button>
+
+                                    <div class="ms-partner-info">
+                                        <div class="ms-partner-top">
+                                            <span class="ms-partner-focus" t-esc="partner.focus"/>
+                                            <h3 class="ms-sb-name ms-partner-name" t-esc="partner.name"/>
+                                            <p class="ms-sb-role ms-partner-role-wrap" t-esc="partner.role"/>
+                                            <p class="ms-partner-bio" t-esc="partner.bio"/>
+                                            <a
+                                                href="mailto:info@mansmith.net"
+                                                t-on-click.prevent="() => this.onContactDesk(partner.inquiryTopic)"
+                                                t-att-title="'Inquire for Executive Advisory with ' + partner.name"
+                                                class="ms-sb-email ms-partner-email"
+                                                t-esc="partner.email"
+                                            />
+                                        </div>
+
+                                        <div class="ms-partner-footer">
+                                            <div class="ms-sb-socials ms-partner-socials">
+                                                <a
+                                                    href="#about-partners"
+                                                    t-on-click.prevent="() => this.onSpeakerSocial(partner, 'Facebook')"
+                                                    t-att-aria-label="partner.name + ' on Facebook'"
+                                                    class="ms-sb-social-link"
+                                                >
+                                                    <i class="fa-brands fa-facebook-f" aria-hidden="true"/>
+                                                </a>
+                                                <a
+                                                    href="#about-partners"
+                                                    t-on-click.prevent="() => this.onSpeakerSocial(partner, 'Instagram')"
+                                                    t-att-aria-label="partner.name + ' on Instagram'"
+                                                    class="ms-sb-social-link"
+                                                >
+                                                    <i class="fa-brands fa-instagram" aria-hidden="true"/>
+                                                </a>
+                                                <a
+                                                    href="#about-partners"
+                                                    t-on-click.prevent="() => this.onSpeakerSocial(partner, 'LinkedIn')"
+                                                    t-att-aria-label="partner.name + ' on LinkedIn'"
+                                                    class="ms-sb-social-link"
+                                                >
+                                                    <i class="fa-brands fa-linkedin-in" aria-hidden="true"/>
+                                                </a>
+                                            </div>
+                                        </div>
                                     </div>
                                 </article>
                             </t>
                         </div>
                     </div>
 
-                    <div class="ms-speakers-header">
-                        <div class="ms-speakers-head-copy">
-                            <span class="ms-eyebrow">Practitioner Faculty</span>
-                            <h2 id="ms-speakers-heading" class="ms-speakers-title">Speakers Bureau</h2>
-                            <p class="ms-speakers-sub">
-                                Facilitators-practitioners leading marketing, sales, insight, digital,
-                                business development, and strategic alliance capabilities.
-                            </p>
-                        </div>
-
-                        <div class="ms-speakers-head-meta">
-                            <span class="ms-values-meta ms-tabular">7 Chief Strategists</span>
-                        </div>
-                    </div>
-
-                    <div class="ms-speakers-grid">
-                        <t t-foreach="speakers" t-as="speaker" t-key="speaker.index">
-                            <article t-att-class="'ms-speaker-card ' + speaker.rowClass">
-                                <div class="ms-speaker-card-head">
-                                    <span class="ms-value-num ms-tabular" t-esc="speaker.index"/>
-                                    <span aria-hidden="true" class="ms-value-rule"/>
+                    <!-- Editorial Speakers Bureau Showcase -->
+                    <div
+                        t-ref="sbShowcase"
+                        t-att-class="state.speakersInView ? 'ms-sb-showcase is-inview' : 'ms-sb-showcase'"
+                    >
+                        <div class="ms-sb-head-row">
+                            <header class="ms-sb-header">
+                                <div
+                                    class="ms-sb-eyebrow ms-sb-reveal"
+                                    style="--sb-delay: 0s; --sb-dist: 32px;"
+                                >
+                                    <span aria-hidden="true" class="ms-sb-eyebrow-rule"/>
+                                    <span>Speakers Bureau</span>
                                 </div>
 
-                                <div class="ms-speaker-body">
-                                    <div class="ms-speaker-avatar">
-                                        <img
-                                            t-att-src="speakersPhotoUrl"
-                                            t-att-alt="speaker.name + ' — ' + speaker.role"
-                                            loading="lazy"
-                                            referrerpolicy="no-referrer"
-                                            t-att-class="speaker.cropClass"
-                                        />
-                                    </div>
+                                <h2
+                                    id="ms-speakers-heading"
+                                    class="ms-sb-headline ms-sb-reveal"
+                                    style="--sb-delay: 0.15s; --sb-dist: 40px;"
+                                >
+                                    Practitioners Built For <span class="ms-sb-serif-accent">Strategy</span>
+                                </h2>
 
-                                    <div class="ms-speaker-copy">
-                                        <h3 class="ms-speaker-name" t-esc="speaker.name"/>
-                                        <p class="ms-speaker-role" t-esc="speaker.role"/>
-                                    </div>
+                                <p
+                                    class="ms-sb-subhead ms-sb-reveal"
+                                    style="--sb-delay: 0.3s; --sb-dist: 40px;"
+                                >
+                                    Facilitators-practitioners leading marketing, sales, insight, digital,
+                                    business development, and strategic alliance capabilities across Asia.
+                                </p>
+                            </header>
+
+                            <div
+                                class="ms-sb-toolbar ms-sb-reveal"
+                                style="--sb-delay: 0.35s; --sb-dist: 30px;"
+                            >
+                                <span class="ms-sb-count ms-tabular">7 Chief Strategists</span>
+                                <div class="ms-sb-nav-group">
+                                    <button
+                                        type="button"
+                                        t-on-click="() => this.onScrollSpeakers(-1)"
+                                        t-att-disabled="!state.sbCanScrollPrev ? 'disabled' : undefined"
+                                        aria-label="Scroll speakers left"
+                                        class="ms-sb-nav-btn"
+                                    >
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="m15 18-6-6 6-6"/>
+                                        </svg>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        t-on-click="() => this.onScrollSpeakers(1)"
+                                        t-att-disabled="!state.sbCanScrollNext ? 'disabled' : undefined"
+                                        aria-label="Scroll speakers right"
+                                        class="ms-sb-nav-btn"
+                                    >
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="m9 18 6-6-6-6"/>
+                                        </svg>
+                                    </button>
                                 </div>
-                            </article>
-                        </t>
+                            </div>
+                        </div>
+
+                        <!-- Horizontally Drag-Scrollable Portrait Row -->
+                        <div class="ms-sb-track-wrap">
+                            <div
+                                t-ref="sbTrack"
+                                t-on-scroll="onSbScroll"
+                                t-on-pointerdown="onSbPointerDown"
+                                t-on-pointermove="onSbPointerMove"
+                                t-on-pointerup="onSbPointerUp"
+                                t-on-pointercancel="onSbPointerCancel"
+                                t-on-mouseleave="onSbPointerCancel"
+                                aria-label="Mansmith Speakers Bureau"
+                                t-att-class="state.sbDragging ? 'ms-sb-scroll is-dragging' : 'ms-sb-scroll'"
+                            >
+                                <t t-foreach="speakers" t-as="speaker" t-key="speaker.index">
+                                    <article
+                                        class="ms-sb-card ms-sb-reveal"
+                                        t-att-style="speaker.delayStyle"
+                                    >
+                                        <div class="ms-sb-media">
+                                            <span class="ms-sb-media-idx ms-tabular" t-esc="speaker.index"/>
+                                            <div class="ms-sb-zoom-stage">
+                                                <div aria-hidden="true" class="ms-sb-studio-aura"/>
+                                                <div aria-hidden="true" class="ms-sb-studio-ring"/>
+                                                <div class="ms-speaker-avatar ms-sb-portrait">
+                                                    <img
+                                                        t-att-src="speakersPhotoUrl"
+                                                        t-att-alt="speaker.name"
+                                                        loading="lazy"
+                                                        draggable="false"
+                                                        referrerpolicy="no-referrer"
+                                                        t-att-class="speaker.cropClass"
+                                                    />
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="ms-sb-details">
+                                            <h3 class="ms-sb-name" t-esc="speaker.name"/>
+                                            <a
+                                                href="mailto:info@mansmith.net"
+                                                t-on-click.prevent="() => this.onContactDesk(speaker.inquiryTopic)"
+                                                t-att-title="'Inquire with Mansmith for ' + speaker.name"
+                                                class="ms-sb-email"
+                                                t-esc="speaker.email"
+                                            />
+                                            <p class="ms-sb-role" t-att-title="speaker.role" t-esc="speaker.role"/>
+
+                                            <div class="ms-sb-socials">
+                                                <a
+                                                    href="#about-speakers"
+                                                    t-on-click.prevent="() => this.onSpeakerSocial(speaker, 'Facebook')"
+                                                    t-att-aria-label="speaker.name + ' on Facebook'"
+                                                    class="ms-sb-social-link"
+                                                >
+                                                    <i class="fa-brands fa-facebook-f" aria-hidden="true"/>
+                                                </a>
+                                                <a
+                                                    href="#about-speakers"
+                                                    t-on-click.prevent="() => this.onSpeakerSocial(speaker, 'Instagram')"
+                                                    t-att-aria-label="speaker.name + ' on Instagram'"
+                                                    class="ms-sb-social-link"
+                                                >
+                                                    <i class="fa-brands fa-instagram" aria-hidden="true"/>
+                                                </a>
+                                                <a
+                                                    href="#about-speakers"
+                                                    t-on-click.prevent="() => this.onSpeakerSocial(speaker, 'LinkedIn')"
+                                                    t-att-aria-label="speaker.name + ' on LinkedIn'"
+                                                    class="ms-sb-social-link"
+                                                >
+                                                    <i class="fa-brands fa-linkedin-in" aria-hidden="true"/>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </t>
+                            </div>
+
+                            <!-- Subtle Scroll Progress Track -->
+                            <div class="ms-sb-progress-row">
+                                <div class="ms-sb-progress-bar">
+                                    <div
+                                        class="ms-sb-progress-fill"
+                                        t-att-style="'width: ' + state.sbProgressPct + '%;'"
+                                    />
+                                </div>
+                                <span class="ms-sb-drag-hint">Drag or scroll to explore</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>

@@ -11,6 +11,14 @@
                     <AboutPage/>
                     <FooterCinema/>
                 </t>
+                <t t-elif="store.activePage === 'conferences'">
+                    <ConferencesPage/>
+                    <FooterCinema/>
+                </t>
+                <t t-elif="store.activePage === 'awards'">
+                    <AwardsPage/>
+                    <FooterCinema/>
+                </t>
                 <t t-else="">
                     <FeaturedEvents/>
                     <Testimonials3D showQuickDock="true"/>
