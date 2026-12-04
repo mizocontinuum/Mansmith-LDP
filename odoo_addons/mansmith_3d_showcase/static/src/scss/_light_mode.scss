@@ -1990,6 +1990,14 @@ html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-empty-
 }
 
 /* 15. In-House Page Light Theme */
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-kicker {
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-intro-lead {
+    color: #334155;
+}
+
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-email-link {
     color: #9a6b0c;
     text-decoration-color: rgba(154, 107, 12, 0.45);
@@ -2008,58 +2016,50 @@ html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-text-action:hover {
     color: #9a6b0c;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-card {
-    border-color: rgba(15, 23, 42, 0.09);
-    background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
-    box-shadow: 0 16px 34px -26px rgba(15, 23, 42, 0.14);
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-card {
+    border-color: rgba(15, 23, 42, 0.1);
+    background: #ffffff;
+    box-shadow: none;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-card::before {
-    background: linear-gradient(90deg, transparent 0%, #d99f12 50%, transparent 100%);
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-card:hover {
+    border-color: rgba(15, 23, 42, 0.24);
+    box-shadow: none;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-card:hover {
-    border-color: rgba(217, 159, 18, 0.65);
-    box-shadow: 0 22px 42px -26px rgba(15, 23, 42, 0.2);
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-card.is-featured {
+    border-color: rgba(15, 23, 42, 0.14);
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-card.is-featured {
-    border-color: rgba(217, 159, 18, 0.34);
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-card-meta,
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-card-kicker,
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-conf-card-audience {
+    color: #64748b;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-icon-badge {
-    background-color: #0d132b;
-    border-color: #0d132b;
-    color: #f4c424;
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-card-index,
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-step-num,
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-module-cta {
+    color: #9a6b0c;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-card-summary,
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-step-copy,
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-point-item {
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-card-summary,
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-step-copy,
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-point-item {
     color: #334155;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-step-list {
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-step-list,
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-point-list,
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-card-foot {
     border-top-color: rgba(15, 23, 42, 0.08);
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-step-item {
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-step-item {
     border-bottom-color: rgba(15, 23, 42, 0.07);
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-step-num {
-    color: #9a6b0c;
-}
-
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-card-foot {
-    border-top-color: rgba(15, 23, 42, 0.08);
-}
-
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-module-cta {
-    color: #9a6b0c;
-}
-
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-module-cta:hover {
+html[data-ms-theme="light"] .o_mansmith_showcase_root #in-house-page .ms-ih-module-cta:hover {
     color: #b45309;
 }
 

@@ -7416,19 +7416,46 @@
     overflow-x: clip;
 }
 
-.o_mansmith_showcase_root .ms-ih-editorial-header {
-    max-width: 56rem;
+.o_mansmith_showcase_root #in-house-page .ms-ih-editorial-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    max-width: 46rem;
+    margin: 2rem 0 0;
 }
 
-.o_mansmith_showcase_root .ms-ih-intro-lead {
-    max-width: 64ch;
+.o_mansmith_showcase_root #in-house-page .ms-ih-kicker {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #f4c424;
+    letter-spacing: -0.005em;
+}
+
+.o_mansmith_showcase_root #in-house-page .ms-conf-main-title {
+    margin: 0.5rem 0 0;
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    text-wrap: balance;
+}
+
+.o_mansmith_showcase_root #in-house-page .ms-ih-intro-lead {
+    margin: 1.15rem 0 0;
+    max-width: 60ch;
+    font-size: 1.03125rem;
+    font-weight: 400;
+    line-height: 1.7;
+    color: #cbd5e1;
 }
 
 .o_mansmith_showcase_root .ms-ih-email-link {
     color: #f4c424;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: underline;
-    text-decoration-color: rgba(244, 196, 36, 0.52);
+    text-decoration-color: rgba(244, 196, 36, 0.45);
     text-underline-offset: 3px;
     transition: color 0.18s ease, text-decoration-color 0.18s ease;
 }
@@ -7438,13 +7465,23 @@
     text-decoration-color: #fde68a;
 }
 
-.o_mansmith_showcase_root .ms-ih-hero-actions {
-    margin-top: 2rem;
+.o_mansmith_showcase_root #in-house-page .ms-ih-hero-actions {
+    margin-top: 1.75rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 1.25rem 1.75rem;
+    justify-content: flex-start;
+    gap: 1rem 1.75rem;
+}
+
+.o_mansmith_showcase_root #in-house-page .ms-ih-primary-btn {
+    box-shadow: none;
+    border-radius: 0.5rem;
+}
+
+.o_mansmith_showcase_root #in-house-page .ms-ih-primary-btn:hover {
+    box-shadow: none;
+    transform: none;
 }
 
 .o_mansmith_showcase_root .ms-ih-text-action {
@@ -7457,6 +7494,7 @@
     font-size: 0.875rem;
     font-weight: 600;
     color: #cbd5e1;
+    white-space: nowrap;
     cursor: pointer;
     transition: color 0.18s ease;
 }
@@ -7473,111 +7511,116 @@
     transform: translate(2px, -2px);
 }
 
-/* Asymmetric Curriculum Bento Grid */
-.o_mansmith_showcase_root .ms-ih-bento {
-    margin-top: 3rem;
+/* Pure Hairline Curriculum Grid */
+.o_mansmith_showcase_root #in-house-page .ms-ih-bento {
+    margin-top: 3.25rem;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 1.25rem;
     align-items: stretch;
 }
 
 @media (min-width: 768px) {
-    .o_mansmith_showcase_root .ms-ih-bento {
+    .o_mansmith_showcase_root #in-house-page .ms-ih-bento {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (min-width: 1024px) {
-    .o_mansmith_showcase_root .ms-ih-bento.is-triad {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+    .o_mansmith_showcase_root #in-house-page .ms-ih-bento.is-triad {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
         grid-template-rows: auto auto;
-        gap: 1.5rem 1.75rem;
+        gap: 1.5rem;
     }
 
-    .o_mansmith_showcase_root .ms-ih-bento.is-triad > .ms-ih-card:nth-child(1) {
+    .o_mansmith_showcase_root #in-house-page .ms-ih-bento.is-triad > .ms-ih-card:nth-child(1) {
         grid-column: 1;
         grid-row: 1;
     }
 
-    .o_mansmith_showcase_root .ms-ih-bento.is-triad > .ms-ih-card:nth-child(2) {
+    .o_mansmith_showcase_root #in-house-page .ms-ih-bento.is-triad > .ms-ih-card:nth-child(2) {
         grid-column: 2;
         grid-row: 1 / span 2;
     }
 
-    .o_mansmith_showcase_root .ms-ih-bento.is-triad > .ms-ih-card:nth-child(3) {
+    .o_mansmith_showcase_root #in-house-page .ms-ih-bento.is-triad > .ms-ih-card:nth-child(3) {
         grid-column: 1;
         grid-row: 2;
     }
 }
 
-.o_mansmith_showcase_root .ms-ih-card {
+.o_mansmith_showcase_root #in-house-page .ms-ih-card {
     position: relative;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 1.05rem;
-    padding: 1.75rem 1.85rem 1.65rem;
-    border-radius: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: linear-gradient(180deg, rgba(16, 23, 52, 0.96) 0%, #0b1026 100%);
-    box-shadow: 0 20px 42px -28px rgba(0, 0, 0, 0.85);
-    transition:
-        border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.o_mansmith_showcase_root .ms-ih-card::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 2px;
-    background: linear-gradient(90deg, transparent 0%, rgba(244, 196, 36, 0.85) 50%, transparent 100%);
-    opacity: 0;
-    transition: opacity 0.22s ease;
-    pointer-events: none;
-}
-
-.o_mansmith_showcase_root .ms-ih-card:hover {
-    border-color: rgba(244, 196, 36, 0.42);
-    transform: translateY(-2px);
-    box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.92);
-}
-
-.o_mansmith_showcase_root .ms-ih-card:hover::before {
-    opacity: 1;
-}
-
-.o_mansmith_showcase_root .ms-ih-card.is-featured {
-    border-color: rgba(244, 196, 36, 0.22);
-}
-
-.o_mansmith_showcase_root .ms-ih-card-head {
-    display: flex;
-    align-items: center;
     gap: 1rem;
+    padding: 1.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #0b1026;
+    box-shadow: none;
+    transition: border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.o_mansmith_showcase_root .ms-ih-icon-badge {
-    flex-shrink: 0;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 0.75rem;
-    background-color: #050814;
-    border: 1px solid rgba(244, 196, 36, 0.32);
-    color: #f4c424;
+.o_mansmith_showcase_root #in-house-page .ms-ih-card::before {
+    display: none;
+}
+
+.o_mansmith_showcase_root #in-house-page .ms-ih-card:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    transform: none;
+    box-shadow: none;
+}
+
+.o_mansmith_showcase_root #in-house-page .ms-ih-card.is-featured {
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.o_mansmith_showcase_root #in-house-page .ms-ih-card-meta {
     display: flex;
     align-items: center;
-    justify-content: center;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    gap: 0.45rem;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    color: #94a3b8;
 }
 
-.o_mansmith_showcase_root .ms-ih-card:hover .ms-ih-icon-badge {
-    transform: scale(1.04);
+.o_mansmith_showcase_root #in-house-page .ms-ih-card-index {
+    font-weight: 700;
+    color: #f4c424;
 }
 
-.o_mansmith_showcase_root .ms-ih-card-summary {
+.o_mansmith_showcase_root #in-house-page .ms-ih-meta-sep {
+    opacity: 0.55;
+}
+
+.o_mansmith_showcase_root #in-house-page .ms-ih-card-kicker {
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root #in-house-page .ms-ih-card-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+}
+
+.o_mansmith_showcase_root #in-house-page .ms-conf-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+}
+
+.o_mansmith_showcase_root #in-house-page .ms-conf-card-audience {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root #in-house-page .ms-ih-card-summary {
     margin: 0;
     font-size: 0.9375rem;
     line-height: 1.65;
@@ -7585,14 +7628,14 @@
 }
 
 /* Numbered Syllabus Rows for Featured Structured Selling Process */
-.o_mansmith_showcase_root .ms-ih-step-list {
-    margin: 0.35rem 0 0.5rem;
+.o_mansmith_showcase_root #in-house-page .ms-ih-step-list {
+    margin: 0.5rem 0 0.25rem;
     padding: 0;
     list-style: none;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.o_mansmith_showcase_root .ms-ih-step-item {
+.o_mansmith_showcase_root #in-house-page .ms-ih-step-item {
     display: flex;
     align-items: baseline;
     gap: 0.9rem;
@@ -7600,45 +7643,43 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
-.o_mansmith_showcase_root .ms-ih-step-item:last-child {
+.o_mansmith_showcase_root #in-house-page .ms-ih-step-item:last-child {
     border-bottom: 0;
     padding-bottom: 0.25rem;
 }
 
-.o_mansmith_showcase_root .ms-ih-step-num {
+.o_mansmith_showcase_root #in-house-page .ms-ih-step-num {
     flex-shrink: 0;
     font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.04em;
     color: #f4c424;
 }
 
-.o_mansmith_showcase_root .ms-ih-step-copy {
+.o_mansmith_showcase_root #in-house-page .ms-ih-step-copy {
     font-size: 0.9375rem;
     line-height: 1.55;
     color: #e2e8f0;
 }
 
-/* Concise Bullet List for Companion Pillars */
-.o_mansmith_showcase_root .ms-ih-point-list {
-    margin: 0.2rem 0 0.4rem;
-    padding: 0;
+/* Clean Focus Notes for Companion Pillars */
+.o_mansmith_showcase_root #in-house-page .ms-ih-point-list {
+    margin: 0.25rem 0 0;
+    padding: 0.9rem 0 0;
     list-style: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.55rem;
 }
 
-.o_mansmith_showcase_root .ms-ih-point-item {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    font-size: 0.95rem;
+.o_mansmith_showcase_root #in-house-page .ms-ih-point-item {
+    font-size: 0.9rem;
     line-height: 1.6;
     color: #e2e8f0;
 }
 
-.o_mansmith_showcase_root .ms-ih-card-foot {
+.o_mansmith_showcase_root #in-house-page .ms-ih-card-foot {
     margin-top: auto;
     padding-top: 1rem;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -7646,29 +7687,30 @@
     justify-content: flex-start;
 }
 
-.o_mansmith_showcase_root .ms-ih-module-cta {
+.o_mansmith_showcase_root #in-house-page .ms-ih-module-cta {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
     padding: 0.25rem 0;
     background: transparent;
     border: 0;
-    font-size: 0.84rem;
-    font-weight: 700;
+    font-size: 0.875rem;
+    font-weight: 600;
     color: #f4c424;
+    white-space: nowrap;
     cursor: pointer;
     transition: color 0.18s ease;
 }
 
-.o_mansmith_showcase_root .ms-ih-module-cta svg {
+.o_mansmith_showcase_root #in-house-page .ms-ih-module-cta svg {
     transition: transform 0.18s ease;
 }
 
-.o_mansmith_showcase_root .ms-ih-module-cta:hover {
+.o_mansmith_showcase_root #in-house-page .ms-ih-module-cta:hover {
     color: #fde68a;
 }
 
-.o_mansmith_showcase_root .ms-ih-module-cta:hover svg {
+.o_mansmith_showcase_root #in-house-page .ms-ih-module-cta:hover svg {
     transform: translateX(3px);
 }
 
