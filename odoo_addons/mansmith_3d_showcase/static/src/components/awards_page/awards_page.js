@@ -70,48 +70,65 @@ const CORE_AWARDS = [
     },
 ];
 
-const AWARD_CARDS = [
-    {
-        id: "cf-award-innovation",
-        indexLabel: "01",
-        catalogId: "award-innovation",
-        logoKey: "innovation",
-        title: "Mansmith Innovation Awards",
-        caption: "Honoring Filipino inventors and trailblazers creating domestic and global breakthroughs",
-    },
+const AWARDS_SHEET_IMAGE_URL = "/mansmith_3d_showcase/static/src/img/awards_plaques_sheet.png";
+
+const AWARD_SHOWCASE_DEFS = [
     {
         id: "cf-award-ymma",
-        indexLabel: "02",
+        indexLabel: "01",
         catalogId: "award-ymma",
         logoKey: "ymma",
-        title: "Mansmith Young Market Masters Awards (YMMA)",
-        caption: "Recognizing leaders aged 35 and below excelling in marketing, digital, sales, innovation, and enterprise",
+        cropClass: "is-ymma",
+        caption:
+            "Open for 35 years old and below who excel in marketing, sales and entrepreneurship.",
+    },
+    {
+        id: "cf-award-innovation",
+        indexLabel: "02",
+        catalogId: "award-innovation",
+        logoKey: "innovation",
+        cropClass: "is-innovation",
+        caption:
+            "This award seeks to recognize Filipino innovators and inspire future innovators, and for both to be celebrated not just in the Philippines but also globally.",
     },
     {
         id: "cf-award-mmma",
         indexLabel: "03",
         catalogId: "award-mmma",
         logoKey: "mmma",
-        title: "Mansmith Market Masters Awards",
-        caption: "Celebrating senior marketers whose dedicated mentorship forms the next wave of industry leaders",
+        cropClass: "is-mmma",
+        caption:
+            "First and only mentoring recognition for senior marketers, based not on corporate performance, but on mentoring of Mansmith YMMA Winners.",
     },
     {
         id: "cf-award-we",
         indexLabel: "04",
         catalogId: "award-we",
         logoKey: "we-awards",
-        title: "The WE Awards",
-        caption: "Honoring holistic entrepreneurs balancing business resilience, family stewardship, and community growth",
+        cropClass: "is-we-awards",
+        caption:
+            "For successful entrepreneurs who are able to balance business and family while leading or helping communities to thrive.",
     },
     {
         id: "cf-award-sales-masters",
         indexLabel: "05",
         catalogId: "award-sales-masters",
         logoKey: "sales-masters",
-        title: "Mansmith Sales Masters Awards",
-        caption: "Amplifying inspirational Philippine sales leaders championing commercial excellence and integrity",
+        cropClass: "is-sales-masters",
+        caption:
+            "The first-of-its-kind industry recognition honors sales professionals who aspire to drive the industry forward with integrity in the Philippines, inspiring networks along the way.",
     },
 ];
+
+const AWARD_CARDS = AWARD_SHOWCASE_DEFS.map((def) => {
+    const program = AWARD_PROGRAMS.find((item) => item.id === def.catalogId) || {};
+    return {
+        ...def,
+        title: program.name || "",
+        acronym: program.acronym || "",
+        logoAlt: `${program.name || "Mansmith Award"} official logo`,
+    };
+});
 
 export class AwardsPage extends Component {
     static template = "mansmith_3d_showcase.AwardsPage";
@@ -122,6 +139,7 @@ export class AwardsPage extends Component {
         this.tracks = AWARD_CATEGORIES;
         this.coreAwards = CORE_AWARDS;
         this.awardCards = AWARD_CARDS;
+        this.awardsSheetUrl = AWARDS_SHEET_IMAGE_URL;
 
         this.cfStageRef = useRef("cfStage");
 
@@ -131,6 +149,7 @@ export class AwardsPage extends Component {
             moveDir: 1,
             isDragging: false,
             swapTick: 0,
+            failedImages: {},
         });
 
         this._drag = {
@@ -234,9 +253,11 @@ export class AwardsPage extends Component {
                 card,
                 isCenter: offset === 0,
                 isHidden: false,
+                imageFailed: Boolean(this.state.failedImages[card.id]),
                 cardClass: `ms-cf-card is-offset-${offset} is-dist-${dist}${
                     offset === 0 ? " is-center" : ""
                 }${enterClass}`,
+                imgClass: `ms-aw-logo-img ${card.cropClass}`,
             };
         });
     }
@@ -406,6 +427,10 @@ export class AwardsPage extends Component {
             ev.preventDefault();
             this.onNextAward();
         }
+    }
+
+    onAwardLogoError(cardId) {
+        this.state.failedImages[cardId] = true;
     }
 
     onLearnMore(catalogId) {

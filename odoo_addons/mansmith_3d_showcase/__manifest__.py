@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Mansmith Executive 3D Showcase',
-    'version': '2.0.0',
+    'version': '19.0.2.0.0',
     'category': 'Website/Theme',
     'summary': 'Complete Odoo Website & OWL 2 showcase for Mansmith and Fielders featuring 3D Three.js architectural stages, programs, inquiries, and delegate registrations.',
     'description': """

@@ -4264,7 +4264,7 @@
     background-color: #0b1026;
 }
 
-/* Exact crop of the workshop photograph inside /assets/aistudio/image_b23486b7.png (2880x1032, box 640..1415 x 94..869) */
+/* Exact crop of the workshop photograph inside /mansmith_3d_showcase/static/src/img/about_workshop_collage.png (2880x1032, box 640..1415 x 94..869) */
 .o_mansmith_showcase_root .ms-about-photo-img {
     position: absolute;
     left: -82.5806%;
@@ -4965,7 +4965,7 @@
     box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.72);
 }
 
-/* Exact circular portrait crops from /assets/aistudio/image_d40672f5.png (1768x1084) */
+/* Exact circular portrait crops from /mansmith_3d_showcase/static/src/img/about_partners_portraits.png (1768x1084) */
 .o_mansmith_showcase_root .ms-about-partner-img {
     position: absolute;
     width: 407.3733%;
@@ -5012,7 +5012,7 @@
     margin-bottom: 0.35rem;
 }
 
-.o_mansmith_showcase_root .ms-partner-name {
+.o_mansmith_showcase_root .ms-sb-name.ms-partner-name {
     font-size: 1.4rem;
     margin-bottom: 0.25rem;
 }
@@ -5372,7 +5372,7 @@
     border-width: 3px;
 }
 
-/* Exact circular portrait crops from /assets/aistudio/image_6cef5fdb.png (1370x1062) */
+/* Exact circular portrait crops from /mansmith_3d_showcase/static/src/img/about_speakers_portraits.png (1370x1062) */
 .o_mansmith_showcase_root .ms-speaker-img {
     position: absolute;
     width: 640.1869%;
@@ -6916,11 +6916,62 @@
     }
 }
 
+/* ==========================================================================
+   Awards Showcase (#awards-showcase) — Scoped Coverflow Artwork Crops
+   ========================================================================== */
 
+.o_mansmith_showcase_root #awards-showcase .ms-aw-cf-logo-box {
+    position: relative;
+    width: 204px;
+    aspect-ratio: 436 / 252;
+    overflow: hidden;
+    background-color: #ffffff;
+    border-radius: 6px;
+}
 
+/* Exact plaque crops from /mansmith_3d_showcase/static/src/img/awards_plaques_sheet.png (2752x688, boxes 436x252 at y=86) */
+.o_mansmith_showcase_root #awards-showcase .ms-aw-logo-img {
+    position: absolute;
+    width: 631.1927%;
+    height: 273.0159%;
+    top: -34.1270%;
+    max-width: none !important;
+    max-height: none !important;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+}
 
+.o_mansmith_showcase_root #awards-showcase .ms-aw-logo-img.is-ymma {
+    left: -13.3028%;
+}
 
+.o_mansmith_showcase_root #awards-showcase .ms-aw-logo-img.is-innovation {
+    left: -138.9908%;
+}
 
+.o_mansmith_showcase_root #awards-showcase .ms-aw-logo-img.is-mmma {
+    left: -264.6789%;
+}
 
+.o_mansmith_showcase_root #awards-showcase .ms-aw-logo-img.is-we-awards {
+    left: -390.1376%;
+}
 
+.o_mansmith_showcase_root #awards-showcase .ms-aw-logo-img.is-sales-masters {
+    left: -515.5963%;
+}
 
+.o_mansmith_showcase_root #awards-showcase .ms-aw-logo-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #0d132b;
+}

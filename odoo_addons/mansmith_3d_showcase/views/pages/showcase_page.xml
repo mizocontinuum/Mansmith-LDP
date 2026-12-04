@@ -2,18 +2,8 @@
 <odoo>
     <template id="mansmith_showcase_page_template" name="Mansmith Executive Showcase">
         <t t-call="website.layout">
-            <div id="wrap" class="oe_structure o_mansmith_showcase_root">
-                <t t-call="mansmith_3d_showcase.s_mansmith_navbar"/>
-                <t t-call="mansmith_3d_showcase.s_mansmith_hero_featured"/>
-                <t t-call="mansmith_3d_showcase.s_mansmith_testimonials_3d"/>
-                <t t-call="mansmith_3d_showcase.s_mansmith_conferences_awards"/>
-                <t t-call="mansmith_3d_showcase.s_mansmith_courses_3d"/>
-                <t t-call="mansmith_3d_showcase.s_mansmith_practice_events"/>
-                <t t-call="mansmith_3d_showcase.s_mansmith_training_group"/>
-                <t t-call="mansmith_3d_showcase.s_mansmith_publications"/>
-                <t t-call="mansmith_3d_showcase.s_mansmith_partners"/>
-                <t t-call="mansmith_3d_showcase.s_mansmith_inquiries_footer"/>
-                <owl-component name="mansmith_3d_showcase.DrawersAndModals" props='{}'/>
+            <div id="wrap" class="oe_structure">
+                <owl-component name="mansmith_3d_showcase.ShowcaseApp" props='{}'/>
             </div>
         </t>
     </template>

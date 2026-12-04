@@ -209,9 +209,9 @@ export class AboutPage extends Component {
         this.coreValues = CORE_VALUES;
         this.partners = MANAGING_PARTNERS;
         this.speakers = SPEAKERS_BUREAU;
-        this.photoUrl = "/assets/aistudio/image_b23486b7.png";
-        this.partnersPhotoUrl = "/assets/aistudio/image_d40672f5.png";
-        this.speakersPhotoUrl = "/assets/aistudio/image_6cef5fdb.png";
+        this.photoUrl = "/mansmith_3d_showcase/static/src/img/about_workshop_collage.png";
+        this.partnersPhotoUrl = "/mansmith_3d_showcase/static/src/img/about_partners_portraits.png";
+        this.speakersPhotoUrl = "/mansmith_3d_showcase/static/src/img/about_speakers_portraits.png";
 
         this.sbShowcaseRef = useRef("sbShowcase");
         this.sbTrackRef = useRef("sbTrack");

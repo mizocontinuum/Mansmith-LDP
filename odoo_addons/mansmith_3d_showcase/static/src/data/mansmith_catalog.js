@@ -795,7 +795,7 @@ export const FEATURED_BOOKS = [
     },
 ];
 
-export const PARTNERS_IMAGE_URL = "/assets/aistudio/image_b6ca9556.png";
+export const PARTNERS_IMAGE_URL = `${IMG_BASE}/partners_logos_sheet.png`;
 
 export const PARTNERS_SPRITE_SIZE = { width: 2442, height: 1102 };
 
