@@ -14,7 +14,19 @@ export const ASSET_URLS = {
     trackSales: `${IMG_BASE}/track_sales_studio_1796107699298.jpg`,
     trackStrategy: `${IMG_BASE}/track_strategy_studio_1796107699392.jpg`,
     trackEntrepreneurship: `${IMG_BASE}/track_entrepreneurship_studio_1796107700940.jpg`,
+    eventConsumerBehavior: `${IMG_BASE}/event_consumer_behavior.png`,
 };
+
+export const EVENT_DISCIPLINES = [
+    { id: "all", label: "All Events" },
+    { id: "Leadership", label: "Leadership" },
+    { id: "Sales", label: "Sales" },
+    { id: "Marketing", label: "Marketing" },
+    { id: "Innovation", label: "Innovation" },
+    { id: "Sales Management", label: "Sales Management" },
+    { id: "Entrepreneurship", label: "Entrepreneurship" },
+    { id: "Product Strategy", label: "Product Strategy" },
+];
 
 export function formatPhp(amount) {
     return `\u20b1${Number(amount || 0).toLocaleString("en-PH")}`;
@@ -98,13 +110,60 @@ export const FEATURED_EVENTS = [
 
 export const SEMINAR_PROGRAMS = [
     {
+        id: "prog-consumer-behavior",
+        title: "15th Understanding Consumer Behavior and Psychology in Marketing",
+        subtitle: "Behavioral insights, subconscious buyer triggers, and modern positioning in Philippine markets",
+        category: "Public Schedule",
+        discipline: "Marketing",
+        scheduleStatus: "scheduled",
+        dateLabel: "January 19, 2026",
+        monthLabel: "JAN",
+        dayLabel: "19",
+        timeLabel: "9 AM – 5 PM",
+        formatLabel: "Face-to-Face Seminar",
+        venueLabel: "Ortigas Center, Pasig City",
+        imageUrl: ASSET_URLS.eventConsumerBehavior,
+        posterCrop: true,
+        faculty: "Chiqui Escareal-Go",
+        pricePhp: 8800,
+        priceNote: "Full-day Face-to-Face seminar · Lunch & workbook included",
+        audience: "Marketing Directors, Brand Managers, Consumer Insights Leads, and Commercial Planners",
+        modules: [
+            {
+                code: "01",
+                title: "Buyer Psychology & Needs Architecture",
+                summary:
+                    "Decode rational and emotional drivers behind Philippine consumer switching, trading down, and category loyalty.",
+            },
+            {
+                code: "02",
+                title: "Behavioral Nudges & Choice Friction",
+                summary:
+                    "Identify subtle behavioral cues across retail shelves, digital touchpoints, and pricing tiers that convert hesitating buyers.",
+            },
+            {
+                code: "03",
+                title: "Applied Positioning & Messaging Lab",
+                summary:
+                    "Translate live consumer research into sharper campaign promises and value framing that resist price-war commoditization.",
+            },
+        ],
+    },
+    {
         id: "prog-prosperity-forum",
         title: "2026 Mansmith Prosperity Forum",
         subtitle: "How to Pivot, Re-Think, and Rebuild Trust in a Soft Economy",
         category: "Conferences",
-        dateLabel: "Dec 2, 2026",
+        discipline: "Leadership",
+        scheduleStatus: "scheduled",
+        dateLabel: "December 2, 2026",
+        monthLabel: "DEC",
+        dayLabel: "02",
         timeLabel: "1:30 PM – 5:00 PM",
         formatLabel: "Live via Zoom",
+        venueLabel: "Live via Zoom",
+        imageUrl: ASSET_URLS.prosperityForum,
+        posterCrop: false,
         faculty: "Chiqui Escareal-Go & Josiah Go",
         pricePhp: 4500,
         priceNote: "Per seat · Group rates available",
@@ -135,9 +194,16 @@ export const SEMINAR_PROGRAMS = [
         title: "Market-Driving Innovation Summit",
         subtitle: "Creating uncontested value propositions across B2B and consumer markets",
         category: "Conferences",
-        dateLabel: "Oct 15, 2026",
+        discipline: "Innovation",
+        scheduleStatus: "scheduled",
+        dateLabel: "October 15, 2026",
+        monthLabel: "OCT",
+        dayLabel: "15",
         timeLabel: "9:00 AM – 4:30 PM",
         formatLabel: "Makati & Hybrid",
+        venueLabel: "Makati & Live Stream",
+        imageUrl: ASSET_URLS.businessSummit,
+        posterCrop: false,
         faculty: "Josiah Go & Chiqui Escareal-Go",
         pricePhp: 8500,
         priceNote: "Full-day pass with digital workbook",
@@ -168,9 +234,16 @@ export const SEMINAR_PROGRAMS = [
         title: "Strategic Key Account & B2B Sales Mastery",
         subtitle: "Protecting margins and expanding wallet share in enterprise accounts",
         category: "Public Schedule",
-        dateLabel: "Nov 12–13, 2026",
+        discipline: "Sales",
+        scheduleStatus: "scheduled",
+        dateLabel: "November 12–13, 2026",
+        monthLabel: "NOV",
+        dayLabel: "12",
         timeLabel: "9:00 AM – 12:30 PM",
         formatLabel: "Live via Zoom",
+        venueLabel: "Live via Zoom",
+        imageUrl: ASSET_URLS.trackSales,
+        posterCrop: false,
         faculty: "Mansmith Commercial Practice",
         pricePhp: 7800,
         priceNote: "2-morning certification track",
@@ -197,17 +270,92 @@ export const SEMINAR_PROGRAMS = [
         ],
     },
     {
-        id: "prog-brand-architecture",
-        title: "Brand Positioning & Portfolio Architecture",
-        subtitle: "Clarifying brand roles to eliminate cannibalization across SKUs",
+        id: "prog-sales-force-cadence",
+        title: "Sales Force Performance & Channel Management",
+        subtitle: "Quota architecture, territory productivity, and trade margin governance",
         category: "Public Schedule",
-        dateLabel: "Nov 24, 2026",
+        discipline: "Sales Management",
+        scheduleStatus: "scheduled",
+        dateLabel: "November 19, 2026",
+        monthLabel: "NOV",
+        dayLabel: "19",
+        timeLabel: "9:00 AM – 4:00 PM",
+        formatLabel: "Live via Zoom",
+        venueLabel: "Live via Zoom",
+        imageUrl: ASSET_URLS.trackSalesMgmt,
+        posterCrop: false,
+        faculty: "Mansmith Commercial Practice",
+        pricePhp: 6800,
+        priceNote: "Full-day workshop with channel toolkit",
+        audience: "VP Sales, Regional Sales Managers, and Trade Marketing Heads",
+        modules: [
+            {
+                code: "01",
+                title: "Territory & Quota Architecture",
+                summary:
+                    "Calibrate territory potential, call frequency, and incentive structures to reward profitable volume over heavy discounting.",
+            },
+            {
+                code: "02",
+                title: "Trade Margin & Distributor Governance",
+                summary:
+                    "Align modern trade and regional distributor agreements with joint business planning KPIs.",
+            },
+        ],
+    },
+    {
+        id: "prog-entrepreneurial-scale",
+        title: "Entrepreneurial Growth & Margin Blueprint",
+        subtitle: "Unit economics, differentiated positioning, and resilient founder operating cadence",
+        category: "Public Schedule",
+        discipline: "Entrepreneurship",
+        scheduleStatus: "scheduled",
+        dateLabel: "December 8, 2026",
+        monthLabel: "DEC",
+        dayLabel: "08",
         timeLabel: "1:00 PM – 5:00 PM",
         formatLabel: "Live via Zoom",
+        venueLabel: "Live via Zoom",
+        imageUrl: ASSET_URLS.trackEntrepreneurship,
+        posterCrop: false,
+        faculty: "Josiah Go & Day 8 Faculty",
+        pricePhp: 5500,
+        priceNote: "Interactive half-day founder sprint",
+        audience: "Founders, MSME Owners, and Second-Generation Enterprise Leaders",
+        modules: [
+            {
+                code: "01",
+                title: "Unit Economics & Working Capital",
+                summary:
+                    "Audit cash conversion cycles and gross contribution per SKU before scaling overhead or branch footprint.",
+            },
+            {
+                code: "02",
+                title: "Founder Differentiation Playbook",
+                summary:
+                    "Replace commodity price competition with defensible service bundles and sticky customer cohorts.",
+            },
+        ],
+    },
+    {
+        id: "prog-brand-architecture",
+        title: "Brand Positioning & Product Portfolio Strategy",
+        subtitle: "Clarifying product roles to eliminate cannibalization across SKUs",
+        category: "Public Schedule",
+        discipline: "Product Strategy",
+        scheduleStatus: "scheduled",
+        dateLabel: "November 24, 2026",
+        monthLabel: "NOV",
+        dayLabel: "24",
+        timeLabel: "1:00 PM – 5:00 PM",
+        formatLabel: "Live via Zoom",
+        venueLabel: "Live via Zoom",
+        imageUrl: ASSET_URLS.trackStrategy,
+        posterCrop: false,
         faculty: "Chiqui Escareal-Go",
         pricePhp: 5200,
         priceNote: "Per participant · Case kit included",
-        audience: "Brand Managers, Marketing Leads, and Founder-Operators",
+        audience: "Brand Managers, Product Leads, and Founder-Operators",
         modules: [
             {
                 code: "01",
@@ -228,9 +376,16 @@ export const SEMINAR_PROGRAMS = [
         title: "Executive Strategy & Pivot Lab (In-House)",
         subtitle: "Bespoke team workshop calibrated to your company financials and competitive landscape",
         category: "In-House",
-        dateLabel: "Custom Schedule",
+        discipline: "Leadership",
+        scheduleStatus: "custom",
+        dateLabel: "Scheduled by Cohort",
+        monthLabel: "OPEN",
+        dayLabel: "Q1",
         timeLabel: "4 to 12 Hours",
         formatLabel: "On-Site or Live Virtual",
+        venueLabel: "Client Boardroom or Live Virtual",
+        imageUrl: ASSET_URLS.boardroomSeminar,
+        posterCrop: false,
         faculty: "Mansmith Senior Faculty",
         pricePhp: 185000,
         priceNote: "Up to 25 executives · Includes pre-work audit",
@@ -954,4 +1109,65 @@ export const PARTNERS_CATALOG = [
         boxWidth: 176,
     },
 ];
+
+export const IN_HOUSE_INTRO = {
+    title: "IN-HOUSE",
+    eyebrow: "Customized Corporate & Overseas Capability Programs",
+    email: "info@mansmith.net",
+    leadPrefix:
+        "Mansmith and Fielders training group of companies conduct in-house training for private and public organizations (both local and overseas). Please get in touch with us at ",
+    leadSuffix:
+        " for these special and customized in-house training programs which can be designed to provide specific solutions and frameworks to address specific needs and issues of various industries.",
+};
+
+export const IN_HOUSE_MODULES = [
+    {
+        id: "inhouse-market-intelligence",
+        index: "01",
+        name: "Generating Market Intelligence",
+        iconKey: "market-intelligence",
+        pillarTag: "Field Insights & Competitive Sensing",
+        audience: "Field Sales Teams, Trade Representatives, and Commercial Analysts",
+        deliveryFormat: "On-Site or Live Virtual",
+        summary:
+            "Equipping frontline teams to capture actionable intelligence from customers, consumers, and competitors directly in the field.",
+        bullets: [
+            "How to obtain relevant information from the customer, consumers, and competitors while on the field.",
+        ],
+    },
+    {
+        id: "inhouse-structured-selling",
+        index: "02",
+        name: "Structured Selling Process",
+        iconKey: "selling-process",
+        pillarTag: "End-to-End Sales Execution",
+        audience: "Sales Executives, Key Account Managers, and Territory Leads",
+        deliveryFormat: "On-Site or Live Virtual",
+        summary:
+            "A disciplined six-step sales call methodology covering preparation, live presentation, objection handling, and post-call analysis.",
+        bullets: [
+            "Sales calls preparations: how to review plans, prepare sales tools, presentation materials, and mindset.",
+            "Basic Call Procedures: a step by step process in executing the sales plan per customer.",
+            "Effective Sales Presentation and Closing",
+            "Procedures in handling objections using positive communication style",
+            "How to analyze each call",
+            "Preparations for the next day's sales coverage: analysis and closing sales reports.",
+        ],
+    },
+    {
+        id: "inhouse-time-management",
+        index: "03",
+        name: "Time Management Approaches",
+        iconKey: "time-management",
+        pillarTag: "Coverage & Team Productivity",
+        audience: "Sales Managers, Territory Supervisors, and Frontline Field Force",
+        deliveryFormat: "On-Site or Live Virtual",
+        summary:
+            "Practical territory prioritization and daily routing habits built to maximize productive selling time.",
+        bullets: [
+            "Deliver the highest performance and productivity among your sales teams",
+        ],
+    },
+];
+
 

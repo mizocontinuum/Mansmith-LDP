@@ -9,8 +9,10 @@ import { ConferencesAwards } from "../conferences_awards/conferences_awards";
 import { ConferencesPage } from "../conferences_page/conferences_page";
 import { Courses3D } from "../courses_3d/courses_3d";
 import { DrawersAndModals } from "../drawers_modals/drawers_modals";
+import { EventsPage } from "../events_page/events_page";
 import { FeaturedEvents } from "../featured_events/featured_events";
 import { FooterCinema } from "../footer_cinema/footer_cinema";
+import { InHousePage } from "../in_house_page/in_house_page";
 import { InquiriesFooter } from "../inquiries_footer/inquiries_footer";
 import { MansmithNavbar } from "../navbar/navbar";
 import { PartnersShowcase } from "../partners_showcase/partners_showcase";
@@ -27,6 +29,8 @@ export class MansmithShowcaseApp extends Component {
         AboutPage,
         AwardsPage,
         ConferencesPage,
+        EventsPage,
+        InHousePage,
         FeaturedEvents,
         Testimonials3D,
         ConferencesAwards,

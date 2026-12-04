@@ -3,7 +3,11 @@
 import { reactive } from "@odoo/owl";
 import { rpc } from "@web/core/network/rpc";
 import { registry } from "@web/core/registry";
-import { SEMINAR_PROGRAMS } from "../data/mansmith_catalog";
+import {
+    AWARD_PROGRAMS,
+    IN_HOUSE_MODULES,
+    SEMINAR_PROGRAMS,
+} from "../data/mansmith_catalog";
 
 let toastTimerId = null;
 
@@ -14,7 +18,7 @@ const SECTION_TO_NAV = {
     testimonials: "articles",
     conferences: "conferences",
     awards: "awards",
-    "practice-events": "public-schedule",
+    "practice-events": "events",
     "training-group": "in-house",
     publications: "books",
 };
@@ -30,6 +34,12 @@ function loadInitialPage() {
         }
         if (hash === "#awards-page" || hash === "#awards") {
             return "awards";
+        }
+        if (hash === "#events-page" || hash === "#events" || hash === "#public-schedule") {
+            return "events";
+        }
+        if (hash === "#in-house-page" || hash === "#in-house" || hash === "#inhouse") {
+            return "in-house";
         }
     } catch {
         // Ignore location access restrictions
@@ -81,9 +91,18 @@ function createMansmithStore() {
         activeNav:
             initialPage === "about" ||
             initialPage === "conferences" ||
-            initialPage === "awards"
+            initialPage === "awards" ||
+            initialPage === "events" ||
+            initialPage === "in-house"
                 ? initialPage
                 : "home",
+        programsCatalog: SEMINAR_PROGRAMS.map((p) => ({ ...p })),
+        awardsCatalog: AWARD_PROGRAMS.map((a) => ({ ...a })),
+        inHouseCatalog: IN_HOUSE_MODULES.map((m) => ({
+            ...m,
+            bullets: Array.isArray(m.bullets) ? [...m.bullets] : [],
+        })),
+        catalogLoadedFromBackend: false,
 
         setTheme(mode) {
             const next = mode === "dark" ? "dark" : "light";
@@ -113,7 +132,7 @@ function createMansmithStore() {
         },
 
         get outlineProgram() {
-            return SEMINAR_PROGRAMS.find((p) => p.id === store.outlineProgramId) || null;
+            return store.programsCatalog.find((p) => p.id === store.outlineProgramId) || null;
         },
 
         get cartSubtotal() {
@@ -222,16 +241,30 @@ function createMansmithStore() {
                       ? "conferences"
                       : page === "awards"
                         ? "awards"
-                        : "home";
+                        : page === "events"
+                          ? "events"
+                          : page === "in-house"
+                            ? "in-house"
+                            : "home";
             store.activePage = nextPage;
-            if (nextPage === "about" || nextPage === "conferences" || nextPage === "awards") {
+            if (
+                nextPage === "about" ||
+                nextPage === "conferences" ||
+                nextPage === "awards" ||
+                nextPage === "events" ||
+                nextPage === "in-house"
+            ) {
                 store.activeNav = nextPage;
                 const nextHash =
                     nextPage === "about"
                         ? "#about-us"
                         : nextPage === "conferences"
                           ? "#conferences"
-                          : "#awards";
+                          : nextPage === "awards"
+                            ? "#awards"
+                            : nextPage === "events"
+                              ? "#events"
+                              : "#in-house";
                 try {
                     window.history?.replaceState?.(null, "", nextHash);
                 } catch {
@@ -337,7 +370,125 @@ function createMansmithStore() {
             store.clearCart();
             return { ok: true, reference: `MS-${Date.now()}` };
         },
+
+        async loadBackendCatalog() {
+            if (typeof window === "undefined" || typeof window.fetch !== "function") {
+                return;
+            }
+            try {
+                const res = await window.fetch("/mansmith/api/catalog", {
+                    headers: { Accept: "application/json" },
+                });
+                const ctype = res.headers?.get("content-type") || "";
+                if (!res.ok || !ctype.includes("application/json")) {
+                    return;
+                }
+                const data = await res.json();
+                if (Array.isArray(data?.programs) && data.programs.length > 0) {
+                    store.programsCatalog = data.programs.map((row) => {
+                        const fallback =
+                            SEMINAR_PROGRAMS.find((p) => p.id === row.code) || {};
+                        return {
+                            ...fallback,
+                            id: row.code || fallback.id,
+                            title: row.name || fallback.title || "",
+                            subtitle: row.subtitle || fallback.subtitle || "",
+                            category: row.category || fallback.category || "Public Schedule",
+                            discipline: row.discipline || fallback.discipline || "Marketing",
+                            scheduleStatus:
+                                row.schedule_status || fallback.scheduleStatus || "scheduled",
+                            dateLabel: row.date_label || fallback.dateLabel || "",
+                            monthLabel: row.month_label || fallback.monthLabel || "TBA",
+                            dayLabel: row.day_label || fallback.dayLabel || "--",
+                            timeLabel: row.time_label || fallback.timeLabel || "",
+                            formatLabel: row.format_label || fallback.formatLabel || "",
+                            venueLabel: row.venue_label || fallback.venueLabel || "",
+                            imageUrl: row.image_url || fallback.imageUrl || "",
+                            posterCrop:
+                                typeof row.poster_crop === "boolean"
+                                    ? row.poster_crop
+                                    : Boolean(fallback.posterCrop),
+                            faculty: row.faculty || fallback.faculty || "",
+                            audience: row.audience || fallback.audience || "",
+                            pricePhp: Number(
+                                row.price_php ?? fallback.pricePhp ?? 0
+                            ),
+                            priceNote: row.price_note || fallback.priceNote || "",
+                            modules:
+                                Array.isArray(fallback.modules) && fallback.modules.length > 0
+                                    ? fallback.modules
+                                    : [
+                                          {
+                                              code: "01",
+                                              title: row.discipline || "Executive Curriculum",
+                                              summary:
+                                                  row.subtitle ||
+                                                  "Applied Mansmith & Fielders framework session.",
+                                          },
+                                      ],
+                        };
+                    });
+                }
+                if (Array.isArray(data?.awards) && data.awards.length > 0) {
+                    store.awardsCatalog = data.awards.map((row) => {
+                        const fallback =
+                            AWARD_PROGRAMS.find((a) => a.id === row.code) || {};
+                        return {
+                            ...fallback,
+                            id: row.code || fallback.id,
+                            indexLabel: row.index_label || fallback.indexLabel || "",
+                            acronym: row.acronym || fallback.acronym || "",
+                            name: row.name || fallback.name || "",
+                            track: row.track || fallback.track || "",
+                            cadence: row.cadence || fallback.cadence || "",
+                            cropClass: row.crop_class || fallback.cropClass || "",
+                            tagline: row.tagline || fallback.tagline || "",
+                            description: row.description || fallback.description || "",
+                            eligibility: row.eligibility || fallback.eligibility || "",
+                        };
+                    });
+                }
+                if (Array.isArray(data?.inhouse) && data.inhouse.length > 0) {
+                    store.inHouseCatalog = data.inhouse.map((row, idx) => {
+                        const fallback =
+                            IN_HOUSE_MODULES.find((m) => m.id === row.code) || {};
+                        const parsedBullets =
+                            typeof row.bullet_points === "string" && row.bullet_points.trim()
+                                ? row.bullet_points
+                                      .split(/\r?\n/)
+                                      .map((line) => line.trim())
+                                      .filter(Boolean)
+                                : Array.isArray(fallback.bullets)
+                                  ? fallback.bullets
+                                  : [];
+                        return {
+                            ...fallback,
+                            id: row.code || fallback.id || `inhouse-${idx + 1}`,
+                            index:
+                                row.index_label ||
+                                fallback.index ||
+                                String(idx + 1).padStart(2, "0"),
+                            name: row.name || fallback.name || "",
+                            iconKey: row.icon_key || fallback.iconKey || "market-intelligence",
+                            pillarTag: row.pillar_tag || fallback.pillarTag || "",
+                            audience: row.audience || fallback.audience || "",
+                            deliveryFormat:
+                                row.delivery_format ||
+                                fallback.deliveryFormat ||
+                                "On-Site or Live Virtual",
+                            summary: row.summary || fallback.summary || "",
+                            bullets: parsedBullets,
+                        };
+                    });
+                }
+                store.catalogLoadedFromBackend = true;
+            } catch {
+                // Static catalog remains active seamlessly outside Odoo backend
+            }
+        },
     });
+
+    store.loadBackendCatalog();
 
     return store;
 }

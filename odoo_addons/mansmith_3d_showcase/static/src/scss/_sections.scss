@@ -6975,3 +6975,805 @@
     letter-spacing: 0.04em;
     color: #0d132b;
 }
+
+/* ==========================================================================
+   Events Page (#events-page & #events-showcase) — Scoped Styles
+   ========================================================================== */
+
+.o_mansmith_showcase_root #events-page .ms-ev-toolbar {
+    margin-top: 2.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-discipline-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-disc-btn {
+    min-height: 40px;
+    padding: 0 0.95rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(15, 22, 50, 0.9);
+    color: #dbe4f0;
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.18s ease;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-disc-btn:hover {
+    border-color: rgba(244, 196, 36, 0.65);
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-disc-btn.is-active {
+    background-color: #f4c424;
+    border-color: #f4c424;
+    color: #070b1e;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-disc-btn:focus-visible {
+    outline: 2px solid #f4c424;
+    outline-offset: 2px;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-utility-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem 1.25rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-result-count {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-utility-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-select-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-select {
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 40px;
+    padding: 0 2.3rem 0 0.95rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: #0f1633;
+    color: #f8fafc;
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-select:hover,
+.o_mansmith_showcase_root #events-page .ms-ev-select:focus-visible {
+    border-color: #f4c424;
+    outline: 2px solid transparent;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-select:focus-visible {
+    outline: 2px solid #f4c424;
+    outline-offset: 2px;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-select-caret {
+    position: absolute;
+    right: 0.85rem;
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-search-wrap {
+    position: relative;
+    width: min(100%, 275px);
+    min-width: 220px;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-search-input {
+    width: 100%;
+    min-height: 40px;
+    padding: 0 2.45rem 0 0.95rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: #0f1633;
+    color: #ffffff;
+    font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-search-input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-search-input::placeholder {
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-search-input:focus-visible {
+    outline: 2px solid #f4c424;
+    outline-offset: 2px;
+    border-color: #f4c424;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-search-icon,
+.o_mansmith_showcase_root #events-page .ms-ev-search-action {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-search-icon {
+    pointer-events: none;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-search-action {
+    border: 0;
+    padding: 0;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-search-action:hover {
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+@media (min-width: 680px) {
+    .o_mansmith_showcase_root #events-page .ms-ev-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1080px) {
+    .o_mansmith_showcase_root #events-page .ms-ev-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-card {
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(180deg, rgba(16, 23, 52, 0.96) 0%, #0b1026 100%);
+    overflow: hidden;
+    box-shadow: 0 20px 42px -28px rgba(0, 0, 0, 0.85);
+    transition:
+        border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-card:hover {
+    border-color: rgba(244, 196, 36, 0.52);
+    transform: translateY(-2px);
+    box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.92);
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-card-trigger {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-card-trigger:focus-visible {
+    outline: 2px solid #f4c424;
+    outline-offset: -2px;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-poster-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 605 / 400;
+    overflow: hidden;
+    background-color: #0b163c;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-poster-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-card:hover .ms-ev-poster-img:not(.is-cropped-poster) {
+    transform: scale(1.03);
+}
+
+/* Exact poster crop from /mansmith_3d_showcase/static/src/img/event_consumer_behavior.png (622x752 -> 605x400 at x=8,y=0) */
+.o_mansmith_showcase_root #events-page .ms-ev-poster-img.is-cropped-poster {
+    position: absolute;
+    width: 102.8099%;
+    height: 188%;
+    top: 0;
+    left: -1.3223%;
+    object-fit: fill;
+    max-width: none !important;
+    max-height: none !important;
+    display: block;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-poster-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+    background: linear-gradient(135deg, #101b44 0%, #09102b 100%);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-date-stamp {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    min-width: 3.1rem;
+    padding: 0.35rem 0.5rem;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.96);
+    color: #0f172a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.05;
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.55);
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-date-mon {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #1e293b;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-date-day {
+    margin-top: 0.1rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-card-body {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem 1.35rem 1.35rem;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-meta-line {
+    margin: 0 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-card-title {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-card-author {
+    margin: 0.55rem 0 1.05rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-card-foot {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-card-date {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #f4c424;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-card:hover .ms-ev-card-cta svg {
+    transform: translateX(3px);
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-card-cta svg {
+    transition: transform 0.2s ease;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-empty-state {
+    margin: 2.5rem auto 0;
+    max-width: 34rem;
+    padding: 2.5rem 1.75rem;
+    text-align: center;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(16, 23, 52, 0.72);
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-empty-title {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-empty-copy {
+    margin: 0.55rem 0 1.35rem;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #cbd5e1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_mansmith_showcase_root #events-page .ms-ev-card,
+    .o_mansmith_showcase_root #events-page .ms-ev-poster-img,
+    .o_mansmith_showcase_root #events-page .ms-ev-card-cta svg,
+    .o_mansmith_showcase_root #events-page .ms-ev-disc-btn {
+        transition: none;
+    }
+
+    .o_mansmith_showcase_root #events-page .ms-ev-card:hover {
+        transform: none;
+    }
+
+    .o_mansmith_showcase_root #events-page .ms-ev-card:hover .ms-ev-poster-img:not(.is-cropped-poster) {
+        transform: none;
+    }
+}
+
+/* ============================================================================
+ * Dedicated In-House Training Page (Editorial Bento & Customization Cadence)
+ * ========================================================================== */
+.o_mansmith_showcase_root .ms-ih-page-wrap {
+    width: 100%;
+    overflow-x: clip;
+}
+
+.o_mansmith_showcase_root .ms-ih-editorial-header {
+    max-width: 56rem;
+}
+
+.o_mansmith_showcase_root .ms-ih-intro-lead {
+    max-width: 64ch;
+}
+
+.o_mansmith_showcase_root .ms-ih-email-link {
+    color: #f4c424;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgba(244, 196, 36, 0.52);
+    text-underline-offset: 3px;
+    transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+
+.o_mansmith_showcase_root .ms-ih-email-link:hover {
+    color: #fde68a;
+    text-decoration-color: #fde68a;
+}
+
+.o_mansmith_showcase_root .ms-ih-hero-actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem 1.75rem;
+}
+
+.o_mansmith_showcase_root .ms-ih-text-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0;
+    border: 0;
+    background: transparent;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    cursor: pointer;
+    transition: color 0.18s ease;
+}
+
+.o_mansmith_showcase_root .ms-ih-text-action svg {
+    transition: transform 0.18s ease;
+}
+
+.o_mansmith_showcase_root .ms-ih-text-action:hover {
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-ih-text-action:hover svg {
+    transform: translate(2px, -2px);
+}
+
+/* Asymmetric Curriculum Bento Grid */
+.o_mansmith_showcase_root .ms-ih-bento {
+    margin-top: 3rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-ih-bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-ih-bento.is-triad {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr);
+        grid-template-rows: auto auto;
+        gap: 1.5rem 1.75rem;
+    }
+
+    .o_mansmith_showcase_root .ms-ih-bento.is-triad > .ms-ih-card:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .o_mansmith_showcase_root .ms-ih-bento.is-triad > .ms-ih-card:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+
+    .o_mansmith_showcase_root .ms-ih-bento.is-triad > .ms-ih-card:nth-child(3) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+}
+
+.o_mansmith_showcase_root .ms-ih-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+    padding: 1.75rem 1.85rem 1.65rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(180deg, rgba(16, 23, 52, 0.96) 0%, #0b1026 100%);
+    box-shadow: 0 20px 42px -28px rgba(0, 0, 0, 0.85);
+    transition:
+        border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.o_mansmith_showcase_root .ms-ih-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, rgba(244, 196, 36, 0.85) 50%, transparent 100%);
+    opacity: 0;
+    transition: opacity 0.22s ease;
+    pointer-events: none;
+}
+
+.o_mansmith_showcase_root .ms-ih-card:hover {
+    border-color: rgba(244, 196, 36, 0.42);
+    transform: translateY(-2px);
+    box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.92);
+}
+
+.o_mansmith_showcase_root .ms-ih-card:hover::before {
+    opacity: 1;
+}
+
+.o_mansmith_showcase_root .ms-ih-card.is-featured {
+    border-color: rgba(244, 196, 36, 0.22);
+}
+
+.o_mansmith_showcase_root .ms-ih-card-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.o_mansmith_showcase_root .ms-ih-icon-badge {
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    background-color: #050814;
+    border: 1px solid rgba(244, 196, 36, 0.32);
+    color: #f4c424;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.o_mansmith_showcase_root .ms-ih-card:hover .ms-ih-icon-badge {
+    transform: scale(1.04);
+}
+
+.o_mansmith_showcase_root .ms-ih-card-summary {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: #cbd5e1;
+}
+
+/* Numbered Syllabus Rows for Featured Structured Selling Process */
+.o_mansmith_showcase_root .ms-ih-step-list {
+    margin: 0.35rem 0 0.5rem;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.o_mansmith_showcase_root .ms-ih-step-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.o_mansmith_showcase_root .ms-ih-step-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0.25rem;
+}
+
+.o_mansmith_showcase_root .ms-ih-step-num {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-ih-step-copy {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: #e2e8f0;
+}
+
+/* Concise Bullet List for Companion Pillars */
+.o_mansmith_showcase_root .ms-ih-point-list {
+    margin: 0.2rem 0 0.4rem;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.o_mansmith_showcase_root .ms-ih-point-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+}
+
+.o_mansmith_showcase_root .ms-ih-card-foot {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: flex-start;
+}
+
+.o_mansmith_showcase_root .ms-ih-module-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0;
+    background: transparent;
+    border: 0;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #f4c424;
+    cursor: pointer;
+    transition: color 0.18s ease;
+}
+
+.o_mansmith_showcase_root .ms-ih-module-cta svg {
+    transition: transform 0.18s ease;
+}
+
+.o_mansmith_showcase_root .ms-ih-module-cta:hover {
+    color: #fde68a;
+}
+
+.o_mansmith_showcase_root .ms-ih-module-cta:hover svg {
+    transform: translateX(3px);
+}
+
+/* Section 2: Clean Engagement & Customization Cadence */
+.o_mansmith_showcase_root .ms-ih-process-section {
+    padding: 4rem 0 4.75rem;
+    background-color: #090e24;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.o_mansmith_showcase_root .ms-ih-process-header {
+    text-align: center;
+    max-width: 44rem;
+    margin: 0 auto 2.75rem;
+}
+
+.o_mansmith_showcase_root .ms-ih-process-title {
+    margin: 0.5rem 0 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-wrap: balance;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-ih-process-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 2.25rem 0;
+}
+
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-ih-process-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+    }
+
+    .o_mansmith_showcase_root .ms-ih-process-col {
+        padding: 0 2rem;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .o_mansmith_showcase_root .ms-ih-process-col:first-child {
+        padding-left: 0;
+    }
+
+    .o_mansmith_showcase_root .ms-ih-process-col:last-child {
+        padding-right: 0;
+        border-right: 0;
+    }
+}
+
+.o_mansmith_showcase_root .ms-ih-process-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.o_mansmith_showcase_root .ms-ih-process-step-title {
+    margin: 0.15rem 0 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-ih-process-step-copy {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root .ms-ih-closing-note {
+    margin-top: 3rem;
+}
+
+.o_mansmith_showcase_root .ms-ih-closing-btn {
+    margin-top: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_mansmith_showcase_root .ms-ih-card,
+    .o_mansmith_showcase_root .ms-ih-card::before,
+    .o_mansmith_showcase_root .ms-ih-icon-badge,
+    .o_mansmith_showcase_root .ms-ih-module-cta svg,
+    .o_mansmith_showcase_root .ms-ih-text-action svg {
+        transition: none;
+    }
+
+    .o_mansmith_showcase_root .ms-ih-card:hover,
+    .o_mansmith_showcase_root .ms-ih-card:hover .ms-ih-icon-badge {
+        transform: none;
+    }
+
+    .o_mansmith_showcase_root .ms-ih-module-cta:hover svg,
+    .o_mansmith_showcase_root .ms-ih-text-action:hover svg {
+        transform: none;
+    }
+}
+
+
+

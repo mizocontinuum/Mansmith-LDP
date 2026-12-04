@@ -120,16 +120,6 @@ const AWARD_SHOWCASE_DEFS = [
     },
 ];
 
-const AWARD_CARDS = AWARD_SHOWCASE_DEFS.map((def) => {
-    const program = AWARD_PROGRAMS.find((item) => item.id === def.catalogId) || {};
-    return {
-        ...def,
-        title: program.name || "",
-        acronym: program.acronym || "",
-        logoAlt: `${program.name || "Mansmith Award"} official logo`,
-    };
-});
-
 export class AwardsPage extends Component {
     static template = "mansmith_3d_showcase.AwardsPage";
     static props = {};
@@ -138,7 +128,6 @@ export class AwardsPage extends Component {
         this.store = useState(mansmithStore);
         this.tracks = AWARD_CATEGORIES;
         this.coreAwards = CORE_AWARDS;
-        this.awardCards = AWARD_CARDS;
         this.awardsSheetUrl = AWARDS_SHEET_IMAGE_URL;
 
         this.cfStageRef = useRef("cfStage");
@@ -218,6 +207,23 @@ export class AwardsPage extends Component {
                     ? "ms-conf-card is-span-wide"
                     : "ms-conf-card",
         }));
+    }
+
+    get awardCards() {
+        const catalog =
+            Array.isArray(this.store.awardsCatalog) && this.store.awardsCatalog.length > 0
+                ? this.store.awardsCatalog
+                : AWARD_PROGRAMS;
+        return AWARD_SHOWCASE_DEFS.map((def) => {
+            const program = catalog.find((item) => item.id === def.catalogId) || {};
+            return {
+                ...def,
+                title: program.name || "",
+                acronym: program.acronym || "",
+                caption: program.tagline || def.caption,
+                logoAlt: `${program.name || "Mansmith Award"} official logo`,
+            };
+        });
     }
 
     get activeAwardCard() {
@@ -434,7 +440,11 @@ export class AwardsPage extends Component {
     }
 
     onLearnMore(catalogId) {
-        const entry = AWARD_PROGRAMS.find((a) => a.id === catalogId);
+        const catalog =
+            Array.isArray(this.store.awardsCatalog) && this.store.awardsCatalog.length > 0
+                ? this.store.awardsCatalog
+                : AWARD_PROGRAMS;
+        const entry = catalog.find((a) => a.id === catalogId);
         if (entry) {
             this.store.openAward(entry);
         }

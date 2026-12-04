@@ -1887,3 +1887,207 @@ html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-cf-dot.is-active {
     background-color: #d99f12;
 }
 
+/* 14. Events Page Light Theme */
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-disc-btn {
+    border-color: rgba(15, 23, 42, 0.14);
+    background-color: #ffffff;
+    color: #1e293b;
+    box-shadow: 0 4px 12px -8px rgba(15, 23, 42, 0.18);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-disc-btn:hover {
+    border-color: #d99f12;
+    color: #0f172a;
+    background-color: #fffdf5;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-disc-btn.is-active {
+    background-color: #0d132b;
+    border-color: #0d132b;
+    color: #ffffff;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-utility-row {
+    border-top-color: rgba(15, 23, 42, 0.09);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-result-count {
+    color: #64748b;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-select,
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-search-input {
+    border-color: rgba(15, 23, 42, 0.14);
+    background-color: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 4px 12px -8px rgba(15, 23, 42, 0.14);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-search-input::placeholder {
+    color: #64748b;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-select-caret,
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-search-icon,
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-search-action {
+    color: #475569;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-search-action:hover {
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-card {
+    border-color: rgba(15, 23, 42, 0.12);
+    background: #ffffff;
+    box-shadow: 0 16px 34px -24px rgba(15, 23, 42, 0.16);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-card:hover {
+    border-color: rgba(217, 159, 18, 0.72);
+    box-shadow: 0 22px 44px -24px rgba(15, 23, 42, 0.22);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-poster-box {
+    border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-meta-line {
+    color: #1d4ed8;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-card-title {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-card-author {
+    color: #475569;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-card-foot {
+    border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-card-date {
+    color: #64748b;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-card-cta {
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-empty-state {
+    border-color: rgba(15, 23, 42, 0.12);
+    background: #f8fafc;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-empty-title {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root #events-page .ms-ev-empty-copy {
+    color: #475569;
+}
+
+/* 15. In-House Page Light Theme */
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-email-link {
+    color: #9a6b0c;
+    text-decoration-color: rgba(154, 107, 12, 0.45);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-email-link:hover {
+    color: #b45309;
+    text-decoration-color: #b45309;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-text-action {
+    color: #334155;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-text-action:hover {
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-card {
+    border-color: rgba(15, 23, 42, 0.09);
+    background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+    box-shadow: 0 16px 34px -26px rgba(15, 23, 42, 0.14);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-card::before {
+    background: linear-gradient(90deg, transparent 0%, #d99f12 50%, transparent 100%);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-card:hover {
+    border-color: rgba(217, 159, 18, 0.65);
+    box-shadow: 0 22px 42px -26px rgba(15, 23, 42, 0.2);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-card.is-featured {
+    border-color: rgba(217, 159, 18, 0.34);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-icon-badge {
+    background-color: #0d132b;
+    border-color: #0d132b;
+    color: #f4c424;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-card-summary,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-step-copy,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-point-item {
+    color: #334155;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-step-list {
+    border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-step-item {
+    border-bottom-color: rgba(15, 23, 42, 0.07);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-step-num {
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-card-foot {
+    border-top-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-module-cta {
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-module-cta:hover {
+    color: #b45309;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-process-section {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-process-title,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-process-step-title {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-process-strip {
+    border-top-color: rgba(15, 23, 42, 0.1);
+    border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+@media (min-width: 768px) {
+    html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-process-col {
+        border-right-color: rgba(15, 23, 42, 0.09);
+    }
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ih-process-step-copy {
+    color: #475569;
+}
+
+
+
+

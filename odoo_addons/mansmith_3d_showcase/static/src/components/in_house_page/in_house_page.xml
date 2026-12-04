@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mansmith_3d_showcase.InHousePage">
+        <div class="ms-conf-page-wrap ms-ih-page-wrap">
+            <!-- SECTION 1: EDITORIAL HEADER & CORE CURRICULUM ARCHITECTURE -->
+            <section id="in-house-page" aria-labelledby="ms-ih-heading" class="ms-conf-hero-section ms-ih-hero-section">
+                <div aria-hidden="true" class="ms-vision-aura"/>
+                <div class="ms-container ms-conf-inner">
+                    <!-- Editorial Breadcrumb Bar -->
+                    <div class="ms-about-topbar">
+                        <nav aria-label="Breadcrumb" class="ms-about-breadcrumb">
+                            <button
+                                type="button"
+                                t-on-click="onBackHome"
+                                class="ms-about-crumb-link"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"/>
+                                </svg>
+                                <span>Home</span>
+                            </button>
+                            <span aria-hidden="true" class="ms-about-crumb-sep">/</span>
+                            <span aria-current="page" class="ms-about-crumb-current">In-House</span>
+                        </nav>
+                        <span class="ms-about-established ms-tabular">Private &amp; Public Organizations · Local &amp; Overseas</span>
+                    </div>
+
+                    <!-- Centered Editorial Header & Overview -->
+                    <header class="ms-conf-editorial-header ms-ih-editorial-header">
+                        <span class="ms-eyebrow" t-esc="intro.eyebrow"/>
+                        <h1 id="ms-ih-heading" class="ms-conf-main-title">In-House Training</h1>
+                        <div aria-hidden="true" class="ms-conf-title-rule"/>
+                        <p class="ms-conf-intro-lead ms-ih-intro-lead">
+                            <t t-esc="intro.leadPrefix"/>
+                            <a t-att-href="mailtoHref" class="ms-ih-email-link" t-esc="intro.email"/>
+                            <t t-esc="intro.leadSuffix"/>
+                        </p>
+
+                        <!-- Single Focused Primary Action + Quiet Syllabus Link -->
+                        <div class="ms-ih-hero-actions">
+                            <button
+                                type="button"
+                                t-on-click="() => this.onInquireInHouse('Custom In-House Training Program')"
+                                class="ms-btn-gold"
+                            >
+                                <span>Request Custom Program</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                    <path d="M5 12h14"/>
+                                    <path d="m12 5 7 7-7 7"/>
+                                </svg>
+                            </button>
+                            <button
+                                type="button"
+                                t-on-click="onOpenStrategyOutline"
+                                class="ms-ih-text-action"
+                            >
+                                <span>Preview Executive Strategy Lab Outline</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M7 17 17 7"/>
+                                    <path d="M7 7h10v10"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </header>
+
+                    <!-- Asymmetric Bento Curriculum Grid -->
+                    <div id="in-house-modules" t-att-class="gridClass">
+                        <t t-foreach="modules" t-as="mod" t-key="mod.id">
+                            <article t-att-class="mod.cardClass">
+                                <div class="ms-conf-card-meta-row">
+                                    <span class="ms-value-num ms-tabular" t-esc="mod.index"/>
+                                    <span aria-hidden="true" class="ms-value-rule"/>
+                                    <span class="ms-conf-card-kicker" t-esc="mod.metaLine"/>
+                                </div>
+
+                                <div class="ms-ih-card-head">
+                                    <div class="ms-ih-icon-badge" aria-hidden="true">
+                                        <!-- Market Intelligence (Crossed Shuffle Arrows) -->
+                                        <svg t-if="mod.iconKey === 'market-intelligence'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M16 3h5v5"/>
+                                            <path d="M4 20 21 3"/>
+                                            <path d="M21 16v5h-5"/>
+                                            <path d="M15 15 21 21"/>
+                                            <path d="M4 4l5 5"/>
+                                        </svg>
+
+                                        <!-- Structured Selling Process (Three-Person Team) -->
+                                        <svg t-elif="mod.iconKey === 'selling-process'" width="25" height="25" viewBox="0 0 24 24" fill="currentColor">
+                                            <circle cx="12" cy="6.5" r="2.6"/>
+                                            <circle cx="6.2" cy="8.2" r="2.1"/>
+                                            <circle cx="17.8" cy="8.2" r="2.1"/>
+                                            <path d="M7.2 17.8c0-2.6 2.15-4.3 4.8-4.3s4.8 1.7 4.8 4.3v1.4H7.2v-1.4Z"/>
+                                            <path d="M2.5 18.2c0-2 1.55-3.4 3.6-3.4.55 0 1.08.1 1.55.28-.85.82-1.35 1.98-1.35 3.32v.8H2.5v-1Z"/>
+                                            <path d="M17.7 18.4c0-1.34-.5-2.5-1.35-3.32.47-.18 1-.28 1.55-.28 2.05 0 3.6 1.4 3.6 3.4v1h-3.8v-.8Z"/>
+                                        </svg>
+
+                                        <!-- Time Management Approaches (Clock Face) -->
+                                        <svg t-elif="mod.iconKey === 'time-management'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="9"/>
+                                            <polyline points="12 7 12 12 15.5 14"/>
+                                        </svg>
+
+                                        <!-- Fallback Strategy Icon -->
+                                        <svg t-else="" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 2 2 7l10 5 10-5-10-5Z"/>
+                                            <path d="m2 17 10 5 10-5"/>
+                                            <path d="m2 12 10 5 10-5"/>
+                                        </svg>
+                                    </div>
+
+                                    <div class="ms-conf-card-titles">
+                                        <h2 class="ms-conf-card-title" t-esc="mod.name"/>
+                                        <p t-if="mod.audience" class="ms-conf-card-audience" t-esc="mod.audience"/>
+                                    </div>
+                                </div>
+
+                                <p t-if="mod.summary" class="ms-ih-card-summary" t-esc="mod.summary"/>
+
+                                <ol t-if="mod.isFeaturedCurriculum" class="ms-ih-step-list">
+                                    <t t-foreach="mod.bullets" t-as="point" t-key="point_index">
+                                        <li class="ms-ih-step-item">
+                                            <span class="ms-ih-step-num ms-tabular" t-esc="formatStepIndex(point_index)"/>
+                                            <span class="ms-ih-step-copy" t-esc="point"/>
+                                        </li>
+                                    </t>
+                                </ol>
+
+                                <ul t-else="" class="ms-ih-point-list">
+                                    <t t-foreach="mod.bullets" t-as="point" t-key="point_index">
+                                        <li class="ms-ih-point-item">
+                                            <span aria-hidden="true" class="ms-diamond"/>
+                                            <span t-esc="point"/>
+                                        </li>
+                                    </t>
+                                </ul>
+
+                                <div class="ms-ih-card-foot">
+                                    <button
+                                        type="button"
+                                        t-on-click="() => this.onInquireModule(mod)"
+                                        class="ms-ih-module-cta"
+                                    >
+                                        <span>Inquire about this module</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path d="M5 12h14"/>
+                                            <path d="m12 5 7 7-7 7"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </article>
+                        </t>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: CLEAN ENGAGEMENT & DELIVERY CADENCE -->
+            <section id="in-house-process" aria-labelledby="ms-ih-process-heading" class="ms-ih-process-section">
+                <div class="ms-container ms-ih-process-inner">
+                    <header class="ms-ih-process-header">
+                        <span class="ms-eyebrow">How Programs Are Customized</span>
+                        <h2 id="ms-ih-process-heading" class="ms-ih-process-title">Tailored to your industry cycle and commercial goals</h2>
+                    </header>
+
+                    <div class="ms-ih-process-strip">
+                        <t t-foreach="engagementSteps" t-as="step" t-key="step.index">
+                            <div class="ms-ih-process-col">
+                                <span class="ms-value-num ms-tabular" t-esc="step.index"/>
+                                <h3 class="ms-ih-process-step-title" t-esc="step.title"/>
+                                <p class="ms-ih-process-step-copy" t-esc="step.detail"/>
+                            </div>
+                        </t>
+                    </div>
+
+                    <div class="ms-conf-closing-note ms-ih-closing-note">
+                        <div aria-hidden="true" class="ms-conf-closing-rule"/>
+                        <p class="ms-conf-closing-text">
+                            Ready to build a private cohort for your sales or leadership team? Write to
+                            <a t-att-href="mailtoHref" class="ms-ih-email-link" t-esc="intro.email"/>
+                            or submit a brief corporate training inquiry.
+                        </p>
+                        <button
+                            type="button"
+                            t-on-click="() => this.onInquireInHouse('Corporate In-House Discovery Consultation')"
+                            class="ms-btn-gold ms-ih-closing-btn"
+                        >
+                            <span>Schedule Discovery Consultation</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <path d="M5 12h14"/>
+                                <path d="m12 5 7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </t>
+</templates>

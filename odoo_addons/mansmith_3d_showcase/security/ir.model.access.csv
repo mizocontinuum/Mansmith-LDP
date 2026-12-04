@@ -19,3 +19,12 @@ access_mansmith_registration_public,mansmith.registration.public,model_mansmith_
 access_mansmith_registration_portal,mansmith.registration.portal,model_mansmith_registration,base.group_portal,0,0,1,0
 access_mansmith_registration_user,mansmith.registration.user,model_mansmith_registration,base.group_user,1,1,1,0
 access_mansmith_registration_designer,mansmith.registration.designer,model_mansmith_registration,website.group_website_designer,1,1,1,1
+access_mansmith_award_public,mansmith.award.public,model_mansmith_award,base.group_public,1,0,0,0
+access_mansmith_award_portal,mansmith.award.portal,model_mansmith_award,base.group_portal,1,0,0,0
+access_mansmith_award_user,mansmith.award.user,model_mansmith_award,base.group_user,1,0,0,0
+access_mansmith_award_designer,mansmith.award.designer,model_mansmith_award,website.group_website_designer,1,1,1,1
+access_mansmith_inhouse_public,mansmith.inhouse.public,model_mansmith_inhouse,base.group_public,1,0,0,0
+access_mansmith_inhouse_portal,mansmith.inhouse.portal,model_mansmith_inhouse,base.group_portal,1,0,0,0
+access_mansmith_inhouse_user,mansmith.inhouse.user,model_mansmith_inhouse,base.group_user,1,0,0,0
+access_mansmith_inhouse_designer,mansmith.inhouse.designer,model_mansmith_inhouse,website.group_website_designer,1,1,1,1
+

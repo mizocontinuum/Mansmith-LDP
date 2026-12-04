@@ -25,12 +25,33 @@ class MansmithShowcaseController(http.Controller):
         )
         programs = env['mansmith.program'].sudo().search_read(
             [('website_published', '=', True)],
-            ['code', 'name', 'subtitle', 'category', 'date_label', 'time_label', 'format_label', 'faculty', 'audience', 'price_php', 'price_note'],
+            [
+                'code', 'name', 'subtitle', 'category', 'discipline',
+                'schedule_status', 'date_label', 'time_label', 'format_label',
+                'venue_label', 'month_label', 'day_label', 'image_url',
+                'poster_crop', 'faculty', 'audience', 'price_php', 'price_note',
+            ],
+        )
+        awards = env['mansmith.award'].sudo().search_read(
+            [('website_published', '=', True)],
+            [
+                'code', 'index_label', 'acronym', 'name', 'track',
+                'cadence', 'crop_class', 'tagline', 'description', 'eligibility',
+            ],
+        )
+        inhouse_modules = env['mansmith.inhouse'].sudo().search_read(
+            [('website_published', '=', True)],
+            [
+                'code', 'index_label', 'name', 'icon_key', 'pillar_tag',
+                'audience', 'delivery_format', 'summary', 'bullet_points',
+            ],
         )
         return request.make_json_response({
             'testimonials': testimonials,
             'publications': publications,
             'programs': programs,
+            'awards': awards,
+            'inhouse': inhouse_modules,
         })
 
     @http.route('/mansmith/api/inquiry', type='jsonrpc', auth='public', website=True)

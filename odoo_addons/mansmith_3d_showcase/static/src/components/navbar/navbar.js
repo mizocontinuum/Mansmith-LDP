@@ -40,8 +40,8 @@ export class MansmithNavbar extends Component {
             { key: "about", label: "About Us", page: "about" },
             { key: "conferences", label: "Conferences", page: "conferences" },
             { key: "awards", label: "Awards", page: "awards" },
-            { key: "public-schedule", label: "Public Schedule", targetId: "practice-events" },
-            { key: "in-house", label: "In House", targetId: "training-group" },
+            { key: "events", label: "Public Schedule", page: "events" },
+            { key: "in-house", label: "In House", page: "in-house" },
             { key: "books", label: "Books", targetId: "publications", featured: true },
             { key: "articles", label: "Articles", targetId: "testimonials" },
             { key: "privacy", label: "Privacy Policy", action: "privacy" },
@@ -83,7 +83,9 @@ export class MansmithNavbar extends Component {
             if (
                 this.store.activePage === "about" ||
                 this.store.activePage === "conferences" ||
-                this.store.activePage === "awards"
+                this.store.activePage === "awards" ||
+                this.store.activePage === "events" ||
+                this.store.activePage === "in-house"
             ) {
                 this.store.activeNav = this.store.activePage;
                 return;
