@@ -638,38 +638,6 @@ html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-metric-label {
     color: #475569;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-outcome-tab {
-    border-color: rgba(15, 23, 42, 0.1);
-    background-color: #ffffff;
-}
-
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-outcome-tab:hover {
-    border-color: rgba(15, 23, 42, 0.24);
-    background-color: #fffdf7;
-}
-
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-outcome-tab.is-selected {
-    border-color: #e4b622;
-    background: linear-gradient(180deg, #fffdf5 0%, #fef9e7 100%);
-    box-shadow: 0 10px 24px -16px rgba(180, 83, 9, 0.22);
-}
-
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-tab-index {
-    color: #64748b;
-}
-
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-outcome-tab.is-selected .ms-tab-index {
-    color: #78350f;
-}
-
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-tab-metric {
-    color: #9a6b0c;
-}
-
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-tab-outcome {
-    color: #0f172a;
-}
-
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-quick-dock {
     border-top-color: rgba(15, 23, 42, 0.08);
     background-color: #ffffff;
@@ -1517,10 +1485,6 @@ html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-method-title {
     color: #0f172a;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-method-note {
-    color: #64748b;
-}
-
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-method-item {
     border-color: rgba(15, 23, 42, 0.11);
     background-color: #f8fafc;
@@ -1616,6 +1580,93 @@ html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-value-card.is-featured
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-value-rule {
     background: linear-gradient(90deg, rgba(180, 83, 9, 0.35) 0%, rgba(15, 23, 42, 0.08) 100%);
 }
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partners,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partners-header {
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partners-title {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partner-card {
+    border-color: rgba(15, 23, 42, 0.1);
+    background: #f8fafc;
+    box-shadow: 0 18px 38px -26px rgba(15, 23, 42, 0.14);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partner-card:hover {
+    border-color: #e4b622;
+    background: linear-gradient(135deg, #fffdf5 0%, #ffffff 100%);
+    box-shadow: 0 22px 42px -24px rgba(15, 23, 42, 0.18);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partner-avatar {
+    border-color: rgba(217, 159, 18, 0.65);
+    box-shadow: 0 12px 24px -14px rgba(15, 23, 42, 0.25);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partner-name {
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partner-role {
+    color: #1e293b;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partner-cta {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-about-partner-cta:hover {
+    color: #9a6b0c;
+}
+
+/* 12. About Us: Speakers Bureau Section */
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speakers-section {
+    background-color: #ffffff;
+    border-bottom-color: rgba(15, 23, 42, 0.08);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speakers-header {
+    border-color: rgba(15, 23, 42, 0.1);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speakers-title {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speakers-sub {
+    color: #475569;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speaker-card {
+    border-color: rgba(15, 23, 42, 0.1);
+    background: #f8fafc;
+    box-shadow: 0 16px 34px -26px rgba(15, 23, 42, 0.14);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speaker-card:hover {
+    border-color: #e4b622;
+    background: linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);
+    box-shadow: 0 20px 38px -24px rgba(15, 23, 42, 0.18);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speaker-avatar {
+    border-color: rgba(217, 159, 18, 0.65);
+    box-shadow: 0 12px 24px -14px rgba(15, 23, 42, 0.25);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speaker-name {
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-speaker-role {
+    color: #1e293b;
+}
+
+
 
 
 

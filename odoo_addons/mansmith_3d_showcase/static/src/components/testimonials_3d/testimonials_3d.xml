@@ -104,27 +104,6 @@
                         </t>
                     </div>
                 </div>
-
-                <!-- 4-Column Outcome Selector Bar -->
-                <div role="tablist" aria-label="Select leadership testimonial" class="ms-outcome-tabs">
-                    <t t-foreach="testimonials" t-as="item" t-key="item.id">
-                        <button
-                            type="button"
-                            role="tab"
-                            t-att-aria-selected="item_index === state.activeIndex ? 'true' : 'false'"
-                            t-on-click="() => this.onSelectCard(item_index)"
-                            t-att-class="item_index === state.activeIndex ? 'ms-outcome-tab is-selected' : 'ms-outcome-tab'"
-                        >
-                            <span class="ms-tab-head">
-                                <span class="ms-tab-index ms-tabular">
-                                    <t t-esc="item.index"/> · <t t-esc="item.author"/>
-                                </span>
-                                <span class="ms-tab-metric ms-tabular" t-esc="item.metricValue"/>
-                            </span>
-                            <span class="ms-tab-outcome" t-esc="item.outcome"/>
-                        </button>
-                    </t>
-                </div>
             </div>
 
             <!-- 5-Pathway Quick-Explore Dock -->

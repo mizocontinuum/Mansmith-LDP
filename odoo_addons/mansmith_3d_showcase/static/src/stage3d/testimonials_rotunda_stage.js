@@ -1,26 +1,12 @@
 /** @odoo-module **/
 
+import { detectSoftwareWebGL } from "./webgl_utils";
+
 const CAMERA_PRESETS = {
     theater: { pos: [0, 1.45, 11.4], lookY: -0.25, fov: 36 },
     elevated: { pos: [0, 4.15, 12.2], lookY: -0.95, fov: 38 },
     wide: { pos: [0, 2.05, 14.4], lookY: -0.45, fov: 40 },
 };
-
-function detectSoftwareWebGL() {
-    try {
-        const probe = document.createElement("canvas");
-        const gl = probe.getContext("webgl2");
-        if (!gl) return true;
-        const dbg = gl.getExtension("WEBGL_debug_renderer_info");
-        const rendererStr = dbg
-            ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL))
-            : String(gl.getParameter(gl.RENDERER));
-        gl.getExtension("WEBGL_lose_context")?.loseContext();
-        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(rendererStr);
-    } catch {
-        return true;
-    }
-}
 
 function createStageGlowTexture(THREE, innerAlpha) {
     const size = 256;

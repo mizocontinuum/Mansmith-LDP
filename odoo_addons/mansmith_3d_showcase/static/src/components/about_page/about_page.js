@@ -107,6 +107,75 @@ const CORE_VALUES = [
     },
 ];
 
+const MANAGING_PARTNERS = [
+    {
+        index: "01",
+        name: "Josiah Go",
+        role: "Chairman and Chief Innovation Strategist",
+        cropClass: "ms-about-partner-img is-josiah",
+        inquiryTopic: "Executive Advisory with Josiah Go",
+    },
+    {
+        index: "02",
+        name: "Chiqui Escareal-Go",
+        role: "CEO and Chief Behavioral Strategist",
+        cropClass: "ms-about-partner-img is-chiqui",
+        inquiryTopic: "Executive Advisory with Chiqui Escareal-Go",
+    },
+];
+
+const SPEAKERS_BUREAU = [
+    {
+        index: "01",
+        name: "Quennie Cua",
+        role: "Chief Marketing Strategist",
+        rowClass: "is-top-row",
+        cropClass: "ms-speaker-img is-r1-c1",
+    },
+    {
+        index: "02",
+        name: "Ronnie Traballo",
+        role: "Chief Sales Strategist",
+        rowClass: "is-top-row",
+        cropClass: "ms-speaker-img is-r1-c2",
+    },
+    {
+        index: "03",
+        name: "Gary De Ocampo",
+        role: "Chief Insight Strategist",
+        rowClass: "is-top-row",
+        cropClass: "ms-speaker-img is-r1-c3",
+    },
+    {
+        index: "04",
+        name: "Malu Dy Buncio",
+        role: "Chief Business Development Strategist",
+        rowClass: "is-top-row",
+        cropClass: "ms-speaker-img is-r1-c4",
+    },
+    {
+        index: "05",
+        name: "Donald Patrick Lim",
+        role: "Chief Digital Marketing Strategist",
+        rowClass: "is-bottom-row",
+        cropClass: "ms-speaker-img is-r2-c1",
+    },
+    {
+        index: "06",
+        name: "Albet Buddahim",
+        role: "Chief Marketing Capability Strategist",
+        rowClass: "is-bottom-row",
+        cropClass: "ms-speaker-img is-r2-c2",
+    },
+    {
+        index: "07",
+        name: "Ramon Barredo",
+        role: "Chief Alliance Strategist",
+        rowClass: "is-bottom-row is-last",
+        cropClass: "ms-speaker-img is-r2-c3",
+    },
+];
+
 export class AboutPage extends Component {
     static template = "mansmith_3d_showcase.AboutPage";
     static props = {};
@@ -118,7 +187,11 @@ export class AboutPage extends Component {
         this.programPathways = PROGRAM_PATHWAYS;
         this.visionMissionPillars = VISION_MISSION_PILLARS;
         this.coreValues = CORE_VALUES;
+        this.partners = MANAGING_PARTNERS;
+        this.speakers = SPEAKERS_BUREAU;
         this.photoUrl = "/assets/aistudio/image_b23486b7.png";
+        this.partnersPhotoUrl = "/assets/aistudio/image_d40672f5.png";
+        this.speakersPhotoUrl = "/assets/aistudio/image_6cef5fdb.png";
 
         this.state = useState({
             learnMoreOpen: false,

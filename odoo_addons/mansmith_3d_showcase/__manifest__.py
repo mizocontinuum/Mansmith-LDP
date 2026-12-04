@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Mansmith Executive 3D Showcase',
-    'version': '19.0.2.0.0',
+    'version': '2.0.0',
     'category': 'Website/Theme',
-    'summary': 'Complete Odoo 19 Website & OWL 2 showcase for Mansmith and Fielders featuring 3D Three.js architectural stages, programs, inquiries, and delegate registrations.',
+    'summary': 'Complete Odoo Website & OWL 2 showcase for Mansmith and Fielders featuring 3D Three.js architectural stages, programs, inquiries, and delegate registrations.',
     'description': """
-Mansmith Executive 3D Showcase for Odoo v19
-===========================================
-Pure Odoo 19 module combining Python ORM models, JSON-RPC controllers, backend list/form views,
+Mansmith Executive 3D Showcase for Odoo
+=======================================
+Pure Odoo module combining Python ORM models, JSON-RPC controllers, backend list/form views,
 QWeb Website Builder snippets, OWL 2 public_components, reactive store service, Three.js WebGL stages,
 and modular SCSS styling:
 - Featured Executive Events & Calendar Invite (.ics) export
@@ -47,6 +47,7 @@ and modular SCSS styling:
             'mansmith_3d_showcase/static/lib/three/three-studio-vendor.js',
             'mansmith_3d_showcase/static/src/data/mansmith_catalog.js',
             'mansmith_3d_showcase/static/src/services/mansmith_store_service.js',
+            'mansmith_3d_showcase/static/src/stage3d/webgl_utils.js',
             'mansmith_3d_showcase/static/src/stage3d/courses_prism_stage.js',
             'mansmith_3d_showcase/static/src/stage3d/testimonials_rotunda_stage.js',
             'mansmith_3d_showcase/static/src/components/navbar/navbar.xml',

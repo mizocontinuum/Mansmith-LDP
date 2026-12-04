@@ -33,7 +33,7 @@ class MansmithShowcaseController(http.Controller):
             'programs': programs,
         })
 
-    @http.route('/mansmith/api/inquiry', type='jsonrpc', auth='public', website=True)
+    @http.route('/mansmith/api/inquiry', type='json', auth='public', website=True)
     def submit_inquiry(self, name='', organization='', email='', phone='', topic='', message='', **kwargs):
         clean_name = (name or '').strip()
         clean_email = (email or '').strip()
@@ -57,7 +57,7 @@ class MansmithShowcaseController(http.Controller):
         })
         return {'ok': True, 'id': record.id}
 
-    @http.route('/mansmith/api/reservation', type='jsonrpc', auth='public', website=True)
+    @http.route('/mansmith/api/reservation', type='json', auth='public', website=True)
     def submit_reservation(self, delegate_email='', items=None, **kwargs):
         clean_email = (delegate_email or '').strip()
         if not EMAIL_RE.match(clean_email):

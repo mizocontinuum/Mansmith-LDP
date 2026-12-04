@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <!-- Programs Views (Odoo 19 <list> & <form>) -->
+    <!-- Programs Views (Odoo <list> & <form>) -->
     <record id="view_mansmith_program_list" model="ir.ui.view">
         <field name="name">mansmith.program.list</field>
         <field name="model">mansmith.program</field>

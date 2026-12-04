@@ -1,7 +1,7 @@
 {
-  "name": "mansmith-odoo19-showcase",
+  "name": "mansmith-odoo-showcase",
   "private": true,
-  "version": "19.0.2.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",

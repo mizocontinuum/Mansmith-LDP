@@ -137,7 +137,6 @@
                         <div class="ms-about-methodology">
                             <div class="ms-about-method-head">
                                 <h2 class="ms-about-method-title">Training Program Methodology Design</h2>
-                                <span class="ms-about-method-note">(list may vary depending on program)</span>
                             </div>
 
                             <ul class="ms-about-method-grid">
@@ -209,6 +208,100 @@
                                 </t>
                             </ol>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Leadership & Faculty Section: Partners + Speakers Bureau -->
+            <section id="about-speakers" aria-labelledby="ms-speakers-heading" class="ms-speakers-section">
+                <div class="ms-container ms-speakers-inner">
+                    <!-- Managing Partners -->
+                    <div id="about-partners" class="ms-about-partners">
+                        <div class="ms-about-partners-header">
+                            <div>
+                                <span class="ms-eyebrow">Executive Leadership</span>
+                                <h2 class="ms-about-partners-title">Partners</h2>
+                            </div>
+                            <span class="ms-values-meta ms-tabular">Principal Strategists</span>
+                        </div>
+
+                        <div class="ms-about-partners-grid">
+                            <t t-foreach="partners" t-as="partner" t-key="partner.index">
+                                <article class="ms-about-partner-card">
+                                    <div class="ms-about-partner-avatar">
+                                        <img
+                                            t-att-src="partnersPhotoUrl"
+                                            t-att-alt="partner.name + ' — ' + partner.role"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            t-att-class="partner.cropClass"
+                                        />
+                                    </div>
+                                    <div class="ms-about-partner-body">
+                                        <div class="ms-about-partner-meta">
+                                            <span class="ms-value-num ms-tabular" t-esc="partner.index"/>
+                                            <span aria-hidden="true" class="ms-value-rule"/>
+                                        </div>
+                                        <h3 class="ms-about-partner-name" t-esc="partner.name"/>
+                                        <p class="ms-about-partner-role" t-esc="partner.role"/>
+                                        <button
+                                            type="button"
+                                            t-on-click="() => this.onContactDesk(partner.inquiryTopic)"
+                                            class="ms-about-partner-cta"
+                                        >
+                                            <span>Inquire for Advisory</span>
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M5 12h14"/>
+                                                <path d="m12 5 7 7-7 7"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </article>
+                            </t>
+                        </div>
+                    </div>
+
+                    <div class="ms-speakers-header">
+                        <div class="ms-speakers-head-copy">
+                            <span class="ms-eyebrow">Practitioner Faculty</span>
+                            <h2 id="ms-speakers-heading" class="ms-speakers-title">Speakers Bureau</h2>
+                            <p class="ms-speakers-sub">
+                                Facilitators-practitioners leading marketing, sales, insight, digital,
+                                business development, and strategic alliance capabilities.
+                            </p>
+                        </div>
+
+                        <div class="ms-speakers-head-meta">
+                            <span class="ms-values-meta ms-tabular">7 Chief Strategists</span>
+                        </div>
+                    </div>
+
+                    <div class="ms-speakers-grid">
+                        <t t-foreach="speakers" t-as="speaker" t-key="speaker.index">
+                            <article t-att-class="'ms-speaker-card ' + speaker.rowClass">
+                                <div class="ms-speaker-card-head">
+                                    <span class="ms-value-num ms-tabular" t-esc="speaker.index"/>
+                                    <span aria-hidden="true" class="ms-value-rule"/>
+                                </div>
+
+                                <div class="ms-speaker-body">
+                                    <div class="ms-speaker-avatar">
+                                        <img
+                                            t-att-src="speakersPhotoUrl"
+                                            t-att-alt="speaker.name + ' — ' + speaker.role"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            t-att-class="speaker.cropClass"
+                                        />
+                                    </div>
+
+                                    <div class="ms-speaker-copy">
+                                        <h3 class="ms-speaker-name" t-esc="speaker.name"/>
+                                        <p class="ms-speaker-role" t-esc="speaker.role"/>
+                                    </div>
+                                </div>
+                            </article>
+                        </t>
                     </div>
                 </div>
             </section>

@@ -1548,7 +1548,6 @@
     gap: 0.65rem;
 }
 
-.o_mansmith_showcase_root .ms-outcome-tab:focus-visible,
 .o_mansmith_showcase_root .ms-dock-link:focus-visible {
     outline: 2px solid #f4c424;
     outline-offset: 2px;
@@ -1790,101 +1789,6 @@
     color: #cbd5e1;
 }
 
-.o_mansmith_showcase_root .ms-outcome-tabs {
-    margin-top: 1.85rem;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem;
-}
-
-@media (min-width: 992px) {
-    .o_mansmith_showcase_root .ms-outcome-tabs {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 0.75rem;
-    }
-}
-
-.o_mansmith_showcase_root .ms-outcome-tab {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 0.9rem 1.05rem;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    background-color: #0b1024;
-    text-align: left;
-    cursor: pointer;
-    transition:
-        border-color 0.16s ease,
-        background-color 0.16s ease,
-        box-shadow 0.16s ease,
-        transform 0.16s ease;
-}
-
-.o_mansmith_showcase_root .ms-outcome-tab:hover {
-    border-color: rgba(255, 255, 255, 0.24);
-    background-color: #101733;
-    transform: translateY(-1px);
-}
-
-.o_mansmith_showcase_root .ms-outcome-tab.is-selected {
-    border-color: rgba(244, 196, 36, 0.68);
-    background: linear-gradient(180deg, #172047 0%, #111837 100%);
-    box-shadow: 0 10px 24px -16px rgba(244, 196, 36, 0.45);
-}
-
-.o_mansmith_showcase_root .ms-outcome-tab::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #b8871d, #f4c424);
-    opacity: 0;
-    transition: opacity 0.16s ease;
-}
-
-.o_mansmith_showcase_root .ms-outcome-tab.is-selected::before {
-    opacity: 1;
-}
-
-.o_mansmith_showcase_root .ms-tab-head {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-}
-
-.o_mansmith_showcase_root .ms-tab-index {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #94a3b8;
-}
-
-.o_mansmith_showcase_root .ms-outcome-tab.is-selected .ms-tab-index {
-    color: #fbf0c4;
-}
-
-.o_mansmith_showcase_root .ms-tab-metric {
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #f4c424;
-}
-
-.o_mansmith_showcase_root .ms-tab-outcome {
-    margin-top: 0.5rem;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: #f1f5f9;
-}
-
 .o_mansmith_showcase_root .ms-quick-dock {
     position: relative;
     z-index: 10;
@@ -1964,7 +1868,6 @@
 
 @media (prefers-reduced-motion: reduce) {
     .o_mansmith_showcase_root .ms-carousel-card-slot,
-    .o_mansmith_showcase_root .ms-outcome-tab,
     .o_mansmith_showcase_root .ms-dock-link {
         transition: none;
     }
@@ -4599,12 +4502,6 @@
     color: #ffffff;
 }
 
-.o_mansmith_showcase_root .ms-about-method-note {
-    font-size: 0.8125rem;
-    font-weight: 500;
-    color: #94a3b8;
-}
-
 .o_mansmith_showcase_root .ms-about-method-grid {
     list-style: none;
     margin: 1.15rem 0 0;
@@ -4937,10 +4834,435 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .o_mansmith_showcase_root .ms-value-card {
+    .o_mansmith_showcase_root .ms-value-card,
+    .o_mansmith_showcase_root .ms-about-partner-card,
+    .o_mansmith_showcase_root .ms-about-partner-avatar,
+    .o_mansmith_showcase_root .ms-about-partner-cta svg {
         transition: none;
     }
 }
+
+/* Partners Showcase (Top of Leadership & Faculty Section) */
+.o_mansmith_showcase_root .ms-about-partners {
+    margin-bottom: 3.5rem;
+    padding-bottom: 3.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.o_mansmith_showcase_root .ms-about-partners-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.o_mansmith_showcase_root .ms-about-partners-title {
+    margin: 0.45rem 0 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-about-partners-grid {
+    margin-top: 1.35rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root .ms-about-partners-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-about-partner-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem;
+    padding: 1.5rem 1.45rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, #0f1633 0%, #0b1024 100%);
+    box-shadow:
+        0 20px 44px -26px rgba(0, 0, 0, 0.82),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition:
+        border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 520px) {
+    .o_mansmith_showcase_root .ms-about-partner-card {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        gap: 1.5rem;
+        padding: 1.6rem 1.75rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-about-partner-card:hover {
+    border-color: rgba(244, 196, 36, 0.48);
+    transform: translateY(-2px);
+    box-shadow:
+        0 24px 48px -24px rgba(0, 0, 0, 0.88),
+        0 0 0 1px rgba(244, 196, 36, 0.14);
+}
+
+.o_mansmith_showcase_root .ms-about-partner-avatar {
+    position: relative;
+    flex-shrink: 0;
+    width: 118px;
+    height: 118px;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 2px solid rgba(244, 196, 36, 0.58);
+    background-color: #eab308;
+    box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.75);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
+}
+
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-about-partner-avatar {
+        width: 128px;
+        height: 128px;
+    }
+}
+
+.o_mansmith_showcase_root .ms-about-partner-card:hover .ms-about-partner-avatar {
+    transform: scale(1.03);
+    border-color: #f4c424;
+}
+
+/* Exact circular portrait crops from /assets/aistudio/image_d40672f5.png (1768x1084) */
+.o_mansmith_showcase_root .ms-about-partner-img {
+    position: absolute;
+    width: 407.3733%;
+    height: 249.7696%;
+    max-width: none !important;
+    max-height: none !important;
+    display: block;
+    user-select: none;
+}
+
+.o_mansmith_showcase_root .ms-about-partner-img.is-josiah {
+    left: -70.3917%;
+    top: -81.4516%;
+}
+
+.o_mansmith_showcase_root .ms-about-partner-img.is-chiqui {
+    left: -236.2903%;
+    top: -81.4516%;
+}
+
+.o_mansmith_showcase_root .ms-about-partner-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.o_mansmith_showcase_root .ms-about-partner-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+}
+
+.o_mansmith_showcase_root .ms-about-partner-name {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-about-partner-role {
+    margin: 0.35rem 0 0;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #e2e8f0;
+}
+
+.o_mansmith_showcase_root .ms-about-partner-cta {
+    margin-top: 0.95rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fbf0c4;
+    cursor: pointer;
+    transition: color 0.16s ease;
+}
+
+.o_mansmith_showcase_root .ms-about-partner-cta svg {
+    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.o_mansmith_showcase_root .ms-about-partner-cta:hover {
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-about-partner-cta:hover svg {
+    transform: translateX(3px);
+}
+
+.o_mansmith_showcase_root .ms-about-partner-cta:focus-visible {
+    outline: 2px solid #f4c424;
+    outline-offset: 4px;
+    border-radius: 0.25rem;
+}
+
+/* ============================================================================
+ * 12. ABOUT US: SPEAKERS BUREAU SECTION
+ * ========================================================================= */
+.o_mansmith_showcase_root .ms-speakers-section {
+    position: relative;
+    background-color: #080d24;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 4rem 0 4.75rem;
+}
+
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-speakers-section {
+        padding: 4.5rem 0 5.5rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-speakers-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 900px) {
+    .o_mansmith_showcase_root .ms-speakers-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+}
+
+.o_mansmith_showcase_root .ms-speakers-head-copy {
+    max-width: 42rem;
+}
+
+.o_mansmith_showcase_root .ms-speakers-title {
+    margin: 0.45rem 0 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.14;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-speakers-sub {
+    margin: 0.65rem 0 0;
+    font-size: 0.96875rem;
+    line-height: 1.62;
+    color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root .ms-speakers-head-meta {
+    display: flex;
+    align-items: center;
+}
+
+.o_mansmith_showcase_root .ms-speakers-grid {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+    .o_mansmith_showcase_root .ms-speakers-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .o_mansmith_showcase_root .ms-speaker-card.is-last {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-speakers-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 1.25rem;
+    }
+
+    .o_mansmith_showcase_root .ms-speaker-card.is-top-row {
+        grid-column: span 3;
+    }
+
+    .o_mansmith_showcase_root .ms-speaker-card.is-bottom-row {
+        grid-column: span 4;
+    }
+}
+
+.o_mansmith_showcase_root .ms-speaker-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 1.35rem 1.35rem 1.75rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(180deg, #0f1633 0%, #0b1024 100%);
+    box-shadow:
+        0 18px 40px -26px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition:
+        border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.o_mansmith_showcase_root .ms-speaker-card:hover {
+    border-color: rgba(244, 196, 36, 0.5);
+    transform: translateY(-2px);
+    box-shadow:
+        0 24px 46px -24px rgba(0, 0, 0, 0.88),
+        0 0 0 1px rgba(244, 196, 36, 0.14);
+}
+
+.o_mansmith_showcase_root .ms-speaker-card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.o_mansmith_showcase_root .ms-speaker-body {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.1rem;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+    .o_mansmith_showcase_root .ms-speaker-card.is-last .ms-speaker-body {
+        flex-direction: row;
+        text-align: left;
+        gap: 1.5rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-speaker-avatar {
+    position: relative;
+    flex-shrink: 0;
+    width: 118px;
+    height: 118px;
+    border-radius: 9999px;
+    overflow: hidden;
+    border: 2px solid rgba(244, 196, 36, 0.58);
+    background-color: #eab308;
+    box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.75);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
+}
+
+.o_mansmith_showcase_root .ms-speaker-card:hover .ms-speaker-avatar {
+    transform: scale(1.04);
+    border-color: #f4c424;
+}
+
+/* Exact circular portrait crops from /assets/aistudio/image_6cef5fdb.png (1370x1062) */
+.o_mansmith_showcase_root .ms-speaker-img {
+    position: absolute;
+    width: 640.1869%;
+    height: 496.2617%;
+    max-width: none !important;
+    max-height: none !important;
+    display: block;
+    user-select: none;
+}
+
+.o_mansmith_showcase_root .ms-speaker-img.is-r1-c1 {
+    left: -45.3271%;
+    top: -106.0748%;
+}
+
+.o_mansmith_showcase_root .ms-speaker-img.is-r1-c2 {
+    left: -196.2617%;
+    top: -106.0748%;
+}
+
+.o_mansmith_showcase_root .ms-speaker-img.is-r1-c3 {
+    left: -346.7290%;
+    top: -106.0748%;
+}
+
+.o_mansmith_showcase_root .ms-speaker-img.is-r1-c4 {
+    left: -497.6636%;
+    top: -106.0748%;
+}
+
+.o_mansmith_showcase_root .ms-speaker-img.is-r2-c1 {
+    left: -45.3271%;
+    top: -292.9907%;
+}
+
+.o_mansmith_showcase_root .ms-speaker-img.is-r2-c2 {
+    left: -196.2617%;
+    top: -292.9907%;
+}
+
+.o_mansmith_showcase_root .ms-speaker-img.is-r2-c3 {
+    left: -346.7290%;
+    top: -292.9907%;
+}
+
+.o_mansmith_showcase_root .ms-speaker-copy {
+    min-width: 0;
+}
+
+.o_mansmith_showcase_root .ms-speaker-name {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-speaker-role {
+    margin: 0.35rem 0 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: #e2e8f0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_mansmith_showcase_root .ms-speaker-card,
+    .o_mansmith_showcase_root .ms-speaker-avatar {
+        transition: none;
+    }
+}
+
+
 
 
 

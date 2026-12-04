@@ -1,5 +1,7 @@
 /** @odoo-module **/
 
+import { detectSoftwareWebGL } from "./webgl_utils";
+
 const PRISM_SPECS = [
     { id: "t1-1", vertices: [[160, 260], [203, 195], [246, 260]], kind: "gold", tier: 1, depth: 0.72, baseZ: 0.24, phase: 0.0, speed: 1.05 },
     { id: "t1-2", vertices: [[203, 195], [289, 195], [246, 260]], kind: "obsidian", tier: 1, depth: 0.48, baseZ: -0.05, phase: 0.7, speed: 0.92, edgeHighlight: true },
@@ -16,22 +18,6 @@ const PRISM_SPECS = [
     { id: "t3-2", vertices: [[375, 65], [420, 65], [418, 130]], kind: "obsidian", tier: 3, depth: 0.62, baseZ: 0.12, phase: 2.7, speed: 0.98, edgeHighlight: true },
     { id: "t3-3", vertices: [[375, 65], [420, 0], [420, 65]], kind: "obsidian", tier: 3, depth: 0.74, baseZ: 0.2, phase: 3.3, speed: 1.06, edgeHighlight: true },
 ];
-
-function detectSoftwareWebGL() {
-    try {
-        const probe = document.createElement("canvas");
-        const gl = probe.getContext("webgl2");
-        if (!gl) return true;
-        const dbg = gl.getExtension("WEBGL_debug_renderer_info");
-        const rendererStr = dbg
-            ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL))
-            : String(gl.getParameter(gl.RENDERER));
-        gl.getExtension("WEBGL_lose_context")?.loseContext();
-        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(rendererStr);
-    } catch {
-        return true;
-    }
-}
 
 export function mountCoursesPrismStage(container, options = {}) {
     const vendor = globalThis.MansmithThreeVendor;

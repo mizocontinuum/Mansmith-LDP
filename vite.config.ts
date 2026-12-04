@@ -4,7 +4,7 @@ import {defineConfig} from 'vite';
 
 const ADDON_STATIC_DIR = path.resolve(
   __dirname,
-  'odoo19_addons/mansmith_3d_showcase/static',
+  'odoo_addons/mansmith_3d_showcase/static',
 );
 
 const MIME_TYPES: Record<string, string> = {
@@ -22,7 +22,7 @@ export default defineConfig(() => {
   return {
     plugins: [
       {
-        name: 'odoo19-mansmith-static-bridge',
+        name: 'odoo-mansmith-static-bridge',
         configureServer(server) {
           server.middlewares.use('/mansmith_3d_showcase/static', (req, res, next) => {
             const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
