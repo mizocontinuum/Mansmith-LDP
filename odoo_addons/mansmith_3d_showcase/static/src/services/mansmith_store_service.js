@@ -8,6 +8,7 @@ import {
     IN_HOUSE_MODULES,
     SEMINAR_PROGRAMS,
 } from "../data/mansmith_catalog";
+import { smoothScrollToElement, smoothScrollToY } from "./motion_utils";
 
 let toastTimerId = null;
 
@@ -26,6 +27,9 @@ const SECTION_TO_NAV = {
 function loadInitialPage() {
     try {
         const hash = (window.location.hash || "").toLowerCase();
+        if (hash === "#home" || hash === "#top") {
+            return "home";
+        }
         if (hash === "#about-us" || hash === "#about") {
             return "about";
         }
@@ -35,7 +39,12 @@ function loadInitialPage() {
         if (hash === "#awards-page" || hash === "#awards") {
             return "awards";
         }
-        if (hash === "#events-page" || hash === "#events" || hash === "#public-schedule") {
+        if (
+            hash === "#events-page" ||
+            hash === "#events" ||
+            hash === "#public-schedule" ||
+            hash === "#public-seminars"
+        ) {
             return "events";
         }
         if (hash === "#in-house-page" || hash === "#in-house" || hash === "#inhouse") {
@@ -266,7 +275,7 @@ function createMansmithStore() {
             store.activeDivision = division;
         },
 
-        openPage(page, sectionId = null) {
+        openPage(page, sectionId = null, hashOverride = null) {
             const nextPage =
                 page === "about"
                     ? "about"
@@ -294,7 +303,7 @@ function createMansmithStore() {
                 nextPage === "privacy"
             ) {
                 store.activeNav = nextPage;
-                const nextHash =
+                const defaultHash =
                     nextPage === "about"
                         ? "#about-us"
                         : nextPage === "conferences"
@@ -302,24 +311,27 @@ function createMansmithStore() {
                           : nextPage === "awards"
                             ? "#awards"
                             : nextPage === "events"
-                              ? "#events"
+                              ? "#public-schedule"
                               : nextPage === "in-house"
                                 ? "#in-house"
                                 : nextPage === "books"
                                   ? "#books"
                                   : "#privacy-policy";
+                const nextHash = hashOverride || defaultHash;
                 try {
                     window.history?.replaceState?.(null, "", nextHash);
                 } catch {
                     // Ignore history restrictions
                 }
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                smoothScrollToY(0, 560);
                 return;
             }
 
             store.activeNav = SECTION_TO_NAV[sectionId] || "home";
             try {
-                const nextHash = sectionId && sectionId !== "top" ? `#${sectionId}` : "#top";
+                const nextHash =
+                    hashOverride ||
+                    (sectionId && sectionId !== "top" ? `#${sectionId}` : "#home");
                 window.history?.replaceState?.(null, "", nextHash);
             } catch {
                 // Ignore history restrictions
@@ -327,12 +339,12 @@ function createMansmithStore() {
 
             window.setTimeout(() => {
                 if (!sectionId || sectionId === "top") {
-                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    smoothScrollToY(0, 560);
                     return;
                 }
                 const el = document.getElementById(sectionId);
                 if (el) {
-                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+                    smoothScrollToElement(el, 74, 620);
                 }
             }, 45);
         },
@@ -350,12 +362,12 @@ function createMansmithStore() {
                 return;
             }
             if (!sectionId || sectionId === "top") {
-                window.scrollTo({ top: 0, behavior: "smooth" });
+                smoothScrollToY(0, 560);
                 return;
             }
             const el = document.getElementById(sectionId);
             if (el) {
-                el.scrollIntoView({ behavior: "smooth", block: "start" });
+                smoothScrollToElement(el, 74, 620);
             }
         },
 

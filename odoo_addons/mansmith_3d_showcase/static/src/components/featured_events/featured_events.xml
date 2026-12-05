@@ -95,7 +95,11 @@
                 <article
                     aria-roledescription="slide"
                     t-att-aria-label="activeEvent.title"
-                    class="ms-featured-stage"
+                    t-att-class="stageSlideClass"
+                    t-on-pointerdown="onStagePointerDown"
+                    t-on-pointermove="onStagePointerMove"
+                    t-on-pointerup="onStagePointerUp"
+                    t-on-pointercancel="onStagePointerCancel"
                 >
                     <figure
                         t-att-class="mediaFigureClass"
@@ -103,7 +107,7 @@
                         t-on-dragleave="onBannerDragLeave"
                         t-on-drop="onBannerDrop"
                     >
-                        <div class="ms-featured-visual">
+                        <div class="ms-featured-visual" t-att-style="stageVisualStyle">
                             <img
                                 t-if="!hasImageError &amp;&amp; isBannerFitMode"
                                 t-key="activeBannerKey + ':bg'"
@@ -166,7 +170,7 @@
                     </figure>
 
                     <div class="ms-featured-details">
-                        <div class="ms-featured-brief">
+                        <div t-key="activeBannerKey + ':brief'" class="ms-featured-brief">
                             <p class="ms-eyebrow ms-tabular">
                                 <t t-esc="activeEvent.eyebrow"/> · <t t-esc="timingLabel"/>
                             </p>
@@ -269,7 +273,7 @@
                 </article>
 
                 <!-- Slide Selector Dock -->
-                <div role="tablist" aria-label="Featured event selector" class="ms-featured-dock">
+                <div t-ref="dock" role="tablist" aria-label="Featured event selector" class="ms-featured-dock">
                     <t t-foreach="events" t-as="ev" t-key="ev.id">
                         <button
                             type="button"

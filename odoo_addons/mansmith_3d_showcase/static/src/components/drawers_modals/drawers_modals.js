@@ -11,6 +11,7 @@ import {
     TRAINING_GROUP_DIVISIONS,
 } from "../../data/mansmith_catalog";
 import { mansmithStore } from "../../services/mansmith_store_service";
+import { smoothScrollToY } from "../../services/motion_utils";
 
 export class DrawersAndModals extends Component {
     static template = "mansmith_3d_showcase.DrawersAndModals";
@@ -27,6 +28,10 @@ export class DrawersAndModals extends Component {
             checkoutError: "",
             nameInput: this.store.memberName || "",
             emailInput: this.store.memberEmail || "",
+            passwordInput: "",
+            showPassword: false,
+            authMode: "signin", // "signin" | "signup" | "reset" | "passkey"
+            resetSent: false,
             accountError: "",
             searchQuery: "",
         });
@@ -41,6 +46,10 @@ export class DrawersAndModals extends Component {
                 this.store.searchOpen = !this.store.searchOpen;
             } else if (e.key === "Escape") {
                 this.state.orderPlaced = false;
+                this.state.accountError = "";
+                this.state.resetSent = false;
+                this.state.showPassword = false;
+                this.state.authMode = "signin";
                 this.store.closeAllModals();
             }
         };
@@ -138,7 +147,7 @@ export class DrawersAndModals extends Component {
     }
 
     onScrollTop() {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        smoothScrollToY(0, 620);
     }
 
     onOpenBagFromToast() {
@@ -185,26 +194,132 @@ export class DrawersAndModals extends Component {
         }
     }
 
+    get accountModalEyebrow() {
+        if (this.store.isSignedIn) return "Executive Member";
+        if (this.state.authMode === "signup") return "Mansmith Delegate Portal";
+        if (this.state.authMode === "reset") return "Account Recovery";
+        if (this.state.authMode === "passkey") return "Passwordless Sign In";
+        return "Mansmith Delegate Portal";
+    }
+
+    get accountModalTitle() {
+        if (this.store.isSignedIn) return "Executive Member Profile";
+        if (this.state.authMode === "signup") return "Create your account";
+        if (this.state.authMode === "reset") return "Reset your password";
+        if (this.state.authMode === "passkey") return "Sign in with a Passkey";
+        return "Sign in to Mansmith";
+    }
+
+    get memberInitials() {
+        const raw = (this.store.memberName || this.store.memberEmail || "M").trim();
+        const parts = raw.split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) {
+            return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+        }
+        return raw.slice(0, 2).toUpperCase();
+    }
+
+    _deriveDisplayName(email) {
+        const local = (email || "").split("@")[0] || "Member";
+        return local
+            .split(/[._-]+/)
+            .filter(Boolean)
+            .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+            .join(" ") || "Executive Member";
+    }
+
     onCloseAccount() {
+        this.state.accountError = "";
+        this.state.resetSent = false;
+        this.state.showPassword = false;
+        this.state.authMode = "signin";
         this.store.accountOpen = false;
     }
 
+    onTogglePasswordVisibility() {
+        this.state.showPassword = !this.state.showPassword;
+    }
+
+    onSetAuthMode(mode) {
+        this.state.authMode = mode;
+        this.state.accountError = "";
+        this.state.resetSent = false;
+        this.state.showPassword = false;
+    }
+
     onSubmitAccount() {
-        if (!this.state.nameInput.trim()) {
-            this.state.accountError = "Please enter your name.";
+        const email = this.state.emailInput.trim();
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (this.state.authMode === "reset") {
+            if (!emailValid) {
+                this.state.accountError = "Please enter a valid email address.";
+                return;
+            }
+            this.state.accountError = "";
+            this.state.resetSent = true;
             return;
         }
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.state.emailInput.trim())) {
+
+        if (this.state.authMode === "passkey") {
+            if (!emailValid) {
+                this.state.accountError = "Enter your account email to continue with a passkey.";
+                return;
+            }
+            this.state.accountError = "";
+            const displayName = this.state.nameInput.trim() || this._deriveDisplayName(email);
+            this.store.signIn(displayName, email);
+            this.state.passwordInput = "";
+            this.state.authMode = "signin";
+            this.store.accountOpen = false;
+            return;
+        }
+
+        if (this.state.authMode === "signup") {
+            if (!this.state.nameInput.trim()) {
+                this.state.accountError = "Please enter your full name.";
+                return;
+            }
+            if (!emailValid) {
+                this.state.accountError = "Please enter a valid email address.";
+                return;
+            }
+            if (this.state.passwordInput.length < 6) {
+                this.state.accountError = "Password must be at least 6 characters.";
+                return;
+            }
+            this.state.accountError = "";
+            this.store.signIn(this.state.nameInput.trim(), email);
+            this.state.passwordInput = "";
+            this.state.showPassword = false;
+            this.state.authMode = "signin";
+            this.store.accountOpen = false;
+            return;
+        }
+
+        if (!emailValid) {
             this.state.accountError = "Please enter a valid email address.";
             return;
         }
+        if (!this.state.passwordInput) {
+            this.state.accountError = "Please enter your password.";
+            return;
+        }
+
         this.state.accountError = "";
-        this.store.signIn(this.state.nameInput.trim(), this.state.emailInput.trim());
+        const displayName = this.state.nameInput.trim() || this._deriveDisplayName(email);
+        this.store.signIn(displayName, email);
+        this.state.passwordInput = "";
+        this.state.showPassword = false;
         this.store.accountOpen = false;
     }
 
     onSignOut() {
         this.store.signOut();
+        this.state.passwordInput = "";
+        this.state.showPassword = false;
+        this.state.authMode = "signin";
+        this.state.accountError = "";
         this.store.accountOpen = false;
     }
 

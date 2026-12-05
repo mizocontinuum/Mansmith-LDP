@@ -68,8 +68,8 @@
                         <!-- Center: Brand Logo -->
                         <div class="ms-navbar-brand">
                             <a
-                                href="#top"
-                                t-on-click.prevent="() => this.navigateTo('home', 'top')"
+                                href="#home"
+                                t-on-click.prevent="() => this.navigateTo('home', 'top', '#home')"
                                 aria-label="Mansmith and Fielders, Inc. home"
                             >
                                 <img
@@ -185,10 +185,10 @@
                                 t-att-class="getMobileNavItemClass(item)"
                                 t-esc="item.label"
                             />
-                            <button
+                            <a
                                 t-else=""
-                                type="button"
-                                t-on-click="() => this.onNavClick(item)"
+                                t-att-href="getNavHref(item)"
+                                t-on-click.prevent="() => this.onNavClick(item)"
                                 t-att-class="getMobileNavItemClass(item)"
                                 t-esc="item.label"
                             />
@@ -223,10 +223,10 @@
                                     t-att-class="getNavItemClass(item)"
                                     t-esc="item.label"
                                 />
-                                <button
+                                <a
                                     t-else=""
-                                    type="button"
-                                    t-on-click="() => this.onNavClick(item)"
+                                    t-att-href="getNavHref(item)"
+                                    t-on-click.prevent="() => this.onNavClick(item)"
                                     t-att-aria-current="isNavItemActive(item) ? 'page' : undefined"
                                     t-att-class="getNavItemClass(item)"
                                     t-esc="item.label"

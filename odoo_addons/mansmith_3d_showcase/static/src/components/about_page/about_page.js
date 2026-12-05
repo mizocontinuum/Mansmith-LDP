@@ -3,6 +3,7 @@
 import { Component, onMounted, onWillUnmount, useRef, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { mansmithStore } from "../../services/mansmith_store_service";
+import { createHorizontalMomentumController } from "../../services/motion_utils";
 
 const INSTITUTION_FACTS = [
     { label: "Established", value: "1990" },
@@ -234,9 +235,17 @@ export class AboutPage extends Component {
             startY: 0,
             startScrollLeft: 0,
         };
-        this._sbJustDragged = false;
         this._sbObserver = null;
         this._sbFallbackTimer = null;
+        this._sbMomentum = createHorizontalMomentumController(
+            () => this.sbTrackRef.el,
+            {
+                onDragStateChange: (dragging) => {
+                    this.state.sbDragging = dragging;
+                },
+                onMetricsSync: () => this.onSbScroll(),
+            }
+        );
 
         onMounted(() => {
             this._initSpeakersReveal();
@@ -244,6 +253,7 @@ export class AboutPage extends Component {
         });
 
         onWillUnmount(() => {
+            this._sbMomentum.destroy();
             if (this._sbObserver) {
                 this._sbObserver.disconnect();
                 this._sbObserver = null;
@@ -310,91 +320,23 @@ export class AboutPage extends Component {
         if (!track) return;
         const card = track.querySelector(".ms-sb-card");
         const step = card ? card.getBoundingClientRect().width + 36 : track.clientWidth * 0.72;
-        track.scrollBy({
-            left: dir * step,
-            behavior: "smooth",
-        });
+        this._sbMomentum.scrollByDelta(dir * step, 460);
     }
 
     onSbPointerDown(ev) {
-        if (ev.pointerType === "mouse" && ev.button !== 0) return;
-        if (ev.target && ev.target.closest("a, button")) return;
-        const track = this.sbTrackRef.el;
-        if (!track) return;
-        this._sbDrag = {
-            active: true,
-            dragging: false,
-            pointerId: ev.pointerId,
-            startX: ev.clientX,
-            startY: ev.clientY,
-            startScrollLeft: track.scrollLeft,
-        };
+        this._sbMomentum.onPointerDown(ev);
     }
 
     onSbPointerMove(ev) {
-        if (!this._sbDrag.active || ev.pointerId !== this._sbDrag.pointerId) return;
-        const track = this.sbTrackRef.el;
-        if (!track) return;
-        const dx = ev.clientX - this._sbDrag.startX;
-        const dy = ev.clientY - this._sbDrag.startY;
-
-        if (!this._sbDrag.dragging) {
-            if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
-                this._sbDrag.dragging = true;
-                this.state.sbDragging = true;
-                try {
-                    track.setPointerCapture?.(ev.pointerId);
-                } catch (_err) {
-                    /* ignore */
-                }
-            } else if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx) * 1.2) {
-                this._sbDrag.active = false;
-                return;
-            }
-        }
-
-        if (this._sbDrag.dragging) {
-            track.scrollLeft = this._sbDrag.startScrollLeft - dx;
-        }
+        this._sbMomentum.onPointerMove(ev);
     }
 
     onSbPointerUp(ev) {
-        if (!this._sbDrag.active || ev.pointerId !== this._sbDrag.pointerId) return;
-        const track = this.sbTrackRef.el;
-        const wasDragging = this._sbDrag.dragging;
-        try {
-            if (track && track.hasPointerCapture?.(ev.pointerId)) {
-                track.releasePointerCapture(ev.pointerId);
-            }
-        } catch (_err) {
-            /* ignore */
-        }
-        this._sbDrag.active = false;
-        this._sbDrag.dragging = false;
-        this.state.sbDragging = false;
-
-        if (wasDragging) {
-            this._sbJustDragged = true;
-            window.setTimeout(() => {
-                this._sbJustDragged = false;
-            }, 80);
-        }
+        this._sbMomentum.onPointerUp(ev);
     }
 
     onSbPointerCancel(ev) {
-        if (!this._sbDrag.active && !this.state.sbDragging) return;
-        if (this._sbDrag.dragging && ev?.type === "mouseleave") return;
-        const track = this.sbTrackRef.el;
-        try {
-            if (track && ev?.pointerId != null && track.hasPointerCapture?.(ev.pointerId)) {
-                track.releasePointerCapture(ev.pointerId);
-            }
-        } catch (_err) {
-            /* ignore */
-        }
-        this._sbDrag.active = false;
-        this._sbDrag.dragging = false;
-        this.state.sbDragging = false;
+        this._sbMomentum.onPointerCancel(ev);
     }
 
     onImageError() {
@@ -414,12 +356,12 @@ export class AboutPage extends Component {
     }
 
     onSpeakerSocial(speaker, network) {
-        if (this._sbJustDragged) return;
+        if (this._sbMomentum.wasRecentlyDragged()) return;
         this.store.showToast(`${speaker.name} · Mansmith Faculty (${network})`);
     }
 
     onContactDesk(topic) {
-        if (this._sbJustDragged) return;
+        if (this._sbMomentum.wasRecentlyDragged()) return;
         this.store.jumpToInquiry(
             typeof topic === "string" && topic
                 ? topic

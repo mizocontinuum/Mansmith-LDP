@@ -3,6 +3,7 @@
 import { Component, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { mansmithStore } from "../../services/mansmith_store_service";
+import { smoothScrollToElement } from "../../services/motion_utils";
 
 const POLICY_SECTIONS = [
     { id: "pp-scope", index: "01", label: "Scope & Permission" },
@@ -104,7 +105,7 @@ export class PrivacyPolicyPage extends Component {
         this.state.activeSection = sectionId;
         const el = document.getElementById(sectionId);
         if (el) {
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
+            smoothScrollToElement(el, 84, 580);
         }
     }
 

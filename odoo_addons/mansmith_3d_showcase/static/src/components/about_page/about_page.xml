@@ -268,35 +268,6 @@
                                                 t-esc="partner.email"
                                             />
                                         </div>
-
-                                        <div class="ms-partner-footer">
-                                            <div class="ms-sb-socials ms-partner-socials">
-                                                <a
-                                                    href="#about-partners"
-                                                    t-on-click.prevent="() => this.onSpeakerSocial(partner, 'Facebook')"
-                                                    t-att-aria-label="partner.name + ' on Facebook'"
-                                                    class="ms-sb-social-link"
-                                                >
-                                                    <i class="fa-brands fa-facebook-f" aria-hidden="true"/>
-                                                </a>
-                                                <a
-                                                    href="#about-partners"
-                                                    t-on-click.prevent="() => this.onSpeakerSocial(partner, 'Instagram')"
-                                                    t-att-aria-label="partner.name + ' on Instagram'"
-                                                    class="ms-sb-social-link"
-                                                >
-                                                    <i class="fa-brands fa-instagram" aria-hidden="true"/>
-                                                </a>
-                                                <a
-                                                    href="#about-partners"
-                                                    t-on-click.prevent="() => this.onSpeakerSocial(partner, 'LinkedIn')"
-                                                    t-att-aria-label="partner.name + ' on LinkedIn'"
-                                                    class="ms-sb-social-link"
-                                                >
-                                                    <i class="fa-brands fa-linkedin-in" aria-hidden="true"/>
-                                                </a>
-                                            </div>
-                                        </div>
                                     </div>
                                 </article>
                             </t>
@@ -413,33 +384,6 @@
                                                 t-esc="speaker.email"
                                             />
                                             <p class="ms-sb-role" t-att-title="speaker.role" t-esc="speaker.role"/>
-
-                                            <div class="ms-sb-socials">
-                                                <a
-                                                    href="#about-speakers"
-                                                    t-on-click.prevent="() => this.onSpeakerSocial(speaker, 'Facebook')"
-                                                    t-att-aria-label="speaker.name + ' on Facebook'"
-                                                    class="ms-sb-social-link"
-                                                >
-                                                    <i class="fa-brands fa-facebook-f" aria-hidden="true"/>
-                                                </a>
-                                                <a
-                                                    href="#about-speakers"
-                                                    t-on-click.prevent="() => this.onSpeakerSocial(speaker, 'Instagram')"
-                                                    t-att-aria-label="speaker.name + ' on Instagram'"
-                                                    class="ms-sb-social-link"
-                                                >
-                                                    <i class="fa-brands fa-instagram" aria-hidden="true"/>
-                                                </a>
-                                                <a
-                                                    href="#about-speakers"
-                                                    t-on-click.prevent="() => this.onSpeakerSocial(speaker, 'LinkedIn')"
-                                                    t-att-aria-label="speaker.name + ' on LinkedIn'"
-                                                    class="ms-sb-social-link"
-                                                >
-                                                    <i class="fa-brands fa-linkedin-in" aria-hidden="true"/>
-                                                </a>
-                                            </div>
                                         </div>
                                     </article>
                                 </t>

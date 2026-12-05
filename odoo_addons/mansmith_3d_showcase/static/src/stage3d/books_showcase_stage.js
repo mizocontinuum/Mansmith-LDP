@@ -319,7 +319,11 @@ export function mountBooksShowcaseStage(container, options = {}) {
         dragStartY: 0,
         dragBaseYaw: VIEW_PRESETS.hero.yaw,
         dragBasePitch: VIEW_PRESETS.hero.pitch,
+        dragSamples: [],
+        yawVelocity: 0,
+        pitchVelocity: 0,
         spinImpulse: 0,
+        switchScale: 1.0,
     };
 
     const initialW = Math.max(container.clientWidth, 1);
@@ -339,6 +343,7 @@ export function mountBooksShowcaseStage(container, options = {}) {
     canvas.style.height = "100%";
     canvas.style.display = "block";
     canvas.style.touchAction = "none";
+    canvas.style.cursor = "grab";
     container.appendChild(canvas);
 
     const scene = new THREE.Scene();
@@ -837,7 +842,23 @@ export function mountBooksShowcaseStage(container, options = {}) {
         const dt = Math.min(deltaSec, 0.05);
 
         if (state.autoRotate && !state.isDragging && !state.reducedMotion) {
-            state.targetYaw += dt * 0.32;
+            state.targetYaw += dt * 0.34;
+        } else if (!state.isDragging && !state.reducedMotion) {
+            if (Math.abs(state.yawVelocity) > 0.005) {
+                state.targetYaw += state.yawVelocity * dt;
+                state.yawVelocity *= Math.exp(-4.4 * dt);
+            } else {
+                state.yawVelocity = 0;
+            }
+            if (Math.abs(state.pitchVelocity) > 0.004) {
+                state.targetPitch = Math.max(
+                    -0.62,
+                    Math.min(0.62, state.targetPitch + state.pitchVelocity * dt)
+                );
+                state.pitchVelocity *= Math.exp(-5.4 * dt);
+            } else {
+                state.pitchVelocity = 0;
+            }
         }
 
         if (state.spinImpulse > 0.001) {
@@ -846,12 +867,19 @@ export function mountBooksShowcaseStage(container, options = {}) {
             state.spinImpulse = 0;
         }
 
+        if (Math.abs(1.0 - state.switchScale) > 0.001) {
+            state.switchScale = THREE.MathUtils.damp(state.switchScale, 1.0, 9.0, dt);
+        } else {
+            state.switchScale = 1.0;
+        }
+
         const swayYaw =
             !state.autoRotate &&
             state.gentleSway &&
             state.activePreset === "hero" &&
             !state.isDragging &&
-            !state.reducedMotion
+            !state.reducedMotion &&
+            Math.abs(state.yawVelocity) < 0.05
                 ? Math.sin(timeSec * 0.7) * 0.14
                 : 0;
 
@@ -859,17 +887,18 @@ export function mountBooksShowcaseStage(container, options = {}) {
             smoothYaw = state.targetYaw;
             smoothPitch = state.targetPitch;
             smoothZoom = state.targetZoom;
+            state.switchScale = 1.0;
         } else {
-            smoothYaw = THREE.MathUtils.damp(smoothYaw, state.targetYaw + swayYaw, 7.5, dt);
-            smoothPitch = THREE.MathUtils.damp(smoothPitch, state.targetPitch, 7.5, dt);
-            smoothZoom = THREE.MathUtils.damp(smoothZoom, state.targetZoom, 7.5, dt);
+            smoothYaw = THREE.MathUtils.damp(smoothYaw, state.targetYaw + swayYaw, 8.5, dt);
+            smoothPitch = THREE.MathUtils.damp(smoothPitch, state.targetPitch, 8.5, dt);
+            smoothZoom = THREE.MathUtils.damp(smoothZoom, state.targetZoom, 8.5, dt);
         }
 
         const floatY = state.reducedMotion ? 0 : Math.sin(timeSec * 1.4) * 0.036;
         bookPivot.position.y = 0.08 + floatY + state.spinImpulse * 0.12;
         bookPivot.rotation.y = smoothYaw + state.spinImpulse * 1.1;
         bookPivot.rotation.x = smoothPitch;
-        bookPivot.scale.setScalar(smoothZoom);
+        bookPivot.scale.setScalar(smoothZoom * state.switchScale);
 
         // Ground shadow subtly tracks floating elevation
         const shadowScale = 1.0 - floatY * 0.85;
@@ -929,14 +958,18 @@ export function mountBooksShowcaseStage(container, options = {}) {
 
     // Direct 360-degree pointer interaction on the canvas
     const onPointerDown = (ev) => {
-        if (ev.button !== undefined && ev.button !== 0) return;
+        if (ev.pointerType === "mouse" && ev.button !== 0) return;
         state.isDragging = true;
         state.autoRotate = false;
         state.gentleSway = false;
+        state.yawVelocity = 0;
+        state.pitchVelocity = 0;
         state.dragStartX = ev.clientX;
         state.dragStartY = ev.clientY;
         state.dragBaseYaw = state.targetYaw;
         state.dragBasePitch = state.targetPitch;
+        state.dragSamples = [{ x: ev.clientX, y: ev.clientY, t: performance.now() }];
+        canvas.style.cursor = "grabbing";
         canvas.setPointerCapture?.(ev.pointerId);
         options.onInteractionStart?.();
     };
@@ -947,6 +980,11 @@ export function mountBooksShowcaseStage(container, options = {}) {
         const dy = ev.clientY - state.dragStartY;
         state.targetYaw = state.dragBaseYaw + dx * 0.011;
         state.targetPitch = Math.max(-0.62, Math.min(0.62, state.dragBasePitch + dy * 0.0075));
+        const now = performance.now();
+        state.dragSamples.push({ x: ev.clientX, y: ev.clientY, t: now });
+        while (state.dragSamples.length > 2 && now - state.dragSamples[0].t > 95) {
+            state.dragSamples.shift();
+        }
         if (state.reducedMotion) {
             applyScenePose(elapsed, 0.016);
             renderFrame();
@@ -956,6 +994,23 @@ export function mountBooksShowcaseStage(container, options = {}) {
     const onPointerUp = (ev) => {
         if (!state.isDragging) return;
         state.isDragging = false;
+        canvas.style.cursor = "grab";
+        if (!state.reducedMotion && state.dragSamples.length >= 2) {
+            const first = state.dragSamples[0];
+            const last = state.dragSamples[state.dragSamples.length - 1];
+            const dt = (last.t - first.t) / 1000;
+            if (dt > 0.008 && dt < 0.16) {
+                state.yawVelocity = Math.max(
+                    -7.5,
+                    Math.min(7.5, ((last.x - first.x) * 0.011) / dt)
+                );
+                state.pitchVelocity = Math.max(
+                    -3.5,
+                    Math.min(3.5, ((last.y - first.y) * 0.0075) / dt)
+                );
+            }
+        }
+        state.dragSamples = [];
         canvas.releasePointerCapture?.(ev.pointerId);
     };
 
@@ -1039,7 +1094,10 @@ export function mountBooksShowcaseStage(container, options = {}) {
         setBook(book) {
             if (isDisposed || !book) return;
             buildBookMeshGroup(book);
-            state.spinImpulse = state.reducedMotion ? 0 : 0.45;
+            state.yawVelocity = 0;
+            state.pitchVelocity = 0;
+            state.spinImpulse = state.reducedMotion ? 0 : 0.48;
+            state.switchScale = state.reducedMotion ? 1.0 : 0.94;
             applyScenePose(elapsed, 0.016);
             renderFrame();
         },

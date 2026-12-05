@@ -1,9 +1,10 @@
 /** @odoo-module **/
 
-import { Component, useState } from "@odoo/owl";
+import { Component, useRef, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { FEATURED_EVENTS, formatPhp } from "../../data/mansmith_catalog";
 import { mansmithStore } from "../../services/mansmith_store_service";
+import { smoothScrollToElement } from "../../services/motion_utils";
 
 const CUSTOM_BANNERS_STORAGE_KEY = "mansmith_custom_banners_v1";
 
@@ -71,8 +72,12 @@ export class FeaturedEvents extends Component {
     setup() {
         this.store = useState(mansmithStore);
         this.events = FEATURED_EVENTS;
+        this.dockRef = useRef("dock");
         this.state = useState({
             activeIndex: 0,
+            slideDir: "next",
+            dragOffsetX: 0,
+            isSwipingStage: false,
             customBanners: loadStoredBanners(),
             fitModeById: {},
             mediaMetaById: {},
@@ -80,6 +85,13 @@ export class FeaturedEvents extends Component {
             isDraggingBanner: false,
             uploadFeedback: "",
         });
+        this._swipe = {
+            active: false,
+            swiping: false,
+            pointerId: null,
+            startX: 0,
+            startY: 0,
+        };
     }
 
     get activeEvent() {
@@ -198,24 +210,132 @@ export class FeaturedEvents extends Component {
         return String(idx + 1).padStart(2, "0");
     }
 
+    get stageSlideClass() {
+        const classes = ["ms-featured-stage", `is-dir-${this.state.slideDir}`];
+        if (this.state.isSwipingStage) classes.push("is-swiping");
+        return classes.join(" ");
+    }
+
+    get stageVisualStyle() {
+        if (!this.state.dragOffsetX) return "";
+        const clamped = Math.max(-72, Math.min(72, this.state.dragOffsetX));
+        return `transform: translate3d(${clamped.toFixed(1)}px, 0, 0);`;
+    }
+
     jumpTo(sectionId) {
-        this.store.scrollToSection(sectionId);
+        const el = document.getElementById(sectionId);
+        if (el) {
+            smoothScrollToElement(el, 74, 620);
+        } else {
+            this.store.scrollToSection(sectionId);
+        }
+    }
+
+    _centerDockPill(idx) {
+        const dock = this.dockRef.el;
+        if (!dock) return;
+        const pill = dock.children[idx];
+        if (!pill || dock.scrollWidth <= dock.clientWidth + 4) return;
+        const targetLeft = pill.offsetLeft - (dock.clientWidth - pill.offsetWidth) * 0.5;
+        dock.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
     }
 
     onPrev() {
         const len = this.events.length;
+        this.state.slideDir = "prev";
         this.state.activeIndex = (this.state.activeIndex - 1 + len) % len;
         this.state.uploadFeedback = "";
+        this._centerDockPill(this.state.activeIndex);
     }
 
     onNext() {
+        this.state.slideDir = "next";
         this.state.activeIndex = (this.state.activeIndex + 1) % this.events.length;
         this.state.uploadFeedback = "";
+        this._centerDockPill(this.state.activeIndex);
     }
 
     onSelectSlide(idx) {
+        if (idx === this.state.activeIndex) return;
+        this.state.slideDir = idx > this.state.activeIndex ? "next" : "prev";
         this.state.activeIndex = idx;
         this.state.uploadFeedback = "";
+        this._centerDockPill(idx);
+    }
+
+    onStagePointerDown(ev) {
+        if (ev.pointerType === "mouse" && ev.button !== 0) return;
+        if (ev.target && ev.target.closest("button, a, input, select, textarea")) return;
+        this._swipe = {
+            active: true,
+            swiping: false,
+            pointerId: ev.pointerId,
+            startX: ev.clientX,
+            startY: ev.clientY,
+        };
+    }
+
+    onStagePointerMove(ev) {
+        if (!this._swipe.active || ev.pointerId !== this._swipe.pointerId) return;
+        const dx = ev.clientX - this._swipe.startX;
+        const dy = ev.clientY - this._swipe.startY;
+        if (!this._swipe.swiping) {
+            if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+                this._swipe.swiping = true;
+                this.state.isSwipingStage = true;
+                try {
+                    ev.currentTarget.setPointerCapture?.(ev.pointerId);
+                } catch {
+                    /* ignore */
+                }
+            } else if (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+                this._swipe.active = false;
+                return;
+            }
+        }
+        if (this._swipe.swiping) {
+            this.state.dragOffsetX = dx * 0.38;
+        }
+    }
+
+    onStagePointerUp(ev) {
+        if (!this._swipe.active || ev.pointerId !== this._swipe.pointerId) return;
+        const dx = ev.clientX - this._swipe.startX;
+        const wasSwiping = this._swipe.swiping;
+        try {
+            if (ev.currentTarget.hasPointerCapture?.(ev.pointerId)) {
+                ev.currentTarget.releasePointerCapture(ev.pointerId);
+            }
+        } catch {
+            /* ignore */
+        }
+        this._swipe.active = false;
+        this._swipe.swiping = false;
+        this.state.isSwipingStage = false;
+        this.state.dragOffsetX = 0;
+
+        if (wasSwiping && Math.abs(dx) > 46) {
+            if (dx < 0) {
+                this.onNext();
+            } else {
+                this.onPrev();
+            }
+        }
+    }
+
+    onStagePointerCancel(ev) {
+        if (!this._swipe.active && !this.state.isSwipingStage) return;
+        try {
+            if (ev?.pointerId != null && ev.currentTarget?.hasPointerCapture?.(ev.pointerId)) {
+                ev.currentTarget.releasePointerCapture(ev.pointerId);
+            }
+        } catch {
+            /* ignore */
+        }
+        this._swipe.active = false;
+        this._swipe.swiping = false;
+        this.state.isSwipingStage = false;
+        this.state.dragOffsetX = 0;
     }
 
     onBannerDragOver(ev) {

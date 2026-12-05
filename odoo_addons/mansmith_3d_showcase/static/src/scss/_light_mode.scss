@@ -1342,8 +1342,133 @@ html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-search-row:hover {
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-modal-sec-title,
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-module-code,
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-state-ref,
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-text-gold-link {
-    color: #9a6b0c;
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-text-gold-link,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-inline-link,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-link-btn {
+    color: #b45309;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-inline-link:hover,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-link-btn:hover {
+    color: #92400e;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-label,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-reset-title {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-lead,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-reset-copy {
+    color: #475569;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-input,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-pw-wrap {
+    border-color: rgba(15, 23, 42, 0.16);
+    background-color: #ffffff;
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-input:hover,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-pw-wrap:hover {
+    border-color: rgba(15, 23, 42, 0.3);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-input:focus,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-input:focus-visible,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-pw-wrap:focus-within {
+    outline: none;
+    border-color: #eab308;
+    box-shadow: 0 0 0 3px rgba(244, 196, 36, 0.28);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-pw-input {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-pw-input:focus,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-pw-input:focus-visible {
+    outline: none;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-input:-webkit-autofill,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-pw-input:-webkit-autofill {
+    -webkit-text-fill-color: #0f172a;
+    -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-input::placeholder,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-pw-input::placeholder {
+    color: #94a3b8;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-pw-toggle {
+    border-left-color: rgba(15, 23, 42, 0.12);
+    background-color: #f8fafc;
+    color: #475569;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-pw-toggle:hover {
+    background-color: #fef9c3;
+    color: #92400e;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-pw-toggle:focus-visible {
+    outline: 2px solid #b45309;
+    outline-offset: -3px;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-switch-row,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-divider {
+    color: #64748b;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-divider::before,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-divider::after {
+    background: linear-gradient(90deg, transparent, rgba(15, 23, 42, 0.14), transparent);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-passkey-btn {
+    border-color: rgba(15, 23, 42, 0.16);
+    background-color: #f8fafc;
+    color: #0f172a;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-passkey-icon {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-passkey-btn:hover {
+    border-color: #d97706;
+    background-color: #fffbeb;
+    color: #0f172a;
+    box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.22);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-passkey-btn:hover .ms-auth-passkey-icon {
+    color: #b45309;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-passkey-banner,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-reset-card {
+    border-color: rgba(15, 23, 42, 0.1);
+    background-color: #f8fafc;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-passkey-badge {
+    background-color: rgba(217, 119, 6, 0.12);
+    color: #b45309;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-bag-footer {
+    border-top-color: rgba(15, 23, 42, 0.09);
+    color: #475569;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-auth-bag-footer:hover {
+    color: #b45309;
 }
 
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-qty-box {
@@ -1629,7 +1754,7 @@ html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-partner-bio {
     color: #475569;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-partner-footer {
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-partner-email {
     border-top-color: rgba(15, 23, 42, 0.08);
 }
 

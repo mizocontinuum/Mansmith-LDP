@@ -36,15 +36,15 @@ export class MansmithNavbar extends Component {
         });
 
         this.navItems = [
-            { key: "home", label: "Home", targetId: "top" },
-            { key: "about", label: "About Us", page: "about" },
-            { key: "conferences", label: "Conferences", page: "conferences" },
-            { key: "awards", label: "Awards", page: "awards" },
-            { key: "events", label: "Public Schedule", page: "events" },
-            { key: "in-house", label: "In House", page: "in-house" },
-            { key: "books", label: "Books", page: "books" },
+            { key: "home", label: "Home", targetId: "top", path: "#home" },
+            { key: "about", label: "About Us", page: "about", path: "#about-us" },
+            { key: "conferences", label: "Conferences", page: "conferences", path: "#conferences" },
+            { key: "awards", label: "Awards", page: "awards", path: "#awards" },
+            { key: "events", label: "Public Schedule", page: "events", path: "#public-schedule" },
+            { key: "in-house", label: "In House", page: "in-house", path: "#in-house" },
+            { key: "books", label: "Books", page: "books", path: "#books" },
             { key: "articles", label: "Articles", href: "https://josiahgo.com/" },
-            { key: "privacy", label: "Privacy Policy", page: "privacy" },
+            { key: "privacy", label: "Privacy Policy", page: "privacy", path: "#privacy-policy" },
         ];
 
         this._manualNavLockUntil = 0;
@@ -189,6 +189,12 @@ export class MansmithNavbar extends Component {
         return classes.join(" ");
     }
 
+    getNavHref(item) {
+        if (item.href) return item.href;
+        if (item.path) return item.path;
+        return `#${String(item.label || item.key || "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+    }
+
     onExternalNavClick() {
         this.state.mobileMenuOpen = false;
         this.state.socialPopoverOpen = false;
@@ -200,29 +206,29 @@ export class MansmithNavbar extends Component {
             return;
         }
         if (item.page) {
-            this.navigateToPage(item.page);
+            this.navigateToPage(item.page, item.path);
             return;
         }
-        this.navigateTo(item.key, item.targetId);
+        this.navigateTo(item.key, item.targetId, item.path);
     }
 
-    navigateToPage(page) {
+    navigateToPage(page, hashOverride = null) {
         this._manualNavLockUntil = Date.now() + 800;
         this.state.mobileMenuOpen = false;
         this.state.socialPopoverOpen = false;
-        this.store.openPage(page);
+        this.store.openPage(page, null, hashOverride);
     }
 
     navigateToAbout() {
-        this.navigateToPage("about");
+        this.navigateToPage("about", "#about-us");
     }
 
-    navigateTo(key, sectionId) {
+    navigateTo(key, sectionId, hashOverride = null) {
         this._manualNavLockUntil = Date.now() + 800;
         this.store.activeNav = key;
         this.state.mobileMenuOpen = false;
         this.state.socialPopoverOpen = false;
-        this.store.openPage("home", sectionId);
+        this.store.openPage("home", sectionId, hashOverride);
     }
 
     onToggleSocial() {

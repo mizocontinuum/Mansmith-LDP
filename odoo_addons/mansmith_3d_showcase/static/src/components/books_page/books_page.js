@@ -9,6 +9,7 @@ import {
     formatPhp,
 } from "../../data/mansmith_catalog";
 import { mansmithStore } from "../../services/mansmith_store_service";
+import { smoothScrollToElement } from "../../services/motion_utils";
 import { mountBooksShowcaseStage } from "../../stage3d/books_showcase_stage";
 
 const VIEW_MODES = [
@@ -198,7 +199,7 @@ export class BooksPage extends Component {
             this._stageController.setBook(book);
         }
         if (scrollToStage && this.stageAnchorRef.el) {
-            this.stageAnchorRef.el.scrollIntoView({ behavior: "smooth", block: "start" });
+            smoothScrollToElement(this.stageAnchorRef.el, 84, 580);
         }
     }
 

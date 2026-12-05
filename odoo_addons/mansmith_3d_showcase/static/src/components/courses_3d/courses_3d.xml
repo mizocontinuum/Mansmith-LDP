@@ -4,8 +4,8 @@
         <section
             id="courses"
             aria-labelledby="courses-heading"
-            t-on-mousemove="onMouseMove"
-            t-on-mouseleave="onMouseLeave"
+            t-on-pointermove="onMouseMove"
+            t-on-pointerleave="onMouseLeave"
             class="o_mansmith_showcase_root ms-courses-section"
         >
             <div aria-hidden="true" class="ms-grid-bg"/>

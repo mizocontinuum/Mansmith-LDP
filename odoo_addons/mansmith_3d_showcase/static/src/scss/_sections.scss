@@ -1,5 +1,75 @@
 /* Mansmith 3D Showcase - Section Modules (Navbar through Inquiries & Footer) */
 
+@keyframes ms-page-enter {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes ms-popover-pop {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -6px, 0) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes ms-dropdown-enter {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -8px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes ms-disclosure-enter {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes ms-slide-enter-next {
+    from {
+        opacity: 0;
+        transform: translate3d(22px, 0, 0) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes ms-slide-enter-prev {
+    from {
+        opacity: 0;
+        transform: translate3d(-22px, 0, 0) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+.o_mansmith_showcase_root .ms-page-stage {
+    animation: ms-page-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* ============================================================================
  * 1. NAVBAR & ANNOUNCEMENT BAR
  * ========================================================================= */
@@ -163,9 +233,10 @@
     color: #f4c424;
     cursor: pointer;
     transition:
-        background-color 0.16s cubic-bezier(0.16, 1, 0.3, 1),
-        color 0.16s ease,
-        transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+        background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.2s ease,
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-util-btn {
@@ -190,6 +261,13 @@
     background-color: rgba(255, 255, 255, 0.06);
     border-color: rgba(244, 196, 36, 0.45);
     color: #f6e3a0;
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-icon-btn:active,
+.o_mansmith_showcase_root .ms-util-btn:active {
+    transform: scale(0.92);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-social-popover {
@@ -203,6 +281,7 @@
     border: 1px solid rgba(255, 255, 255, 0.14);
     background-color: #0d132b;
     box-shadow: 0 24px 48px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    animation: ms-popover-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .o_mansmith_showcase_root .ms-popover-title {
@@ -231,11 +310,21 @@
     background-color: #070b1e;
     text-align: left;
     cursor: pointer;
-    transition: border-color 0.15s ease;
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-popover-item:hover {
     border-color: rgba(244, 196, 36, 0.55);
+    background-color: #101733;
+    transform: translateX(2px);
+}
+
+.o_mansmith_showcase_root .ms-popover-item:active {
+    transform: scale(0.98);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-popover-label {
@@ -359,6 +448,15 @@
     font-size: 0.75rem;
     font-weight: 600;
     cursor: pointer;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.o_mansmith_showcase_root .ms-account-pill:active {
+    transform: scale(0.95);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-bag-badge {
@@ -417,7 +515,11 @@
     text-decoration: none;
     cursor: pointer;
     white-space: nowrap;
-    transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    transition:
+        color 0.18s ease,
+        background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.2s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (min-width: 1180px) {
@@ -430,6 +532,12 @@
 .o_mansmith_showcase_root .ms-nav-item:hover {
     color: #ffffff;
     background-color: rgba(255, 255, 255, 0.06);
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-nav-item:active {
+    transform: scale(0.96);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-nav-item.is-active,
@@ -462,12 +570,21 @@
     background: transparent;
     color: #ffffff;
     cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-cart-trigger:hover {
     background-color: rgba(255, 255, 255, 0.08);
     color: #f4c424;
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-cart-trigger:active {
+    transform: scale(0.92);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-account-btn {
@@ -482,19 +599,30 @@
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-account-btn:hover {
     background-color: #2d3554;
     border-color: rgba(244, 196, 36, 0.55);
     color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-account-btn:active {
+    transform: scale(0.96);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-mobile-drawer {
     padding: 0.75rem 1rem 1.25rem;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     background-color: #0b0f26;
+    animation: ms-dropdown-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (min-width: 1024px) {
@@ -522,6 +650,14 @@
     font-size: 0.875rem;
     font-weight: 500;
     cursor: pointer;
+    transition:
+        background-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.o_mansmith_showcase_root .ms-mobile-nav-item:active {
+    transform: scale(0.98);
 }
 
 .o_mansmith_showcase_root .ms-mobile-nav-item.is-active,
@@ -852,7 +988,9 @@
     border-right: 1px solid rgba(255, 255, 255, 0.08);
     background: transparent;
     cursor: pointer;
-    transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-ledger-btn:last-child {
@@ -861,6 +999,11 @@
 
 .o_mansmith_showcase_root .ms-ledger-btn:hover {
     background-color: rgba(244, 196, 36, 0.07);
+}
+
+.o_mansmith_showcase_root .ms-ledger-btn:active {
+    transform: scale(0.96);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-ledger-num {
@@ -915,6 +1058,7 @@
     margin-top: 1.25rem;
     display: grid;
     overflow: hidden;
+    touch-action: pan-y;
     border-radius: 1rem;
     border: 1px solid rgba(255, 255, 255, 0.11);
     background-color: #0d132b;
@@ -974,6 +1118,12 @@
     justify-content: center;
     overflow: hidden;
     background-color: #060a1a;
+    will-change: transform;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.o_mansmith_showcase_root .ms-featured-stage.is-swiping .ms-featured-visual {
+    transition: none;
 }
 
 /* Ambient Color-Matched Blurred Backdrop for Any Aspect Ratio */
@@ -995,7 +1145,11 @@
     z-index: 2;
     display: block;
     width: 100%;
-    animation: ms-featured-img-enter 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: ms-slide-enter-next 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.o_mansmith_showcase_root .ms-featured-stage.is-dir-prev .ms-featured-img {
+    animation-name: ms-slide-enter-prev;
 }
 
 .o_mansmith_showcase_root .ms-featured-img.is-fill-img {
@@ -1003,7 +1157,7 @@
     aspect-ratio: 3 / 2;
     object-fit: cover;
     object-position: center 44%;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (min-width: 1024px) {
@@ -1195,7 +1349,10 @@
 
 
 @media (prefers-reduced-motion: reduce) {
+    .o_mansmith_showcase_root .ms-page-stage,
     .o_mansmith_showcase_root .ms-featured-img,
+    .o_mansmith_showcase_root .ms-featured-brief,
+    .o_mansmith_showcase_root .ms-featured-visual,
     .o_mansmith_showcase_root .ms-featured-img.is-fill-img {
         animation: none;
         transition: none;
@@ -1217,6 +1374,11 @@
 
 .o_mansmith_showcase_root .ms-featured-brief {
     min-width: 0;
+    animation: ms-slide-enter-next 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.o_mansmith_showcase_root .ms-featured-stage.is-dir-prev .ms-featured-brief {
+    animation-name: ms-slide-enter-prev;
 }
 
 .o_mansmith_showcase_root .ms-featured-ledger-panel {
@@ -1370,6 +1532,7 @@
     margin-top: 1rem;
     display: grid;
     gap: 0.75rem;
+    scroll-behavior: smooth;
 }
 
 @media (min-width: 768px) {
@@ -1393,10 +1556,10 @@
     cursor: pointer;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
     transition:
-        border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-slide-pill::before {
@@ -1409,13 +1572,18 @@
     height: 2px;
     background: linear-gradient(90deg, #b8871d, #f4c424);
     opacity: 0;
-    transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-slide-pill:hover {
     border-color: rgba(244, 196, 36, 0.32);
     background-color: #101733;
     transform: translateY(-2px);
+}
+
+.o_mansmith_showcase_root .ms-slide-pill:active {
+    transform: translateY(0) scale(0.985);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-slide-pill.is-selected {
@@ -1594,15 +1762,20 @@
     user-select: none;
     cursor: pointer;
     opacity: 0.48;
-    transition: opacity 0.28s ease;
+    transform: scale(0.955);
+    transition:
+        opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-carousel-card-slot:hover {
     opacity: 0.86;
+    transform: scale(0.978);
 }
 
 .o_mansmith_showcase_root .ms-carousel-card-slot.is-active {
     opacity: 1;
+    transform: scale(1);
 }
 
 .o_mansmith_showcase_root .ms-card-tilt-housing {
@@ -1869,7 +2042,8 @@
 }
 
 .o_mansmith_showcase_root .ms-dock-link:active {
-    transform: translateY(0);
+    transform: translateY(0) scale(0.96);
+    transition-duration: 0.08s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1960,16 +2134,22 @@
     cursor: pointer;
     white-space: nowrap;
     transition:
-        border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-        color 0.18s ease,
-        background-color 0.18s ease,
-        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.2s ease,
+        background-color 0.2s ease,
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-filter-tab:hover {
     border-color: rgba(255, 255, 255, 0.25);
     color: #ffffff;
     background-color: #131b3a;
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-filter-tab:active {
+    transform: scale(0.96);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-filter-tab.is-active {
@@ -2020,15 +2200,20 @@
     font-weight: 600;
     cursor: pointer;
     transition:
-        background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-        color 0.18s ease,
-        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.2s ease,
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-more-btn:hover:not(:disabled) {
     background-color: #f4c424;
     color: #070b1e;
     transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-more-btn:active:not(:disabled) {
+    transform: scale(0.96);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-more-btn:disabled {
@@ -2058,12 +2243,21 @@
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
     align-items: center;
     justify-content: center;
-    transition: border-color 0.18s ease, background-color 0.18s ease;
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-edge-btn:hover {
     border-color: #f4c424;
     background-color: #162047;
+    transform: translateY(-50%) scale(1.06);
+}
+
+.o_mansmith_showcase_root .ms-edge-btn:active {
+    transform: translateY(-50%) scale(0.93);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-edge-btn.is-left {
@@ -2085,6 +2279,7 @@
     gap: 1.25rem;
     overflow-x: auto;
     padding: 0.5rem 0 1.25rem;
+    touch-action: pan-y;
     scroll-snap-type: x mandatory;
     cursor: grab;
     scrollbar-width: none;
@@ -2118,13 +2313,22 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.05),
         0 24px 48px -24px rgba(0, 0, 0, 0.85);
     transition:
-        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-plinth-card:hover {
     transform: translateY(-4px);
     border-color: rgba(244, 196, 36, 0.52);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 28px 54px -22px rgba(0, 0, 0, 0.92);
+}
+
+.o_mansmith_showcase_root .ms-plinth-card:active {
+    transform: translateY(-1px) scale(0.988);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-plinth-rim {
@@ -2415,7 +2619,13 @@
     border-radius: 9999px;
     background-color: #131b3a;
     border: 1px solid rgba(255, 255, 255, 0.06);
+    touch-action: none;
     cursor: pointer;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.o_mansmith_showcase_root .ms-scrubber:hover {
+    border-color: rgba(244, 196, 36, 0.42);
 }
 
 .o_mansmith_showcase_root .ms-scrubber-thumb {
@@ -2424,7 +2634,7 @@
     height: 100%;
     border-radius: 9999px;
     background: linear-gradient(90deg, #b8871d, #f4c424);
-    transition: left 0.15s ease-out;
+    transition: left 0.08s ease-out;
 }
 
 /* ============================================================================
@@ -2648,9 +2858,9 @@
         0 24px 48px -24px rgba(0, 0, 0, 0.88),
         inset 0 1px 0 rgba(255, 255, 255, 0.06);
     transition:
-        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-track-card:hover {
@@ -2659,6 +2869,11 @@
     box-shadow:
         0 28px 54px -22px rgba(0, 0, 0, 0.94),
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.o_mansmith_showcase_root .ms-track-card:active {
+    transform: translateY(-1px) scale(0.975);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-track-card.is-selected {
@@ -2770,6 +2985,7 @@
     box-shadow:
         0 24px 56px -24px rgba(0, 0, 0, 0.88),
         inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    animation: ms-disclosure-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .o_mansmith_showcase_root .ms-track-disclosure-head {
@@ -2896,9 +3112,9 @@
         0 24px 48px -24px rgba(0, 0, 0, 0.85),
         inset 0 1px 0 rgba(255, 255, 255, 0.05);
     transition:
-        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-tg-card:hover {
@@ -2907,6 +3123,11 @@
     box-shadow:
         0 28px 56px -22px rgba(0, 0, 0, 0.92),
         inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.o_mansmith_showcase_root .ms-tg-card:active {
+    transform: translateY(-1px) scale(0.985);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-tg-hairline {
@@ -3279,12 +3500,18 @@
     text-align: left;
     cursor: pointer;
     transition:
-        background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-        padding 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-book-row:hover {
     background-color: rgba(255, 255, 255, 0.025);
+}
+
+.o_mansmith_showcase_root .ms-book-row:active {
+    transform: scale(0.992);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-book-row:last-child {
@@ -3715,14 +3942,20 @@
     color: #ffffff;
     text-decoration: none;
     transition:
-        border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+        border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.22s ease,
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-contact-card:hover {
     border-color: rgba(244, 196, 36, 0.55);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
     text-decoration: none;
+}
+
+.o_mansmith_showcase_root .ms-contact-card:active {
+    transform: translateY(0) scale(0.988);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-contact-left {
@@ -3835,12 +4068,22 @@
     font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
-    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-preset-chip:hover {
     border-color: rgba(244, 196, 36, 0.45);
     color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-preset-chip:active {
+    transform: scale(0.95);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-preset-chip.is-selected {
@@ -4055,12 +4298,20 @@
     font-weight: 600;
     cursor: pointer;
     flex-shrink: 0;
-    transition: background-color 0.16s ease, color 0.16s ease;
+    transition:
+        background-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-sub-btn:hover {
     background-color: #f4c424;
     color: #070b1e;
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-sub-btn:active {
+    transform: scale(0.94);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-footer-sub-label {
@@ -4105,12 +4356,21 @@
     justify-content: center;
     cursor: pointer;
     backdrop-filter: blur(8px);
-    transition: background-color 0.16s ease, border-color 0.16s ease;
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-tile:hover {
     background-color: rgba(244, 196, 36, 0.22);
     border-color: rgba(244, 196, 36, 0.65);
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-footer-cinema-tile:active {
+    transform: scale(0.92);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-footer-cinema-copied {
@@ -4439,6 +4699,7 @@
     margin-top: 1.5rem;
     padding: 1.25rem 0 0.25rem;
     border-top: 1px solid rgba(244, 196, 36, 0.42);
+    animation: ms-disclosure-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .o_mansmith_showcase_root .ms-about-learn-head {
@@ -4481,11 +4742,17 @@
     background: transparent;
     text-align: left;
     cursor: pointer;
-    transition: background-color 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+        background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-about-pathway-link:hover {
     background-color: rgba(255, 255, 255, 0.04);
+}
+
+.o_mansmith_showcase_root .ms-about-pathway-link:active {
+    transform: scale(0.99);
 }
 
 .o_mansmith_showcase_root .ms-about-pathway-num {
@@ -5041,15 +5308,15 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.15rem 0;
+    justify-content: center;
+    padding: 0.25rem 0;
 }
 
 .o_mansmith_showcase_root .ms-partner-top {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    width: 100%;
 }
 
 .o_mansmith_showcase_root .ms-partner-focus {
@@ -5077,7 +5344,7 @@
 }
 
 .o_mansmith_showcase_root .ms-partner-bio {
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.95rem;
     font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
     font-size: 0.875rem;
     font-weight: 400;
@@ -5086,7 +5353,10 @@
 }
 
 .o_mansmith_showcase_root .ms-partner-email {
+    width: 100%;
     margin-bottom: 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .o_mansmith_showcase_root .ms-partner-footer {
@@ -5264,13 +5534,20 @@
         border-color 0.2s ease,
         color 0.2s ease,
         background-color 0.2s ease,
-        opacity 0.2s ease;
+        opacity 0.2s ease,
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-sb-nav-btn:hover:not(:disabled) {
     border-color: #f4c424;
     color: #f4c424;
     background-color: #151e45;
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-sb-nav-btn:active:not(:disabled) {
+    transform: scale(0.92);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-sb-nav-btn:disabled {
@@ -5292,6 +5569,7 @@
     overflow-x: auto;
     gap: 1.5rem;
     padding-bottom: 1.75rem;
+    touch-action: pan-y;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -5507,7 +5785,7 @@
 }
 
 .o_mansmith_showcase_root .ms-sb-role {
-    margin: 0 0 1.15rem;
+    margin: 0;
     width: 100%;
     font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
     font-size: 0.9375rem;
@@ -5663,13 +5941,13 @@
 .o_mansmith_showcase_root .ms-conf-bento {
     margin-top: 2.6rem;
     display: grid;
-    gap: 1.35rem;
+    gap: 1.5rem;
 }
 
 @media (min-width: 768px) {
     .o_mansmith_showcase_root .ms-conf-bento {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.5rem;
+        gap: 1.75rem;
     }
 
     .o_mansmith_showcase_root .ms-conf-card.is-span-wide {
@@ -5689,14 +5967,16 @@
     justify-content: flex-start;
     gap: 1rem;
     padding: 1.7rem 1.75rem 1.85rem;
-    border-radius: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     background: linear-gradient(180deg, rgba(16, 23, 52, 0.96) 0%, #0b1026 100%);
-    box-shadow: 0 20px 42px -28px rgba(0, 0, 0, 0.85);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 20px 42px -28px rgba(0, 0, 0, 0.85);
     transition:
-        border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .o_mansmith_showcase_root .ms-conf-card::before {
@@ -5711,9 +5991,16 @@
 }
 
 .o_mansmith_showcase_root .ms-conf-card:hover {
-    border-color: rgba(244, 196, 36, 0.42);
-    transform: translateY(-2px);
-    box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.92);
+    border-color: rgba(244, 196, 36, 0.56);
+    transform: translateY(-3px);
+    box-shadow:
+        inset 0 1px 0 rgba(244, 196, 36, 0.22),
+        0 28px 54px -26px rgba(0, 0, 0, 0.92);
+}
+
+.o_mansmith_showcase_root .ms-conf-card:active {
+    transform: translateY(-1px) scale(0.988);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-conf-card:hover::before {
@@ -5826,6 +6113,7 @@
     }
 
     .o_mansmith_showcase_root .ms-conf-card:hover,
+    .o_mansmith_showcase_root .ms-conf-card:active,
     .o_mansmith_showcase_root .ms-conf-card:hover .ms-conf-emblem {
         transform: none;
     }
@@ -6888,12 +7176,19 @@
     transition:
         border-color 0.2s ease,
         color 0.2s ease,
-        background-color 0.2s ease;
+        background-color 0.2s ease,
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-cf-mini-nav:hover {
     border-color: #f4c424;
     color: #f4c424;
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-cf-mini-nav:active {
+    transform: scale(0.9);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-cf-mini-nav:focus-visible {
@@ -6916,12 +7211,18 @@
     background-color: rgba(255, 255, 255, 0.24);
     cursor: pointer;
     transition:
-        width 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 0.2s ease;
+        width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.2s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-cf-dot:hover {
     background-color: rgba(244, 196, 36, 0.65);
+    transform: scale(1.15);
+}
+
+.o_mansmith_showcase_root .ms-cf-dot:active {
+    transform: scale(0.9);
 }
 
 .o_mansmith_showcase_root .ms-cf-dot.is-active {
@@ -7063,12 +7364,18 @@
         border-color 0.2s ease,
         background-color 0.2s ease,
         color 0.2s ease,
-        transform 0.18s ease;
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root #events-page .ms-ev-disc-btn:hover {
     border-color: rgba(244, 196, 36, 0.65);
     color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-disc-btn:active {
+    transform: scale(0.96);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root #events-page .ms-ev-disc-btn.is-active {
@@ -7084,11 +7391,10 @@
 
 .o_mansmith_showcase_root #events-page .ms-ev-utility-row {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.85rem 1.25rem;
-    padding-top: 0.95rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.85rem;
+    padding-top: 1rem;
     border-top: 1px solid rgba(255, 255, 255, 0.09);
 }
 
@@ -7098,6 +7404,7 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #94a3b8;
+    line-height: 1.4;
 }
 
 .o_mansmith_showcase_root #events-page .ms-ev-utility-controls {
@@ -7105,13 +7412,15 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
-    margin-left: auto;
+    width: 100%;
+    margin-left: 0;
 }
 
 .o_mansmith_showcase_root #events-page .ms-ev-select-wrap {
     position: relative;
     display: inline-flex;
     align-items: center;
+    flex: 0 0 auto;
 }
 
 .o_mansmith_showcase_root #events-page .ms-ev-select {
@@ -7144,14 +7453,41 @@
 .o_mansmith_showcase_root #events-page .ms-ev-select-caret {
     position: absolute;
     right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
     color: #94a3b8;
     pointer-events: none;
 }
 
 .o_mansmith_showcase_root #events-page .ms-ev-search-wrap {
     position: relative;
-    width: min(100%, 275px);
-    min-width: 220px;
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+@media (min-width: 768px) {
+    .o_mansmith_showcase_root #events-page .ms-ev-utility-row {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem;
+    }
+
+    .o_mansmith_showcase_root #events-page .ms-ev-result-count {
+        white-space: nowrap;
+    }
+
+    .o_mansmith_showcase_root #events-page .ms-ev-utility-controls {
+        flex-wrap: nowrap;
+        width: auto;
+        margin-left: auto;
+    }
+
+    .o_mansmith_showcase_root #events-page .ms-ev-search-wrap {
+        flex: 0 0 265px;
+        width: 265px;
+    }
 }
 
 .o_mansmith_showcase_root #events-page .ms-ev-search-input {
@@ -7213,10 +7549,10 @@
 }
 
 .o_mansmith_showcase_root #events-page .ms-ev-grid {
-    margin-top: 2rem;
+    margin-top: 2.25rem;
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 1.75rem;
 }
 
 @media (min-width: 680px) {
@@ -7232,21 +7568,31 @@
 }
 
 .o_mansmith_showcase_root #events-page .ms-ev-card {
-    border-radius: 14px;
+    position: relative;
+    border-radius: 16px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     background: linear-gradient(180deg, rgba(16, 23, 52, 0.96) 0%, #0b1026 100%);
     overflow: hidden;
-    box-shadow: 0 20px 42px -28px rgba(0, 0, 0, 0.85);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 20px 42px -28px rgba(0, 0, 0, 0.85);
     transition:
-        border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root #events-page .ms-ev-card:hover {
-    border-color: rgba(244, 196, 36, 0.52);
-    transform: translateY(-2px);
-    box-shadow: 0 26px 50px -26px rgba(0, 0, 0, 0.92);
+    border-color: rgba(244, 196, 36, 0.56);
+    transform: translateY(-4px);
+    box-shadow:
+        inset 0 1px 0 rgba(244, 196, 36, 0.22),
+        0 28px 54px -26px rgba(0, 0, 0, 0.92);
+}
+
+.o_mansmith_showcase_root #events-page .ms-ev-card:active {
+    transform: translateY(-1px) scale(0.988);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root #events-page .ms-ev-card-trigger {
@@ -7317,18 +7663,20 @@
 
 .o_mansmith_showcase_root #events-page .ms-ev-date-stamp {
     position: absolute;
-    top: 0.85rem;
-    right: 0.85rem;
-    min-width: 3.1rem;
-    padding: 0.35rem 0.5rem;
+    top: 0.9rem;
+    right: 0.9rem;
+    min-width: 3.15rem;
+    padding: 0.38rem 0.55rem;
     border-radius: 10px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
     background-color: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
     color: #0f172a;
     display: flex;
     flex-direction: column;
     align-items: center;
     line-height: 1.05;
-    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45);
 }
 
 .o_mansmith_showcase_root #events-page .ms-ev-date-mon {
@@ -7351,7 +7699,7 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    padding: 1.25rem 1.35rem 1.35rem;
+    padding: 1.35rem 1.45rem 1.45rem;
 }
 
 .o_mansmith_showcase_root #events-page .ms-ev-meta-line {
@@ -7909,12 +8257,18 @@
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
-    transition: filter 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: filter 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
 }
 
 .o_mansmith_showcase_root .ms-ih-consult-submit-btn:hover:not(:disabled) {
     filter: brightness(1.05);
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -10px rgba(244, 196, 36, 0.55);
+}
+
+.o_mansmith_showcase_root .ms-ih-consult-submit-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-ih-consult-submit-btn:disabled {
@@ -7934,6 +8288,7 @@
     text-align: center;
     gap: 0.85rem;
     padding: 1.75rem 1rem;
+    animation: ms-disclosure-enter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .o_mansmith_showcase_root .ms-ih-consult-success-icon {
@@ -7970,12 +8325,19 @@
     font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
-    transition: border-color 0.16s ease, color 0.16s ease;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-ih-consult-reset-btn:hover {
     border-color: #f4c424;
     color: #f4c424;
+    background-color: rgba(244, 196, 36, 0.06);
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-ih-consult-reset-btn:active {
+    transform: scale(0.97);
+    transition-duration: 0.08s;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -7985,7 +8347,14 @@
         transition: none;
     }
 
-    .o_mansmith_showcase_root .ms-ih-consult-submit-btn:hover:not(:disabled) {
+    .o_mansmith_showcase_root .ms-ih-consult-success {
+        animation: none;
+    }
+
+    .o_mansmith_showcase_root .ms-ih-consult-submit-btn:hover:not(:disabled),
+    .o_mansmith_showcase_root .ms-ih-consult-submit-btn:active:not(:disabled),
+    .o_mansmith_showcase_root .ms-ih-consult-reset-btn:hover,
+    .o_mansmith_showcase_root .ms-ih-consult-reset-btn:active {
         transform: none;
     }
 }
@@ -8141,12 +8510,20 @@
     font-weight: 500;
     text-align: left;
     cursor: pointer;
-    transition: color 0.16s ease, background-color 0.16s ease;
+    transition:
+        color 0.18s ease,
+        background-color 0.18s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-pp-toc-btn:hover {
     color: #ffffff;
     background-color: rgba(255, 255, 255, 0.03);
+    transform: translateX(2px);
+}
+
+.o_mansmith_showcase_root .ms-pp-toc-btn:active {
+    transform: scale(0.985);
 }
 
 .o_mansmith_showcase_root .ms-pp-toc-btn.is-active {
@@ -8223,13 +8600,23 @@
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-pp-steward-btn:hover {
     background-color: #f4c424;
     border-color: #f4c424;
     color: #070b1e;
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-pp-steward-btn:active {
+    transform: scale(0.97);
+    transition-duration: 0.08s;
 }
 
 /* Main Policy Document Column */
@@ -8595,12 +8982,22 @@
     background-color: #0d132b;
     color: #f8fafc;
     cursor: pointer;
-    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-bk-icon-btn:hover {
     border-color: #f4c424;
     color: #f4c424;
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-bk-icon-btn:active {
+    transform: scale(0.92);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-bk-webgl-mount {
@@ -8608,6 +9005,7 @@
     width: 100%;
     height: 380px;
     overflow: hidden;
+    touch-action: pan-y;
     cursor: grab;
     user-select: none;
 }
@@ -8680,12 +9078,22 @@
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
-    transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-bk-preset-btn:hover {
     border-color: rgba(244, 196, 36, 0.55);
     color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-bk-preset-btn:active {
+    transform: scale(0.95);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-bk-preset-btn.is-active {
@@ -8714,10 +9122,15 @@
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
+    transition: color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-bk-collapse-btn:hover {
     color: #f6e3a0;
+}
+
+.o_mansmith_showcase_root .ms-bk-collapse-btn:active {
+    transform: scale(0.96);
 }
 
 /* 7-Book Thumbnail Switcher Strip */
@@ -8744,12 +9157,20 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     background-color: #0d132b;
     cursor: pointer;
-    transition: border-color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+    transition:
+        border-color 0.2s ease,
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.2s ease;
 }
 
 .o_mansmith_showcase_root .ms-bk-thumb-btn:hover {
     border-color: rgba(244, 196, 36, 0.55);
     transform: translateY(-2px);
+}
+
+.o_mansmith_showcase_root .ms-bk-thumb-btn:active {
+    transform: translateY(0) scale(0.95);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-bk-thumb-btn.is-active {
@@ -8941,10 +9362,17 @@
     background: transparent;
     color: #cbd5e1;
     cursor: pointer;
+    transition: color 0.15s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-bk-qty-stepper button:hover {
     color: #f4c424;
+    transform: scale(1.08);
+}
+
+.o_mansmith_showcase_root .ms-bk-qty-stepper button:active {
+    transform: scale(0.88);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-bk-qty-stepper span {
@@ -9068,12 +9496,18 @@
         border-color 0.2s ease,
         background-color 0.2s ease,
         color 0.2s ease,
-        transform 0.18s ease;
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-bk-toolbar .ms-ev-disc-btn:hover {
     border-color: rgba(244, 196, 36, 0.65);
     color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-bk-toolbar .ms-ev-disc-btn:active {
+    transform: scale(0.96);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-bk-toolbar .ms-ev-disc-btn.is-active {
@@ -9145,9 +9579,15 @@
 
 .o_mansmith_showcase_root .ms-bk-toolbar .ms-ev-search-wrap {
     position: relative;
-    width: min(100%, 260px);
-    min-width: 210px;
-    flex: 1 1 210px;
+    min-width: 0;
+    flex: 1 1 200px;
+}
+
+@media (min-width: 992px) {
+    .o_mansmith_showcase_root .ms-bk-toolbar .ms-ev-search-wrap {
+        flex: 0 0 260px;
+        width: 260px;
+    }
 }
 
 .o_mansmith_showcase_root .ms-bk-toolbar .ms-ev-search-input {
@@ -9261,7 +9701,10 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     background-color: #0d132b;
     box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.85);
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+    transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.24s ease,
+        box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-bk-card:hover {
@@ -9329,13 +9772,23 @@
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
-    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    transition:
+        border-color 0.18s ease,
+        background-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .o_mansmith_showcase_root .ms-bk-3d-trigger:hover {
     border-color: #f4c424;
     background-color: #f4c424;
     color: #070b1e;
+    transform: translateY(-1px);
+}
+
+.o_mansmith_showcase_root .ms-bk-3d-trigger:active {
+    transform: scale(0.94);
+    transition-duration: 0.08s;
 }
 
 .o_mansmith_showcase_root .ms-bk-card-body {

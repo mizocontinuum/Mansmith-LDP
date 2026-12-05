@@ -6,11 +6,11 @@ import { TESTIMONIALS_DATA } from "../../data/mansmith_catalog";
 import { mansmithStore } from "../../services/mansmith_store_service";
 
 const QUICK_PATHWAYS = [
-    { label: "Conferences", targetId: "conferences" },
-    { label: "Awards", targetId: "awards" },
-    { label: "Public Seminars", targetId: "practice-events" },
-    { label: "In-House", targetId: "training-group" },
-    { label: "Books", targetId: "publications" },
+    { label: "Conferences", page: "conferences", path: "#conferences" },
+    { label: "Awards", page: "awards", path: "#awards" },
+    { label: "Public Seminars", page: "events", path: "#public-seminars" },
+    { label: "In-House", page: "in-house", path: "#in-house" },
+    { label: "Books", page: "books", path: "#books" },
 ];
 
 const CRUISE_SPEED_PX_PER_SEC = 54;
@@ -67,8 +67,12 @@ export class Testimonials3D extends Component {
         this._isFocused = false;
         this._isVisible = true;
         this._isDragging = false;
+        this._dragPointerId = null;
         this._dragStartX = 0;
+        this._dragStartY = 0;
         this._dragStartScroll = 0;
+        this._dragSamples = [];
+        this._glideVelocity = 0;
         this._suppressCardClick = false;
 
         this._rafId = 0;
@@ -219,18 +223,28 @@ export class Testimonials3D extends Component {
 
             if (!this._isDragging) {
                 if (this._targetScrollPos !== null) {
-                    this._scrollPos = damp(this._scrollPos, this._targetScrollPos, 8.5, dt);
+                    this._scrollPos = damp(this._scrollPos, this._targetScrollPos, 9.5, dt);
                     this._currentSpeed = 0;
+                    this._glideVelocity = 0;
                     if (Math.abs(this._targetScrollPos - this._scrollPos) < 0.6) {
                         this._scrollPos = this._targetScrollPos;
                         this._targetScrollPos = null;
                         this._pauseUntil = now + 2600;
                     }
+                } else if (Math.abs(this._glideVelocity) > 8) {
+                    this._scrollPos += this._glideVelocity * dt;
+                    this._glideVelocity *= Math.exp(-4.8 * dt);
+                    this._currentSpeed = 0;
+                    if (Math.abs(this._glideVelocity) <= 8) {
+                        this._glideVelocity = 0;
+                        this._pauseUntil = now + 1800;
+                    }
                 } else {
+                    this._glideVelocity = 0;
                     const shouldPause =
                         this._isHovered || this._isFocused || now < this._pauseUntil;
                     const targetSpeed = shouldPause ? 0 : CRUISE_SPEED_PX_PER_SEC;
-                    this._currentSpeed = damp(this._currentSpeed, targetSpeed, 5.0, dt);
+                    this._currentSpeed = damp(this._currentSpeed, targetSpeed, 5.2, dt);
                     if (Math.abs(this._currentSpeed) > 0.1) {
                         this._scrollPos += this._currentSpeed * dt;
                     }
@@ -254,6 +268,7 @@ export class Testimonials3D extends Component {
     }
 
     _glideToTarget(targetPos, pauseMs = 2600) {
+        this._glideVelocity = 0;
         if (this.reducedMotion) {
             this._scrollPos = targetPos;
             this._targetScrollPos = null;
@@ -333,44 +348,96 @@ export class Testimonials3D extends Component {
     }
 
     onPointerDown(ev) {
-        if (ev.button !== undefined && ev.button !== 0) return;
+        if (ev.pointerType === "mouse" && ev.button !== 0) return;
+        if (ev.target && ev.target.closest("a, button")) return;
         this._isDragging = true;
+        this._dragPointerId = ev.pointerId;
         this._targetScrollPos = null;
         this._currentSpeed = 0;
+        this._glideVelocity = 0;
         this._dragStartX = ev.clientX;
+        this._dragStartY = ev.clientY;
         this._dragStartScroll = this._scrollPos;
+        this._dragSamples = [{ x: ev.clientX, t: performance.now() }];
         this._suppressCardClick = false;
         this.viewportRef.el?.classList.add("is-dragging");
+        try {
+            this.viewportRef.el?.setPointerCapture?.(ev.pointerId);
+        } catch {
+            /* ignore */
+        }
     }
 
     onPointerMove(ev) {
-        if (!this._isDragging) return;
+        if (!this._isDragging || ev.pointerId !== this._dragPointerId) return;
         const dx = ev.clientX - this._dragStartX;
-        if (Math.abs(dx) > 6) {
+        const dy = ev.clientY - this._dragStartY;
+        if (!this._suppressCardClick && Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy)) {
             this._suppressCardClick = true;
         }
         this._scrollPos = this._dragStartScroll - dx;
+        const now = performance.now();
+        this._dragSamples.push({ x: ev.clientX, t: now });
+        while (this._dragSamples.length > 2 && now - this._dragSamples[0].t > 95) {
+            this._dragSamples.shift();
+        }
         this._normalizeScroll();
         this._syncActiveIndex();
         this._applyTrackTransform();
     }
 
     onPointerUp(ev) {
-        if (!this._isDragging) return;
+        if (!this._isDragging || ev.pointerId !== this._dragPointerId) return;
         this._isDragging = false;
         this.viewportRef.el?.classList.remove("is-dragging");
+        try {
+            if (this.viewportRef.el?.hasPointerCapture?.(ev.pointerId)) {
+                this.viewportRef.el.releasePointerCapture(ev.pointerId);
+            }
+        } catch {
+            /* ignore */
+        }
+
         const dx = ev.clientX - this._dragStartX;
-        if (Math.abs(dx) > 36) {
+        if (Math.abs(dx) > 24) {
             this._suppressCardClick = true;
         }
-        this._pauseUntil = performance.now() + 2200;
+
+        let releaseVelocity = 0;
+        if (!this.reducedMotion && this._dragSamples.length >= 2) {
+            const first = this._dragSamples[0];
+            const last = this._dragSamples[this._dragSamples.length - 1];
+            const dt = (last.t - first.t) / 1000;
+            if (dt > 0.008 && dt < 0.16) {
+                releaseVelocity = Math.max(-2200, Math.min(2200, -(last.x - first.x) / dt));
+            }
+        }
+
+        this._dragPointerId = null;
+        this._dragSamples = [];
+
+        if (Math.abs(releaseVelocity) > 85) {
+            this._glideVelocity = releaseVelocity;
+            this._pauseUntil = performance.now() + 2600;
+        } else {
+            this._pauseUntil = performance.now() + 2200;
+        }
         this._ensureLoopRunning();
     }
 
-    onPointerCancel() {
+    onPointerCancel(ev) {
         if (!this._isDragging) return;
         this._isDragging = false;
         this.viewportRef.el?.classList.remove("is-dragging");
+        try {
+            if (ev?.pointerId != null && this.viewportRef.el?.hasPointerCapture?.(ev.pointerId)) {
+                this.viewportRef.el.releasePointerCapture(ev.pointerId);
+            }
+        } catch {
+            /* ignore */
+        }
+        this._dragPointerId = null;
+        this._dragSamples = [];
         this._pauseUntil = performance.now() + 1500;
     }
 
@@ -380,15 +447,25 @@ export class Testimonials3D extends Component {
         ev.preventDefault();
         this._targetScrollPos = null;
         this._currentSpeed = 0;
-        this._scrollPos += delta;
-        this._normalizeScroll();
-        this._syncActiveIndex();
-        this._applyTrackTransform();
-        this._pauseUntil = performance.now() + 2000;
+        if (this.reducedMotion) {
+            this._scrollPos += delta;
+            this._normalizeScroll();
+            this._syncActiveIndex();
+            this._applyTrackTransform();
+        } else {
+            this._glideVelocity = Math.max(-2200, Math.min(2200, this._glideVelocity + delta * 5.2));
+            this._ensureLoopRunning();
+        }
+        this._pauseUntil = performance.now() + 2200;
     }
 
-    jumpTo(sectionId) {
-        mansmithStore.scrollToSection(sectionId);
+    jumpTo(link) {
+        if (link && typeof link === "object" && link.page) {
+            mansmithStore.openPage(link.page, null, link.path || null);
+            return;
+        }
+        const targetId = typeof link === "string" ? link : link?.targetId;
+        mansmithStore.scrollToSection(targetId);
     }
 }
 

@@ -104,10 +104,11 @@
                         <div
                             t-ref="confTrack"
                             t-on-scroll="syncConfMetrics"
-                            t-on-mousedown="onConfMouseDown"
-                            t-on-mousemove="onConfMouseMove"
-                            t-on-mouseup="onConfMouseStop"
-                            t-on-mouseleave="onConfMouseStop"
+                            t-on-pointerdown="onConfPointerDown"
+                            t-on-pointermove="onConfPointerMove"
+                            t-on-pointerup="onConfPointerUp"
+                            t-on-pointercancel="onConfPointerCancel"
+                            t-on-mouseleave="onConfPointerCancel"
                             role="region"
                             aria-roledescription="carousel"
                             aria-label="Mansmith Conferences horizontal track"
@@ -242,6 +243,10 @@
                             aria-valuemax="100"
                             t-att-aria-valuenow="Math.round(state.confScrollProgress * 100)"
                             t-on-click="onConfScrubClick"
+                            t-on-pointerdown="onConfScrubPointerDown"
+                            t-on-pointermove="onConfScrubPointerMove"
+                            t-on-pointerup="onConfScrubPointerUp"
+                            t-on-pointercancel="onConfScrubPointerUp"
                             class="ms-scrubber"
                         >
                             <div class="ms-scrubber-thumb" t-att-style="confThumbStyle"/>
@@ -339,10 +344,11 @@
                         <div
                             t-ref="awardTrack"
                             t-on-scroll="syncAwardMetrics"
-                            t-on-mousedown="onAwardMouseDown"
-                            t-on-mousemove="onAwardMouseMove"
-                            t-on-mouseup="onAwardMouseStop"
-                            t-on-mouseleave="onAwardMouseStop"
+                            t-on-pointerdown="onAwardPointerDown"
+                            t-on-pointermove="onAwardPointerMove"
+                            t-on-pointerup="onAwardPointerUp"
+                            t-on-pointercancel="onAwardPointerCancel"
+                            t-on-mouseleave="onAwardPointerCancel"
                             role="region"
                             aria-roledescription="carousel"
                             aria-label="Mansmith Awards horizontal track"
@@ -449,6 +455,10 @@
                             aria-valuemax="100"
                             t-att-aria-valuenow="Math.round(state.awardScrollProgress * 100)"
                             t-on-click="onAwardScrubClick"
+                            t-on-pointerdown="onAwardScrubPointerDown"
+                            t-on-pointermove="onAwardScrubPointerMove"
+                            t-on-pointerup="onAwardScrubPointerUp"
+                            t-on-pointercancel="onAwardScrubPointerUp"
                             class="ms-scrubber"
                         >
                             <div class="ms-scrubber-thumb" t-att-style="awardThumbStyle"/>

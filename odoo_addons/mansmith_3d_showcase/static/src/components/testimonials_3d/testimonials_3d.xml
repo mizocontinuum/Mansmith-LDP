@@ -112,8 +112,8 @@
                 <nav aria-label="Program quick navigation" class="ms-quick-dock-grid">
                     <t t-foreach="quickPathways" t-as="link" t-key="link.label">
                         <a
-                            t-att-href="'#' + link.targetId"
-                            t-on-click.prevent="() => this.jumpTo(link.targetId)"
+                            t-att-href="link.path"
+                            t-on-click.prevent="() => this.jumpTo(link)"
                             class="ms-dock-link"
                         >
                             <span class="ms-dock-label" t-esc="link.label"/>
