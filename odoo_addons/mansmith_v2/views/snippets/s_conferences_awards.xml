@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="s_mansmith_conferences_awards" name="Mansmith Conferences &amp; Awards">
+        <section class="s_mansmith_conferences_awards o_not_editable" data-name="Mansmith Conferences &amp; Awards">
+            <owl-component name="mansmith_v2.ConferencesAwards" props='{}'/>
+        </section>
+    </template>
+</odoo>

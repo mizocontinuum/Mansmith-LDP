@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="mansmith_showcase_page_template" name="Mansmith Executive Showcase">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <owl-component name="mansmith_v2.ShowcaseApp" props='{}'/>
+            </div>
+        </t>
+    </template>
+
+    <record id="mansmith_showcase_view" model="ir.ui.view">
+        <field name="name">Mansmith Executive Showcase Page</field>
+        <field name="type">qweb</field>
+        <field name="key">mansmith_v2.mansmith_showcase_page_template</field>
+        <field name="arch" type="xml">
+            <t t-call="mansmith_v2.mansmith_showcase_page_template"/>
+        </field>
+    </record>
+
+    <record id="mansmith_showcase_page" model="website.page">
+        <field name="name">Mansmith Showcase</field>
+        <field name="is_published" eval="True"/>
+        <field name="url">/mansmith-showcase</field>
+        <field name="view_id" ref="mansmith_showcase_view"/>
+        <field name="website_indexed" eval="True"/>
+    </record>
+</odoo>

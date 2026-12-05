@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mansmith_v2.TrainingGroup">
+        <section
+            id="training-group"
+            aria-labelledby="training-group-heading"
+            class="o_mansmith_showcase_root ms-tg-section"
+        >
+            <div aria-hidden="true" class="ms-grid-bg"/>
+            <div aria-hidden="true" class="ms-tg-aura"/>
+
+            <div class="ms-container ms-section-pad">
+                <div class="ms-ca-header">
+                    <div>
+                        <p class="ms-eyebrow">Mansmith Learning Ecosystem</p>
+                        <h2 id="training-group-heading" class="ms-title">Mansmith Training Group</h2>
+                        <p class="ms-lead">
+                            Five specialized training institutions serving enterprise teams,
+                            innovation hubs, growing SMEs, and next-generation leaders.
+                        </p>
+                    </div>
+
+                    <div role="tablist" aria-label="Filter Mansmith Training Group divisions" class="ms-filter-tabs">
+                        <t t-foreach="tracks" t-as="track" t-key="track">
+                            <button
+                                type="button"
+                                role="tab"
+                                t-att-aria-selected="state.activeTrack === track ? 'true' : 'false'"
+                                t-on-click="() => this.onSelectTrack(track)"
+                                t-att-class="state.activeTrack === track ? 'ms-filter-tab is-active' : 'ms-filter-tab'"
+                                t-esc="getTrackLabel(track)"
+                            />
+                        </t>
+                    </div>
+                </div>
+
+                <div t-att-class="gridClass">
+                    <t t-foreach="filteredDivisions" t-as="division" t-key="division.id">
+                        <article
+                            t-on-click="() => this.onSelectDivision(division)"
+                            class="ms-tg-card"
+                        >
+                            <div aria-hidden="true" class="ms-tg-hairline" t-att-style="getAccentStyle(division)"/>
+
+                            <div class="ms-plinth-stage is-tg">
+                                <div aria-hidden="true" class="ms-tg-plinth-glow" t-att-style="getGlowStyle(division)"/>
+                                <div class="ms-plinth-white is-tg">
+                                    <t t-if="division.logoKey === 'in-house'">
+                                        <div class="ms-tg-inhouse">
+                                            <span>In-house</span>
+                                            <span>seminar</span>
+                                        </div>
+                                    </t>
+                                    <t t-elif="division.logoKey === 'continuum'">
+                                        <div class="ms-mark-row">
+                                            <svg viewBox="0 0 46 52" width="40" height="44" aria-hidden="true">
+                                                <path d="M23 4 C31 14 40 22 40 31 A17 17 0 1 1 6 31 C6 22 15 14 23 4 Z" fill="none" stroke="#2395B8" stroke-width="2.6"/>
+                                                <circle cx="23" cy="25" r="5.5" fill="none" stroke="#133E68" stroke-width="2.4"/>
+                                                <circle cx="23" cy="35" r="6.2" fill="none" stroke="#2395B8" stroke-width="2.4"/>
+                                                <path d="M28 24 C31 28 31 33 27 37" fill="none" stroke="#133E68" stroke-width="2.2" stroke-linecap="round"/>
+                                            </svg>
+                                            <div class="ms-mark-left">
+                                                <span class="ms-tg-continuum-kicker">CONTINUUM</span>
+                                                <span class="ms-tg-continuum-sub">ACADEMY INC.</span>
+                                            </div>
+                                        </div>
+                                    </t>
+                                    <t t-elif="division.logoKey === 'day8'">
+                                        <div class="ms-mark-col">
+                                            <div class="ms-tg-day8-wrap">
+                                                <span class="ms-tg-day8-word">Day 8</span>
+                                                <svg viewBox="0 0 28 28" width="24" height="24" class="ms-tg-day8-leaf" aria-hidden="true">
+                                                    <path d="M2 8 C12 4, 22 10, 18 22 C15 14, 10 11, 2 8 Z" fill="#E8B931"/>
+                                                    <path d="M10 16 C18 12, 26 6, 25 2 C22 11, 18 19, 10 24 Z" fill="#4E7E85"/>
+                                                </svg>
+                                            </div>
+                                            <span class="ms-mark-micro">Business Academy</span>
+                                        </div>
+                                    </t>
+                                    <t t-elif="division.logoKey === 'sensei'">
+                                        <div class="ms-mark-col">
+                                            <svg viewBox="0 0 64 40" width="56" height="36" aria-hidden="true">
+                                                <path d="M24 4 L12 16 L24 26 L16 34 L26 34 L36 25 L24 15 L34 4 Z" fill="#2BB673"/>
+                                                <path d="M34 11 L44 21 L34 31 L40 31 L50 21 L40 11 Z" fill="#28A9E0"/>
+                                                <path d="M44 13 L52 21 L44 29 L49 29 L57 21 L49 13 Z" fill="#1B82C5"/>
+                                            </svg>
+                                            <span class="ms-tg-sensei-word">SENSEI ACADEMY</span>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="ms-mark-col">
+                                            <span class="ms-tg-coach-word">coach</span>
+                                            <span aria-hidden="true" class="ms-tg-coach-rule"/>
+                                            <span class="ms-tg-coach-sub">institute</span>
+                                            <span class="ms-tg-coach-cap">Corporate Achievers Institute</span>
+                                        </div>
+                                    </t>
+                                </div>
+
+                                <svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" class="ms-plinth-wedge">
+                                    <polygon points="0,36 400,0 400,36" fill="#0d132b"/>
+                                </svg>
+                            </div>
+
+                            <div class="ms-plinth-body">
+                                <div>
+                                    <p class="ms-plinth-kicker ms-tabular">
+                                        <t t-esc="division.index"/> · <t t-esc="division.shortLabel"/>
+                                    </p>
+                                    <h3 class="ms-plinth-title" t-esc="division.name"/>
+                                    <p class="ms-plinth-desc" t-esc="division.tagline"/>
+                                </div>
+
+                                <div class="ms-plinth-footer">
+                                    <button
+                                        type="button"
+                                        t-on-click.stop="() => this.onSelectDivision(division)"
+                                        class="ms-btn-gold-ghost is-full"
+                                    >
+                                        <span>Learn More</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path d="M5 12h14"/>
+                                            <path d="m12 5 7 7-7 7"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    </t>
+                </div>
+            </div>
+        </section>
+    </t>
+</templates>

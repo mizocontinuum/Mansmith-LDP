@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="s_mansmith_publications" name="Mansmith Mentor Books Showcase">
+        <section class="s_mansmith_publications o_not_editable" data-name="Mansmith Publications">
+            <owl-component name="mansmith_v2.PublicationsShowcase" props='{"inquiryUrl": "/contactus"}'/>
+        </section>
+    </template>
+</odoo>

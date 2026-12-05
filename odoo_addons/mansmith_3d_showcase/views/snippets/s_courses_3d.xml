@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<odoo>
-    <template id="s_mansmith_courses_3d" name="Mansmith Courses 3D Prism">
-        <section class="s_mansmith_courses_3d o_not_editable" data-name="Mansmith Courses 3D">
-            <owl-component name="mansmith_3d_showcase.Courses3D" props='{}'/>
-        </section>
-    </template>
-</odoo>
