@@ -176,7 +176,17 @@
                 <div t-if="state.mobileMenuOpen" class="ms-mobile-drawer">
                     <nav aria-label="Mobile navigation" class="ms-mobile-nav-grid">
                         <t t-foreach="navItems" t-as="item" t-key="item.key">
+                            <a
+                                t-if="item.href"
+                                t-att-href="item.href"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                t-on-click="onExternalNavClick"
+                                t-att-class="getMobileNavItemClass(item)"
+                                t-esc="item.label"
+                            />
                             <button
+                                t-else=""
                                 type="button"
                                 t-on-click="() => this.onNavClick(item)"
                                 t-att-class="getMobileNavItemClass(item)"
@@ -204,7 +214,17 @@
                     <div class="ms-navbar-nav-row">
                         <nav aria-label="Main navigation" class="ms-nav-links">
                             <t t-foreach="navItems" t-as="item" t-key="item.key">
+                                <a
+                                    t-if="item.href"
+                                    t-att-href="item.href"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    t-on-click="onExternalNavClick"
+                                    t-att-class="getNavItemClass(item)"
+                                    t-esc="item.label"
+                                />
                                 <button
+                                    t-else=""
                                     type="button"
                                     t-on-click="() => this.onNavClick(item)"
                                     t-att-aria-current="isNavItemActive(item) ? 'page' : undefined"

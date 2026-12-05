@@ -27,6 +27,14 @@
                     <InHousePage/>
                     <FooterCinema/>
                 </t>
+                <t t-elif="store.activePage === 'books'">
+                    <BooksPage/>
+                    <FooterCinema/>
+                </t>
+                <t t-elif="store.activePage === 'privacy'">
+                    <PrivacyPolicyPage/>
+                    <FooterCinema/>
+                </t>
                 <t t-else="">
                     <FeaturedEvents/>
                     <Testimonials3D showQuickDock="true"/>

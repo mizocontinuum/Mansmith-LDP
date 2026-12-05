@@ -4,6 +4,7 @@ import { Component, onMounted, onWillUnmount, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import {
     AWARD_PROGRAMS,
+    BOOKS_ECOMMERCE_CATALOG,
     CONFERENCES_CATALOG,
     formatPhp,
     SEMINAR_PROGRAMS,
@@ -106,9 +107,22 @@ export class DrawersAndModals extends Component {
         ).slice(0, 3);
     }
 
+    get matchingBooks() {
+        const q = this.state.searchQuery.trim().toLowerCase();
+        return BOOKS_ECOMMERCE_CATALOG.filter(
+            (b) =>
+                !q ||
+                b.title.toLowerCase().includes(q) ||
+                b.subtitle.toLowerCase().includes(q) ||
+                b.author.toLowerCase().includes(q) ||
+                b.category.toLowerCase().includes(q)
+        ).slice(0, 3);
+    }
+
     get totalSearchMatches() {
         return (
             this.matchingPrograms.length +
+            this.matchingBooks.length +
             this.matchingConferences.length +
             this.matchingAwards.length +
             this.matchingDivisions.length
@@ -144,6 +158,11 @@ export class DrawersAndModals extends Component {
     onCloseCart() {
         this.state.orderPlaced = false;
         this.store.cartOpen = false;
+    }
+
+    onBrowseBooksFromBag() {
+        this.onCloseCart();
+        this.store.openBookStore();
     }
 
     async onCheckoutSubmit() {
@@ -276,6 +295,11 @@ export class DrawersAndModals extends Component {
     onSearchPickDivision(division) {
         this.store.searchOpen = false;
         this.store.openDivision(division);
+    }
+
+    onSearchPickBook(book) {
+        this.store.searchOpen = false;
+        this.store.openBookStore(book.id);
     }
 }
 

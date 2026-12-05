@@ -42,9 +42,9 @@ export class MansmithNavbar extends Component {
             { key: "awards", label: "Awards", page: "awards" },
             { key: "events", label: "Public Schedule", page: "events" },
             { key: "in-house", label: "In House", page: "in-house" },
-            { key: "books", label: "Books", targetId: "publications", featured: true },
-            { key: "articles", label: "Articles", targetId: "testimonials" },
-            { key: "privacy", label: "Privacy Policy", action: "privacy" },
+            { key: "books", label: "Books", page: "books" },
+            { key: "articles", label: "Articles", href: "https://josiahgo.com/" },
+            { key: "privacy", label: "Privacy Policy", page: "privacy" },
         ];
 
         this._manualNavLockUntil = 0;
@@ -85,7 +85,9 @@ export class MansmithNavbar extends Component {
                 this.store.activePage === "conferences" ||
                 this.store.activePage === "awards" ||
                 this.store.activePage === "events" ||
-                this.store.activePage === "in-house"
+                this.store.activePage === "in-house" ||
+                this.store.activePage === "books" ||
+                this.store.activePage === "privacy"
             ) {
                 this.store.activeNav = this.store.activePage;
                 return;
@@ -166,6 +168,10 @@ export class MansmithNavbar extends Component {
     }
 
     isNavItemActive(item) {
+        if (item.href) return false;
+        if (this.store.activePage === "home") {
+            return item.key === (this.store.activeNav || "home");
+        }
         return item.key === this.store.activePage;
     }
 
@@ -180,8 +186,12 @@ export class MansmithNavbar extends Component {
         const classes = ["ms-mobile-nav-item"];
         if (item.featured) classes.push("is-featured");
         if (this.isNavItemActive(item)) classes.push("is-active");
-        if (item.action === "privacy") classes.push("is-muted");
         return classes.join(" ");
+    }
+
+    onExternalNavClick() {
+        this.state.mobileMenuOpen = false;
+        this.state.socialPopoverOpen = false;
     }
 
     onNavClick(item) {

@@ -123,7 +123,7 @@
                                 <path d="M3 6h18"/>
                                 <path d="M16 10a4 4 0 0 1-8 0"/>
                             </svg>
-                            <h3 class="ms-drawer-title">Registration Bag</h3>
+                            <h3 class="ms-drawer-title">Order &amp; Registration Bag</h3>
                         </div>
                         <button type="button" t-on-click="onCloseCart" aria-label="Close bag" class="ms-close-btn">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -148,10 +148,15 @@
 
                         <div t-elif="store.cartItems.length === 0" class="ms-drawer-state-card">
                             <p class="ms-state-title">Your bag is empty</p>
-                            <p class="ms-state-copy">Select a 2026 seminar seat to prepare your registration.</p>
-                            <a href="#featured-events" t-on-click="onCloseCart" class="ms-btn-outline">
-                                Browse Upcoming Seminars
-                            </a>
+                            <p class="ms-state-copy">Select a 2026 seminar seat or mentor book volume to prepare your order.</p>
+                            <div class="ms-btn-cluster">
+                                <a href="#featured-events" t-on-click="onCloseCart" class="ms-btn-outline">
+                                    Browse Seminars
+                                </a>
+                                <button type="button" t-on-click="onBrowseBooksFromBag" class="ms-btn-gold">
+                                    Browse Books
+                                </button>
+                            </div>
                         </div>
 
                         <div t-else="" class="ms-cart-list">
@@ -159,7 +164,7 @@
                                 <div class="ms-cart-item">
                                     <div class="ms-cart-item-top">
                                         <div>
-                                            <span class="ms-eyebrow is-xs">Seminar Seat</span>
+                                            <span class="ms-eyebrow is-xs" t-esc="item.kind === 'book' ? 'Print Edition' : 'Seminar Seat'"/>
                                             <h4 class="ms-cart-item-title" t-esc="item.title"/>
                                             <p class="ms-cart-item-sub" t-esc="item.subtitle"/>
                                         </div>
@@ -597,6 +602,23 @@
                                                 <span class="ms-search-row-title" t-esc="aw.name"/>
                                                 <span class="ms-search-row-sub">
                                                     <t t-esc="aw.acronym"/> · <t t-esc="aw.cadence"/>
+                                                </span>
+                                            </div>
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-gold-text"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                                        </button>
+                                    </t>
+                                </div>
+                            </div>
+
+                            <div t-if="matchingBooks.length &gt; 0">
+                                <p class="ms-eyebrow is-xs">Mansmith Mentor Books</p>
+                                <div class="ms-search-group-list">
+                                    <t t-foreach="matchingBooks" t-as="bk" t-key="bk.id">
+                                        <button type="button" t-on-click="() => this.onSearchPickBook(bk)" class="ms-search-row">
+                                            <div>
+                                                <span class="ms-search-row-title" t-esc="bk.title"/>
+                                                <span class="ms-search-row-sub ms-tabular">
+                                                    <t t-esc="bk.category"/> · <t t-esc="bk.author"/> · <t t-esc="formatPrice(bk.pricePhp)"/>
                                                 </span>
                                             </div>
                                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-gold-text"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>

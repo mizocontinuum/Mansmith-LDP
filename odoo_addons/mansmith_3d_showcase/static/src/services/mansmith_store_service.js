@@ -41,6 +41,12 @@ function loadInitialPage() {
         if (hash === "#in-house-page" || hash === "#in-house" || hash === "#inhouse") {
             return "in-house";
         }
+        if (hash === "#privacy-policy" || hash === "#privacy" || hash === "#privacy-page") {
+            return "privacy";
+        }
+        if (hash === "#books" || hash === "#books-page" || hash === "#bookstore") {
+            return "books";
+        }
     } catch {
         // Ignore location access restrictions
     }
@@ -88,12 +94,15 @@ function createMansmithStore() {
         memberEmail: "",
         inquiryTopic: "2026 Mansmith Prosperity Forum",
         activePage: initialPage,
+        selectedBookId: null,
         activeNav:
             initialPage === "about" ||
             initialPage === "conferences" ||
             initialPage === "awards" ||
             initialPage === "events" ||
-            initialPage === "in-house"
+            initialPage === "in-house" ||
+            initialPage === "books" ||
+            initialPage === "privacy"
                 ? initialPage
                 : "home",
         programsCatalog: SEMINAR_PROGRAMS.map((p) => ({ ...p })),
@@ -160,18 +169,42 @@ function createMansmithStore() {
             store.toastLabel = null;
         },
 
-        addCartItem(newItem, openDrawerImmediately = false) {
+        addCartItem(newItem, openDrawerImmediately = false, qtyToAdd = 1) {
+            const count = Math.max(1, Number(qtyToAdd) || 1);
             const existing = store.cartItems.find((i) => i.id === newItem.id);
             if (existing) {
-                existing.quantity += 1;
+                existing.quantity += count;
             } else {
-                store.cartItems.push({ ...newItem, quantity: 1 });
+                store.cartItems.push({ ...newItem, quantity: count });
             }
             if (openDrawerImmediately) {
                 store.cartOpen = true;
             } else {
-                store.showToast(newItem.title);
+                store.showToast(
+                    count > 1 ? `${count}× ${newItem.title}` : newItem.title
+                );
             }
+        },
+
+        addBook(book, quantity = 1, openDrawerImmediately = false) {
+            store.addCartItem(
+                {
+                    id: book.id,
+                    kind: "book",
+                    title: book.title,
+                    subtitle: `${book.author} · ${book.edition}`,
+                    pricePhp: book.pricePhp,
+                },
+                openDrawerImmediately,
+                quantity
+            );
+        },
+
+        openBookStore(bookId = null) {
+            if (bookId) {
+                store.selectedBookId = bookId;
+            }
+            store.openPage("books");
         },
 
         reserveFeaturedEvent(ev) {
@@ -245,14 +278,20 @@ function createMansmithStore() {
                           ? "events"
                           : page === "in-house"
                             ? "in-house"
-                            : "home";
+                            : page === "books"
+                              ? "books"
+                              : page === "privacy"
+                                ? "privacy"
+                                : "home";
             store.activePage = nextPage;
             if (
                 nextPage === "about" ||
                 nextPage === "conferences" ||
                 nextPage === "awards" ||
                 nextPage === "events" ||
-                nextPage === "in-house"
+                nextPage === "in-house" ||
+                nextPage === "books" ||
+                nextPage === "privacy"
             ) {
                 store.activeNav = nextPage;
                 const nextHash =
@@ -264,7 +303,11 @@ function createMansmithStore() {
                             ? "#awards"
                             : nextPage === "events"
                               ? "#events"
-                              : "#in-house";
+                              : nextPage === "in-house"
+                                ? "#in-house"
+                                : nextPage === "books"
+                                  ? "#books"
+                                  : "#privacy-policy";
                 try {
                     window.history?.replaceState?.(null, "", nextHash);
                 } catch {

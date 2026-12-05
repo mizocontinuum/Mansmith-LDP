@@ -23,6 +23,14 @@ const ENGAGEMENT_STEPS = [
     },
 ];
 
+const ENGAGEMENT_OPTIONS = [
+    "In-House Training Program",
+    "Executive Coaching",
+    "Customized Corporate Workshop",
+    "Sales & Channel Enablement",
+    "Keynote / Leadership Forum",
+];
+
 export class InHousePage extends Component {
     static template = "mansmith_3d_showcase.InHousePage";
     static props = {};
@@ -31,6 +39,21 @@ export class InHousePage extends Component {
         this.store = useState(mansmithStore);
         this.intro = IN_HOUSE_INTRO;
         this.engagementSteps = ENGAGEMENT_STEPS;
+        this.engagementOptions = ENGAGEMENT_OPTIONS;
+
+        this.form = useState({
+            name: "",
+            position: "",
+            company: "",
+            mobile: "+63 ",
+            email: "",
+            engagementType: "",
+            message: "",
+            errors: {},
+            formError: "",
+            submitting: false,
+            submitted: false,
+        });
     }
 
     get modules() {
@@ -39,21 +62,14 @@ export class InHousePage extends Component {
         return source.map((mod, idx) => ({
             ...mod,
             index: mod.index || String(idx + 1).padStart(2, "0"),
-            isFeaturedCurriculum: (mod.bullets || []).length >= 3,
-            cardClass:
-                (mod.bullets || []).length >= 3
-                    ? "ms-ih-card is-featured"
-                    : "ms-ih-card",
-            metaLine: [mod.pillarTag, mod.deliveryFormat || "On-Site or Live Virtual"]
-                .filter(Boolean)
-                .join(" · "),
+            iconKey:
+                mod.iconKey ||
+                (idx === 0
+                    ? "market-intelligence"
+                    : idx === 1
+                      ? "selling-process"
+                      : "time-management"),
         }));
-    }
-
-    get gridClass() {
-        return this.modules.length === 3
-            ? "ms-ih-bento is-triad"
-            : "ms-ih-bento";
     }
 
     get mailtoHref() {
@@ -62,24 +78,86 @@ export class InHousePage extends Component {
         )}`;
     }
 
-    formatStepIndex(idx) {
-        return String(idx + 1).padStart(2, "0");
-    }
-
     onBackHome() {
         this.store.openPage("home", "top");
     }
 
-    onInquireInHouse(topic = "Custom In-House Training Program") {
-        this.store.jumpToInquiry(topic);
+    clearFieldError(field) {
+        if (this.form.errors[field]) {
+            const next = { ...this.form.errors };
+            delete next[field];
+            this.form.errors = next;
+        }
+        if (this.form.formError) {
+            this.form.formError = "";
+        }
     }
 
-    onInquireModule(mod) {
-        this.store.jumpToInquiry(`In-House Training: ${mod.name}`);
+    async onSubmitConsultation() {
+        const errors = {};
+        const name = this.form.name.trim();
+        const position = this.form.position.trim();
+        const company = this.form.company.trim();
+        const email = this.form.email.trim();
+        const mobile = this.form.mobile.trim();
+        const engagementType = this.form.engagementType.trim();
+        const message = this.form.message.trim();
+
+        if (!name) errors.name = "Please enter your full name.";
+        if (!position) errors.position = "Please enter your position or title.";
+        if (!company) errors.company = "Please enter your company name.";
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            errors.email = "Please enter a valid corporate email address.";
+        }
+        if (!engagementType) {
+            errors.engagementType = "Please select a type of engagement.";
+        }
+        if (!message) {
+            errors.message = "Please share your inquiry or training objectives.";
+        }
+
+        this.form.errors = errors;
+        if (Object.keys(errors).length > 0) {
+            const firstKey = Object.keys(errors)[0];
+            const idMap = {
+                name: "ih-consult-name",
+                position: "ih-consult-position",
+                company: "ih-consult-company",
+                email: "ih-consult-email",
+                engagementType: "ih-consult-engagement",
+                message: "ih-consult-message",
+            };
+            const el = document.getElementById(idMap[firstKey]);
+            el?.focus();
+            return;
+        }
+
+        this.form.formError = "";
+        this.form.submitting = true;
+
+        const res = await this.store.submitInquiry({
+            name,
+            position,
+            organization: company,
+            email,
+            phone: mobile === "+63" ? "" : mobile,
+            topic: `In-House (${engagementType})`,
+            message: `Position: ${position}\nEngagement: ${engagementType}\n\n${message}`,
+        });
+
+        this.form.submitting = false;
+        if (res && res.ok) {
+            this.form.submitted = true;
+        } else {
+            this.form.formError = (res && res.error) || "Unable to submit your request right now. Please try again.";
+        }
     }
 
-    onOpenStrategyOutline() {
-        this.store.openOutline("prog-inhouse-strategy");
+    onResetConsultation() {
+        this.form.submitted = false;
+        this.form.errors = {};
+        this.form.formError = "";
+        this.form.message = "";
     }
 }
 

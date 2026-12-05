@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mansmith_3d_showcase.BooksPage">
+        <div class="ms-bk-page-wrap">
+            <!-- SECTION 1: 3D INTERACTIVE BOOK INSPECTOR & CONTIGUOUS BUY STAGE -->
+            <section id="books-stage" t-ref="stageAnchor" aria-labelledby="ms-bk-heading" class="ms-bk-hero-section">
+                <div class="ms-container ms-bk-inner">
+                    <!-- Breadcrumb Bar -->
+                    <div class="ms-about-topbar">
+                        <nav aria-label="Breadcrumb" class="ms-about-breadcrumb">
+                            <button type="button" t-on-click="onBackHome" class="ms-about-crumb-link">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"/>
+                                </svg>
+                                <span>Home</span>
+                            </button>
+                            <span aria-hidden="true" class="ms-about-crumb-sep">/</span>
+                            <span aria-current="page" class="ms-about-crumb-current">Books</span>
+                        </nav>
+                        <span class="ms-about-established ms-tabular">Mansmith Mentor Editions · 7 Printed Volumes</span>
+                    </div>
+
+                    <!-- Split 3D Storefront Hero -->
+                    <div class="ms-bk-studio-grid">
+                        <!-- Left Column: Live 3D Book Stage + 7-Book Thumbnail Switcher -->
+                        <div class="ms-bk-stage-col">
+                            <div class="ms-bk-canvas-card">
+                                <!-- Top Minimal Stage Bar (Zero backdrop-filter over WebGL) -->
+                                <div class="ms-bk-stage-top">
+                                    <div class="ms-bk-stage-hint">
+                                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+                                            <path d="M21 3v5h-5"/>
+                                        </svg>
+                                        <span>Drag 360° to inspect cover, spine &amp; pages</span>
+                                    </div>
+
+                                    <div class="ms-bk-stage-nav">
+                                        <span class="ms-bk-stage-counter ms-tabular" t-esc="counterLabel"/>
+                                        <button type="button" t-on-click="onPrevBook" aria-label="Previous book in 3D" class="ms-bk-icon-btn">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <path d="m15 18-6-6 6-6"/>
+                                            </svg>
+                                        </button>
+                                        <button type="button" t-on-click="onNextBook" aria-label="Next book in 3D" class="ms-bk-icon-btn">
+                                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <path d="m9 18 6-6-6-6"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 3D WebGL Canvas Mount -->
+                                <div
+                                    t-if="!state.webglUnavailable"
+                                    t-ref="stageContainer"
+                                    class="ms-bk-webgl-mount"
+                                    role="img"
+                                    t-att-aria-label="'Interactive 3D edition of ' + activeBook.title"
+                                />
+
+                                <!-- Graceful High-Res Studio Cover Fallback if WebGL Unavailable -->
+                                <div t-else="" class="ms-bk-fallback-mount">
+                                    <img
+                                        t-att-src="activeBook.coverUrl"
+                                        t-att-alt="activeBook.title + ' cover'"
+                                        class="ms-bk-fallback-cover"
+                                    />
+                                </div>
+
+                                <!-- Compact Collapsible Bottom Camera Bar -->
+                                <div t-if="!state.webglUnavailable" class="ms-bk-stage-bottom">
+                                    <div t-if="state.controlsExpanded" class="ms-bk-preset-bar" role="toolbar" aria-label="3D book camera angles">
+                                        <t t-foreach="viewModes" t-as="mode" t-key="mode.id">
+                                            <button
+                                                type="button"
+                                                t-on-click="() => this.onSetViewPreset(mode.id)"
+                                                t-att-class="state.activeView === mode.id ? 'ms-bk-preset-btn is-active' : 'ms-bk-preset-btn'"
+                                                t-esc="mode.label"
+                                            />
+                                        </t>
+
+                                        <span aria-hidden="true" class="ms-bk-bar-sep"/>
+
+                                        <button
+                                            type="button"
+                                            t-on-click="onToggleAutoRotate"
+                                            t-att-aria-pressed="state.autoRotate ? 'true' : 'false'"
+                                            t-att-class="state.autoRotate ? 'ms-bk-preset-btn is-active' : 'ms-bk-preset-btn'"
+                                        >
+                                            Auto-Spin
+                                        </button>
+
+                                        <button type="button" t-on-click="onZoomOut" aria-label="Zoom out 3D book" class="ms-bk-preset-btn">−</button>
+                                        <button type="button" t-on-click="onZoomIn" aria-label="Zoom in 3D book" class="ms-bk-preset-btn">+</button>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        t-on-click="onToggleControlsBar"
+                                        t-att-aria-expanded="state.controlsExpanded ? 'true' : 'false'"
+                                        class="ms-bk-collapse-btn"
+                                    >
+                                        <t t-esc="state.controlsExpanded ? 'Hide Controls' : '3D Controls'"/>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 7-Book Quick Volume Selector Strip -->
+                            <div class="ms-bk-thumb-strip" role="listbox" aria-label="Select book volume to inspect in 3D">
+                                <t t-foreach="allBooks" t-as="bk" t-key="bk.id">
+                                    <button
+                                        type="button"
+                                        role="option"
+                                        t-att-aria-selected="bk.id === activeBook.id ? 'true' : 'false'"
+                                        t-on-click="() => this.selectBook(bk.id, false)"
+                                        t-att-class="bk.id === activeBook.id ? 'ms-bk-thumb-btn is-active' : 'ms-bk-thumb-btn'"
+                                        t-att-title="bk.title"
+                                    >
+                                        <div class="ms-bk-thumb-img-wrap">
+                                            <img t-att-src="bk.coverUrl" t-att-alt="bk.title" loading="eager"/>
+                                        </div>
+                                        <span class="ms-bk-thumb-index ms-tabular" t-esc="bk.index"/>
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Contiguous Product Purchase Module -->
+                        <div class="ms-bk-buy-panel">
+                            <div class="ms-bk-buy-header">
+                                <p class="ms-eyebrow">
+                                    <t t-esc="activeBook.category"/> · <t t-esc="activeBook.edition"/>
+                                </p>
+                                <h1 id="ms-bk-heading" class="ms-bk-title" t-esc="activeBook.title"/>
+                                <p class="ms-bk-subtitle" t-esc="activeBook.subtitle"/>
+                                <p class="ms-bk-author" t-esc="activeBook.author"/>
+                            </div>
+
+                            <div class="ms-bk-price-row">
+                                <span class="ms-bk-price ms-tabular" t-esc="formatPrice(activeBook.pricePhp)"/>
+                                <span class="ms-bk-stock-line">
+                                    <t t-esc="activeBook.stockStatus"/> · Ships Nationwide
+                                </span>
+                            </div>
+
+                            <p class="ms-bk-summary" t-esc="activeBook.summary"/>
+
+                            <ul class="ms-bk-highlights" aria-label="Book highlights">
+                                <t t-foreach="activeBook.highlights" t-as="hl" t-key="hl">
+                                    <li>
+                                        <span aria-hidden="true" class="ms-diamond"/>
+                                        <span t-esc="hl"/>
+                                    </li>
+                                </t>
+                            </ul>
+
+                            <!-- Tabular Edition Spec Strip -->
+                            <dl class="ms-bk-specs">
+                                <div class="ms-bk-spec-cell">
+                                    <dt>Format</dt>
+                                    <dd>Print Edition</dd>
+                                </div>
+                                <div class="ms-bk-spec-cell">
+                                    <dt>Length</dt>
+                                    <dd class="ms-tabular"><t t-esc="activeBook.pages"/> Pages</dd>
+                                </div>
+                                <div class="ms-bk-spec-cell">
+                                    <dt>Size · SKU</dt>
+                                    <dd class="ms-tabular"><t t-esc="activeBook.dimensions"/> · <t t-esc="activeBook.sku"/></dd>
+                                </div>
+                            </dl>
+
+                            <!-- Primary Purchase Controls -->
+                            <div class="ms-bk-purchase-controls">
+                                <div class="ms-bk-qty-stepper" aria-label="Quantity selector">
+                                    <button
+                                        type="button"
+                                        t-on-click="() => this.onStepQuantity(-1)"
+                                        aria-label="Decrease book quantity"
+                                    >
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+                                    </button>
+                                    <span class="ms-tabular" t-esc="state.quantity"/>
+                                    <button
+                                        type="button"
+                                        t-on-click="() => this.onStepQuantity(1)"
+                                        aria-label="Increase book quantity"
+                                    >
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                                    </button>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    t-on-click="onAddActiveBookToBag"
+                                    class="ms-btn-gold ms-btn-sheen ms-bk-add-primary"
+                                >
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                                        <path d="M3 6h18"/>
+                                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                                    </svg>
+                                    <span t-if="state.justAddedId === activeBook.id">Added to Bag</span>
+                                    <span t-else="">Add to Bag · <span class="ms-tabular" t-esc="activeLineTotalFormatted"/></span>
+                                </button>
+                            </div>
+
+                            <div class="ms-bk-secondary-actions">
+                                <a
+                                    t-att-href="activeBook.shopeeUrl"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="ms-btn-outline ms-bk-shopee-btn"
+                                >
+                                    <span>Buy on Shopee</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M15 3h6v6"/>
+                                        <path d="M10 14 21 3"/>
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                    </svg>
+                                </a>
+
+                                <button
+                                    type="button"
+                                    t-on-click="() => this.onSetViewPreset('spine')"
+                                    class="ms-bk-text-btn"
+                                >
+                                    Inspect Spine in 3D
+                                </button>
+
+                                <button
+                                    t-if="store.bagCount &gt; 0"
+                                    type="button"
+                                    t-on-click="onOpenBag"
+                                    class="ms-bk-text-btn is-gold ms-tabular"
+                                >
+                                    View Order Bag (<t t-esc="store.bagCount"/>)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: ALL 7 MENTOR BOOKS E-COMMERCE CATALOG GRID -->
+            <section id="books-catalog" aria-labelledby="ms-bk-catalog-heading" class="ms-bk-catalog-section">
+                <div class="ms-container">
+                    <div class="ms-bk-catalog-head">
+                        <div>
+                            <p class="ms-eyebrow">Official Print Collection</p>
+                            <h2 id="ms-bk-catalog-heading" class="ms-title">Browse All Mentor Volumes</h2>
+                        </div>
+                        <span class="ms-ev-result-count ms-tabular" t-esc="resultsSummary"/>
+                    </div>
+
+                    <!-- Filter Tabs, Sort & Search Toolbar -->
+                    <div class="ms-ev-toolbar ms-bk-toolbar">
+                        <div role="tablist" aria-label="Filter books by category" class="ms-ev-discipline-tabs">
+                            <t t-foreach="categories" t-as="cat" t-key="cat.id">
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    t-att-aria-selected="state.activeCategory === cat.id ? 'true' : 'false'"
+                                    t-on-click="() => this.onSetCategory(cat.id)"
+                                    t-att-class="state.activeCategory === cat.id ? 'ms-ev-disc-btn is-active' : 'ms-ev-disc-btn'"
+                                    t-esc="cat.label"
+                                />
+                            </t>
+                        </div>
+
+                        <div class="ms-ev-utility-controls">
+                            <div class="ms-ev-select-wrap">
+                                <label for="ms-bk-sort-select" class="ms-sr-only">Sort books</label>
+                                <select id="ms-bk-sort-select" t-model="state.sortBy" class="ms-ev-select">
+                                    <option value="featured">Featured Collection</option>
+                                    <option value="price-asc">Price: Low to High</option>
+                                    <option value="price-desc">Price: High to Low</option>
+                                    <option value="title">Title: A to Z</option>
+                                </select>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-ev-select-caret" aria-hidden="true">
+                                    <path d="m6 9 6 6 6-6"/>
+                                </svg>
+                            </div>
+
+                            <div class="ms-ev-search-wrap">
+                                <label for="ms-bk-search-input" class="ms-sr-only">Search books by title or author</label>
+                                <input
+                                    id="ms-bk-search-input"
+                                    type="search"
+                                    t-model="state.searchQuery"
+                                    placeholder="Search title or author..."
+                                    class="ms-ev-search-input"
+                                />
+                                <button
+                                    t-if="state.searchQuery"
+                                    type="button"
+                                    t-on-click="onClearSearch"
+                                    aria-label="Clear book search"
+                                    class="ms-ev-search-action"
+                                >
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M18 6 6 18"/>
+                                        <path d="m6 6 12 12"/>
+                                    </svg>
+                                </button>
+                                <span t-else="" class="ms-ev-search-icon" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="11" cy="11" r="8"/>
+                                        <path d="m21 21-4.3-4.3"/>
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Uniform 3-Column E-Commerce Grid -->
+                    <div t-if="filteredBooks.length &gt; 0" class="ms-bk-grid">
+                        <t t-foreach="filteredBooks" t-as="book" t-key="book.id">
+                            <article t-att-class="book.id === activeBook.id ? 'ms-bk-card is-inspecting' : 'ms-bk-card'">
+                                <div class="ms-bk-card-media">
+                                    <button
+                                        type="button"
+                                        t-on-click="() => this.selectBook(book.id, true)"
+                                        t-att-aria-label="'Inspect ' + book.title + ' in 3D'"
+                                        class="ms-bk-card-cover-btn"
+                                    >
+                                        <img
+                                            t-att-src="book.coverUrl"
+                                            t-att-alt="book.title + ' by ' + book.author"
+                                            loading="lazy"
+                                            class="ms-bk-card-cover-img"
+                                        />
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        t-on-click="() => this.selectBook(book.id, true)"
+                                        class="ms-bk-3d-trigger"
+                                        t-att-aria-label="'View ' + book.title + ' in 3D Studio'"
+                                    >
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+                                            <path d="M12 12l8-4.5"/>
+                                            <path d="M12 12v9"/>
+                                            <path d="M12 12L4 7.5"/>
+                                        </svg>
+                                        <span>3D View</span>
+                                    </button>
+                                </div>
+
+                                <div class="ms-bk-card-body">
+                                    <p class="ms-bk-card-kicker">
+                                        <span t-esc="book.category"/>
+                                        <span aria-hidden="true">·</span>
+                                        <span class="ms-tabular" t-esc="book.pages + ' pp'"/>
+                                    </p>
+                                    <h3 class="ms-bk-card-title">
+                                        <button
+                                            type="button"
+                                            t-on-click="() => this.selectBook(book.id, true)"
+                                            class="ms-bk-card-title-btn"
+                                            t-esc="book.title"
+                                        />
+                                    </h3>
+                                    <p class="ms-bk-card-author" t-esc="book.author"/>
+
+                                    <div class="ms-bk-card-foot">
+                                        <div class="ms-bk-card-price-wrap">
+                                            <span class="ms-bk-card-price ms-tabular" t-esc="formatPrice(book.pricePhp)"/>
+                                            <span
+                                                t-if="getBookQtyInCart(book.id) &gt; 0"
+                                                class="ms-bk-in-bag ms-tabular"
+                                                t-esc="getBookQtyInCart(book.id) + ' in bag'"
+                                            />
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            t-on-click="() => this.onAddCardBookToBag(book)"
+                                            t-att-class="state.justAddedId === book.id ? 'ms-btn-gold is-sm' : 'ms-btn-outline is-sm'"
+                                        >
+                                            <t t-esc="state.justAddedId === book.id ? 'Added' : 'Add to Bag'"/>
+                                        </button>
+                                    </div>
+                                </div>
+                            </article>
+                        </t>
+                    </div>
+
+                    <div t-else="" class="ms-ev-empty-state">
+                        <p class="ms-ev-empty-title">No matching books found</p>
+                        <p class="ms-ev-empty-copy">
+                            Try selecting another category or clearing your search query.
+                        </p>
+                        <button t-if="hasActiveFilters" type="button" t-on-click="onResetFilters" class="ms-btn-gold">
+                            Show All 7 Books
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: EXECUTIVE 7-BOOK LIBRARY BUNDLE & CORPORATE BULK ORDERS -->
+            <section aria-labelledby="ms-bk-bundle-heading" class="ms-bk-bundle-section">
+                <div class="ms-container">
+                    <div class="ms-bk-bundle-card">
+                        <div class="ms-bk-bundle-copy">
+                            <p class="ms-eyebrow">Complete Collector &amp; Team Edition</p>
+                            <h2 id="ms-bk-bundle-heading" class="ms-bk-bundle-title" t-esc="bundleOffer.title"/>
+                            <p class="ms-bk-bundle-sub" t-esc="bundleOffer.subtitle"/>
+                            <p class="ms-bk-bundle-note">
+                                Ideal for executive leadership libraries, marketing &amp; sales onboarding cohorts, and university business programs.
+                            </p>
+                        </div>
+
+                        <div class="ms-bk-bundle-action-col">
+                            <div class="ms-bk-bundle-pricing">
+                                <span class="ms-bk-bundle-compare ms-tabular" t-esc="formatPrice(bundleOffer.regularTotalPhp)"/>
+                                <span class="ms-bk-bundle-price ms-tabular" t-esc="formatPrice(bundleOffer.pricePhp)"/>
+                                <span class="ms-bk-bundle-save ms-tabular">
+                                    Save <t t-esc="formatPrice(bundleOffer.savingsPhp)"/>
+                                </span>
+                            </div>
+
+                            <div class="ms-bk-bundle-btns">
+                                <button type="button" t-on-click="onAddBundleToBag" class="ms-btn-gold ms-btn-sheen">
+                                    Add 7-Book Set to Bag
+                                </button>
+                                <button type="button" t-on-click="onBulkQuoteClick" class="ms-btn-outline">
+                                    Request Corporate Bulk Quote
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </t>
+</templates>

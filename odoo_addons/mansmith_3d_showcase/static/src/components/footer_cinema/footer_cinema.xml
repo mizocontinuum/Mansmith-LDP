@@ -128,11 +128,11 @@
                             <ul class="ms-footer-cinema-list">
                                 <li>
                                     <a
-                                        href="#publications"
-                                        t-on-click.prevent="() => this.onNavLinkClick('publications')"
+                                        href="#books"
+                                        t-on-click.prevent="() => this.onNavLinkClick({ page: 'books' })"
                                         class="ms-footer-cinema-link"
                                     >
-                                        Publications
+                                        Books &amp; Publications
                                     </a>
                                 </li>
                                 <li>
@@ -147,7 +147,7 @@
                                 <li>
                                     <button
                                         type="button"
-                                        t-on-click="onOpenPrivacy"
+                                        t-on-click="onOpenPrivacyPage"
                                         class="ms-footer-cinema-link"
                                     >
                                         Privacy Policy

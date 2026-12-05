@@ -8,6 +8,25 @@ import { mansmithStore } from "../../services/mansmith_store_service";
 const SHOPEE_STORE_URL =
     "https://shopee.ph/search?keyword=Mansmith%20and%20Fielders%20Books";
 
+const COLLECTION_HIGHLIGHTS = [
+    {
+        label: "Marketing",
+        titles: "Principles & Practices in Marketing · The 8 P's of Marketing",
+    },
+    {
+        label: "Sales & Trade",
+        titles: "Key Account Management · Trade Marketing · Distributor Management",
+    },
+    {
+        label: "Innovation",
+        titles: "The Mavericks · The Rainmakers · Marketing Breakthroughs",
+    },
+    {
+        label: "Entrepreneurship",
+        titles: "RISING · The WE Entrepreneur · Entrepreneurship",
+    },
+];
+
 export class PublicationsShowcase extends Component {
     static template = "mansmith_3d_showcase.PublicationsShowcase";
     static props = {
@@ -18,6 +37,7 @@ export class PublicationsShowcase extends Component {
         this.frameRef = useRef("galleryFrame");
         this.store = useState(mansmithStore);
         this.books = FEATURED_BOOKS;
+        this.collectionHighlights = COLLECTION_HIGHLIGHTS;
         this.booksImageUrl = ASSET_URLS.booksTote;
         this.shopeeStoreUrl = SHOPEE_STORE_URL;
 
@@ -73,6 +93,10 @@ export class PublicationsShowcase extends Component {
         this.state.tiltRy = 0;
         this.state.auraX = 0;
         this.state.auraY = 0;
+    }
+
+    onOpenBookStore() {
+        this.store.openBookStore();
     }
 
     onBulkOrdersClick() {

@@ -67,6 +67,10 @@ export class FooterCinema extends Component {
         this.store.privacyOpen = true;
     }
 
+    onOpenPrivacyPage() {
+        this.store.openPage("privacy");
+    }
+
     async onSubscribeSubmit() {
         const trimmed = this.state.email.trim();
         const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
