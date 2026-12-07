@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, onMounted, onWillUnmount, useState } from "@odoo/owl";
+import { Component, onMounted, onWillUnmount, useEffect, useRef, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import {
     AWARD_PROGRAMS,
@@ -11,7 +11,7 @@ import {
     TRAINING_GROUP_DIVISIONS,
 } from "../../data/mansmith_catalog";
 import { mansmithStore } from "../../services/mansmith_store_service";
-import { smoothScrollToY } from "../../services/motion_utils";
+import { setScrollLock, smoothScrollToY } from "../../services/motion_utils";
 
 export class DrawersAndModals extends Component {
     static template = "mansmith_v2.DrawersAndModals";
@@ -19,6 +19,7 @@ export class DrawersAndModals extends Component {
 
     setup() {
         this.store = useState(mansmithStore);
+        this.searchInputRef = useRef("searchInput");
         this.state = useState({
             showTop: false,
             delegateEmail: "",
@@ -26,6 +27,7 @@ export class DrawersAndModals extends Component {
             orderPlaced: false,
             orderReference: "",
             checkoutError: "",
+            checkoutInvalid: false,
             nameInput: this.store.memberName || "",
             emailInput: this.store.memberEmail || "",
             passwordInput: "",
@@ -33,8 +35,27 @@ export class DrawersAndModals extends Component {
             authMode: "signin", // "signin" | "signup" | "reset" | "passkey"
             resetSent: false,
             accountError: "",
+            accountInvalidField: "",
             searchQuery: "",
         });
+
+        useEffect(
+            () => {
+                setScrollLock("drawers-modals", this.hasOpenOverlay);
+            },
+            () => [this.hasOpenOverlay]
+        );
+
+        useEffect(
+            () => {
+                if (this.store.searchOpen) {
+                    window.requestAnimationFrame(() => {
+                        this.searchInputRef.el?.focus();
+                    });
+                }
+            },
+            () => [this.store.searchOpen]
+        );
 
         this._onScroll = () => {
             this.state.showTop = window.scrollY > 520;
@@ -46,7 +67,10 @@ export class DrawersAndModals extends Component {
                 this.store.searchOpen = !this.store.searchOpen;
             } else if (e.key === "Escape") {
                 this.state.orderPlaced = false;
+                this.state.checkoutInvalid = false;
+                this.state.checkoutError = "";
                 this.state.accountError = "";
+                this.state.accountInvalidField = "";
                 this.state.resetSent = false;
                 this.state.showPassword = false;
                 this.state.authMode = "signin";
@@ -63,7 +87,22 @@ export class DrawersAndModals extends Component {
         onWillUnmount(() => {
             window.removeEventListener("scroll", this._onScroll);
             window.removeEventListener("keydown", this._onKeyDown);
+            setScrollLock("drawers-modals", false);
         });
+    }
+
+    get hasOpenOverlay() {
+        return Boolean(
+            this.store.outlineProgram ||
+                this.store.cartOpen ||
+                this.store.accountOpen ||
+                this.store.privacyOpen ||
+                this.store.activeConference ||
+                this.store.activeAward ||
+                this.store.scholarOpen ||
+                this.store.activeDivision ||
+                this.store.searchOpen
+        );
     }
 
     get hasLargeGroup() {
@@ -187,13 +226,22 @@ export class DrawersAndModals extends Component {
         this.store.openBookStore();
     }
 
+    onCheckoutEmailInput() {
+        if (this.state.checkoutInvalid) {
+            this.state.checkoutInvalid = false;
+            this.state.checkoutError = "";
+        }
+    }
+
     async onCheckoutSubmit() {
         const trimmed = this.state.delegateEmail.trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+            this.state.checkoutInvalid = true;
             this.state.checkoutError =
                 "Enter a valid email address for booking confirmation.";
             return;
         }
+        this.state.checkoutInvalid = false;
         this.state.checkoutError = "";
         this.state.checkoutSubmitting = true;
         const res = await this.store.submitReservation(trimmed);
@@ -202,6 +250,7 @@ export class DrawersAndModals extends Component {
             this.state.orderReference = res.reference || "";
             this.state.orderPlaced = true;
         } else {
+            this.state.checkoutInvalid = true;
             this.state.checkoutError =
                 (res && res.error) || "Unable to complete reservation.";
         }
@@ -243,10 +292,20 @@ export class DrawersAndModals extends Component {
 
     onCloseAccount() {
         this.state.accountError = "";
+        this.state.accountInvalidField = "";
         this.state.resetSent = false;
         this.state.showPassword = false;
         this.state.authMode = "signin";
         this.store.accountOpen = false;
+    }
+
+    onAccountFieldInput(field) {
+        if (this.state.accountInvalidField === field) {
+            this.state.accountInvalidField = "";
+            this.state.accountError = "";
+        } else if (this.state.accountError) {
+            this.state.accountError = "";
+        }
     }
 
     onTogglePasswordVisibility() {
@@ -256,6 +315,7 @@ export class DrawersAndModals extends Component {
     onSetAuthMode(mode) {
         this.state.authMode = mode;
         this.state.accountError = "";
+        this.state.accountInvalidField = "";
         this.state.resetSent = false;
         this.state.showPassword = false;
     }
@@ -266,9 +326,11 @@ export class DrawersAndModals extends Component {
 
         if (this.state.authMode === "reset") {
             if (!emailValid) {
+                this.state.accountInvalidField = "email";
                 this.state.accountError = "Please enter a valid email address.";
                 return;
             }
+            this.state.accountInvalidField = "";
             this.state.accountError = "";
             this.state.resetSent = true;
             return;
@@ -276,9 +338,11 @@ export class DrawersAndModals extends Component {
 
         if (this.state.authMode === "passkey") {
             if (!emailValid) {
+                this.state.accountInvalidField = "email";
                 this.state.accountError = "Enter your account email to continue with a passkey.";
                 return;
             }
+            this.state.accountInvalidField = "";
             this.state.accountError = "";
             const displayName = this.state.nameInput.trim() || this._deriveDisplayName(email);
             this.store.signIn(displayName, email);
@@ -290,17 +354,21 @@ export class DrawersAndModals extends Component {
 
         if (this.state.authMode === "signup") {
             if (!this.state.nameInput.trim()) {
+                this.state.accountInvalidField = "name";
                 this.state.accountError = "Please enter your full name.";
                 return;
             }
             if (!emailValid) {
+                this.state.accountInvalidField = "email";
                 this.state.accountError = "Please enter a valid email address.";
                 return;
             }
             if (this.state.passwordInput.length < 6) {
+                this.state.accountInvalidField = "password";
                 this.state.accountError = "Password must be at least 6 characters.";
                 return;
             }
+            this.state.accountInvalidField = "";
             this.state.accountError = "";
             this.store.signIn(this.state.nameInput.trim(), email);
             this.state.passwordInput = "";
@@ -311,14 +379,17 @@ export class DrawersAndModals extends Component {
         }
 
         if (!emailValid) {
+            this.state.accountInvalidField = "email";
             this.state.accountError = "Please enter a valid email address.";
             return;
         }
         if (!this.state.passwordInput) {
+            this.state.accountInvalidField = "password";
             this.state.accountError = "Please enter your password.";
             return;
         }
 
+        this.state.accountInvalidField = "";
         this.state.accountError = "";
         const displayName = this.state.nameInput.trim() || this._deriveDisplayName(email);
         this.store.signIn(displayName, email);
@@ -403,6 +474,11 @@ export class DrawersAndModals extends Component {
 
     onCloseSearch() {
         this.store.searchOpen = false;
+    }
+
+    onClearSearch() {
+        this.state.searchQuery = "";
+        this.searchInputRef.el?.focus();
     }
 
     onSearchPickProgram(program) {

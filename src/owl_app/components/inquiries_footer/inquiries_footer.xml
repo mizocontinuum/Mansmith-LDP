@@ -32,7 +32,13 @@
                                             </svg>
                                             <span class="ms-contact-value ms-tabular" t-esc="ch.label"/>
                                         </span>
-                                        <span class="ms-contact-tag" t-esc="ch.tag"/>
+                                        <span class="ms-contact-right">
+                                            <span class="ms-contact-tag" t-esc="ch.tag"/>
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-contact-arrow" aria-hidden="true">
+                                                <path d="M7 17 17 7"/>
+                                                <path d="M7 7h10v10"/>
+                                            </svg>
+                                        </span>
                                     </a>
                                 </t>
                             </div>
@@ -68,8 +74,10 @@
                                             type="text"
                                             required="required"
                                             t-model="state.name"
+                                            t-on-input="() => this.onFieldInput('name')"
+                                            t-att-aria-invalid="state.invalidField === 'name' ? 'true' : undefined"
                                             placeholder="Maria Santos"
-                                            class="ms-input"
+                                            t-att-class="state.invalidField === 'name' ? 'ms-input is-invalid' : 'ms-input'"
                                         />
                                     </div>
                                     <div>
@@ -92,8 +100,10 @@
                                             type="email"
                                             required="required"
                                             t-model="state.email"
+                                            t-on-input="() => this.onFieldInput('email')"
+                                            t-att-aria-invalid="state.invalidField === 'email' ? 'true' : undefined"
                                             placeholder="maria@company.ph"
-                                            class="ms-input"
+                                            t-att-class="state.invalidField === 'email' ? 'ms-input is-invalid' : 'ms-input'"
                                         />
                                     </div>
                                     <div>
@@ -102,8 +112,10 @@
                                             id="inq-phone"
                                             type="tel"
                                             t-model="state.phone"
+                                            t-on-input="() => this.onFieldInput('phone')"
+                                            t-att-aria-invalid="state.invalidField === 'phone' ? 'true' : undefined"
                                             placeholder="0917 000 0000"
-                                            class="ms-input"
+                                            t-att-class="state.invalidField === 'phone' ? 'ms-input is-invalid' : 'ms-input'"
                                         />
                                     </div>
                                 </div>
@@ -135,8 +147,10 @@
                                         rows="4"
                                         required="required"
                                         t-model="state.message"
+                                        t-on-input="() => this.onFieldInput('message')"
+                                        t-att-aria-invalid="state.invalidField === 'message' ? 'true' : undefined"
                                         placeholder="Share preferred dates, number of participants, or team goals..."
-                                        class="ms-input ms-textarea"
+                                        t-att-class="state.invalidField === 'message' ? 'ms-input ms-textarea is-invalid' : 'ms-input ms-textarea'"
                                     />
                                 </div>
 

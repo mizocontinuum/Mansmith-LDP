@@ -39,6 +39,7 @@ export class InquiriesFooter extends Component {
             topic: this.store.inquiryTopic || TOPIC_PRESETS[0],
             message: "",
             error: "",
+            invalidField: "",
             submitting: false,
             submitted: false,
         });
@@ -51,10 +52,20 @@ export class InquiriesFooter extends Component {
                 if (this.store.inquiryRequestSeq > 0 || this.store.inquiryTopic !== this.state.topic) {
                     this.state.submitted = false;
                     this.state.error = "";
+                    this.state.invalidField = "";
                 }
             },
             () => [this.store.inquiryTopic, this.store.inquiryRequestSeq]
         );
+    }
+
+    onFieldInput(field) {
+        if (this.state.invalidField === field) {
+            this.state.invalidField = "";
+            this.state.error = "";
+        } else if (this.state.error) {
+            this.state.error = "";
+        }
     }
 
     onSelectPreset(preset) {
@@ -65,20 +76,31 @@ export class InquiriesFooter extends Component {
     async onSubmit() {
         const trimmedEmail = this.state.email.trim();
         const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
+        const trimmedPhone = this.state.phone.trim();
+        const phoneDigits = trimmedPhone.replace(/\D/g, "");
 
         if (!this.state.name.trim()) {
+            this.state.invalidField = "name";
             this.state.error = "Please enter your full name.";
             return;
         }
         if (!emailValid) {
+            this.state.invalidField = "email";
             this.state.error = "Please enter a valid work email address.";
             return;
         }
+        if (trimmedPhone && phoneDigits.length < 7) {
+            this.state.invalidField = "phone";
+            this.state.error = "Please enter a complete mobile number or leave it blank.";
+            return;
+        }
         if (!this.state.message.trim()) {
+            this.state.invalidField = "message";
             this.state.error = "Please share a brief note about your inquiry.";
             return;
         }
 
+        this.state.invalidField = "";
         this.state.error = "";
         this.state.submitting = true;
 
@@ -86,7 +108,7 @@ export class InquiriesFooter extends Component {
             name: this.state.name.trim(),
             organization: this.state.organization.trim(),
             email: trimmedEmail,
-            phone: this.state.phone.trim(),
+            phone: trimmedPhone,
             topic: this.state.topic.trim() || TOPIC_PRESETS[0],
             message: this.state.message.trim(),
         });
@@ -101,11 +123,9 @@ export class InquiriesFooter extends Component {
 
     onResetInquiry() {
         this.state.submitted = false;
+        this.state.invalidField = "";
+        this.state.error = "";
         this.state.message = "";
-    }
-
-    onOpenPrivacy() {
-        this.store.privacyOpen = true;
     }
 }
 

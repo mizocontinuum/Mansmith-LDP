@@ -204,14 +204,6 @@ export class AboutPage extends Component {
             sbProgressPct: 45,
         });
 
-        this._sbDrag = {
-            active: false,
-            dragging: false,
-            pointerId: null,
-            startX: 0,
-            startY: 0,
-            startScrollLeft: 0,
-        };
         this._sbObserver = null;
         this._sbFallbackTimer = null;
         this._sbMomentum = createHorizontalMomentumController(
@@ -326,11 +318,6 @@ export class AboutPage extends Component {
 
     onOpenWhoWeArePage() {
         this.store.openPage("who-we-are");
-    }
-
-    onSpeakerSocial(speaker, network) {
-        if (this._sbMomentum.wasRecentlyDragged()) return;
-        this.store.showToast(`${speaker.name} · Mansmith Faculty (${network})`);
     }
 
     onContactDesk(topic) {

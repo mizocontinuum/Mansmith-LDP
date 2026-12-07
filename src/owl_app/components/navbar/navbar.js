@@ -82,6 +82,7 @@ export class MansmithNavbar extends Component {
 
             if (
                 this.store.activePage === "about" ||
+                this.store.activePage === "who-we-are" ||
                 this.store.activePage === "conferences" ||
                 this.store.activePage === "awards" ||
                 this.store.activePage === "events" ||
@@ -89,7 +90,8 @@ export class MansmithNavbar extends Component {
                 this.store.activePage === "books" ||
                 this.store.activePage === "privacy"
             ) {
-                this.store.activeNav = this.store.activePage;
+                this.store.activeNav =
+                    this.store.activePage === "who-we-are" ? "about" : this.store.activePage;
                 return;
             }
 
@@ -159,6 +161,13 @@ export class MansmithNavbar extends Component {
         return this.isLightMode ? "Switch to dark mode" : "Switch to light mode";
     }
 
+    get searchShortcutLabel() {
+        if (typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "")) {
+            return "⌘K";
+        }
+        return "Ctrl K";
+    }
+
     get spacerStyle() {
         return `height: ${this.state.navHeight}px;`;
     }
@@ -171,6 +180,9 @@ export class MansmithNavbar extends Component {
         if (item.href) return false;
         if (this.store.activePage === "home") {
             return item.key === (this.store.activeNav || "home");
+        }
+        if (this.store.activePage === "who-we-are") {
+            return item.key === "about";
         }
         return item.key === this.store.activePage;
     }
@@ -201,10 +213,6 @@ export class MansmithNavbar extends Component {
     }
 
     onNavClick(item) {
-        if (item.action === "privacy") {
-            this.onOpenPrivacy();
-            return;
-        }
         if (item.page) {
             this.navigateToPage(item.page, item.path);
             return;
@@ -217,10 +225,6 @@ export class MansmithNavbar extends Component {
         this.state.mobileMenuOpen = false;
         this.state.socialPopoverOpen = false;
         this.store.openPage(page, null, hashOverride);
-    }
-
-    navigateToAbout() {
-        this.navigateToPage("about", "#about-us");
     }
 
     navigateTo(key, sectionId, hashOverride = null) {
@@ -263,18 +267,8 @@ export class MansmithNavbar extends Component {
         this.store.accountOpen = true;
     }
 
-    onOpenPrivacy() {
-        this.state.mobileMenuOpen = false;
-        this.state.socialPopoverOpen = false;
-        this.store.privacyOpen = true;
-    }
-
     onToggleBanner() {
         this.state.bannerVisible = !this.state.bannerVisible;
-    }
-
-    onDismissBanner() {
-        this.state.bannerVisible = false;
     }
 
     onToggleTheme() {

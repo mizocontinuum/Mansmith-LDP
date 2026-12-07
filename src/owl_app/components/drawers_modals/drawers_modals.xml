@@ -103,6 +103,17 @@
                             </button>
                         </div>
                     </div>
+
+                    <div class="ms-search-footer">
+                        <span class="ms-search-count ms-tabular">
+                            <t t-esc="totalSearchMatches"/> matching <t t-esc="totalSearchMatches === 1 ? 'result' : 'results'"/>
+                        </span>
+                        <span class="ms-search-hints">
+                            <kbd class="ms-kbd-hint">Esc</kbd> to close
+                            <span aria-hidden="true">·</span>
+                            <kbd class="ms-kbd-hint">⌘K</kbd> toggle
+                        </span>
+                    </div>
                 </div>
             </div>
 
@@ -217,8 +228,10 @@
                             type="email"
                             required="required"
                             t-model="state.delegateEmail"
+                            t-on-input="onCheckoutEmailInput"
+                            t-att-aria-invalid="state.checkoutInvalid ? 'true' : undefined"
                             placeholder="delegate@company.ph"
-                            class="ms-input"
+                            t-att-class="state.checkoutInvalid ? 'ms-input is-invalid' : 'ms-input'"
                         />
                         <p t-if="state.checkoutError" role="alert" class="ms-form-error" t-esc="state.checkoutError"/>
                         <button type="submit" t-att-disabled="state.checkoutSubmitting" class="ms-btn-gold is-full is-spaced">
@@ -291,8 +304,10 @@
                                         type="email"
                                         autocomplete="email"
                                         t-model="state.emailInput"
+                                        t-on-input="() => this.onAccountFieldInput('email')"
+                                        t-att-aria-invalid="state.accountInvalidField === 'email' ? 'true' : undefined"
                                         placeholder="Enter your email"
-                                        class="ms-auth-input"
+                                        t-att-class="state.accountInvalidField === 'email' ? 'ms-auth-input is-invalid' : 'ms-auth-input'"
                                     />
                                 </div>
                                 <p t-if="state.accountError" role="alert" class="ms-form-error" t-esc="state.accountError"/>
@@ -327,8 +342,10 @@
                                     type="email"
                                     autocomplete="username webauthn"
                                     t-model="state.emailInput"
+                                    t-on-input="() => this.onAccountFieldInput('email')"
+                                    t-att-aria-invalid="state.accountInvalidField === 'email' ? 'true' : undefined"
                                     placeholder="Enter your email"
-                                    class="ms-auth-input"
+                                    t-att-class="state.accountInvalidField === 'email' ? 'ms-auth-input is-invalid' : 'ms-auth-input'"
                                 />
                             </div>
                             <p t-if="state.accountError" role="alert" class="ms-form-error" t-esc="state.accountError"/>
@@ -347,8 +364,10 @@
                                     type="text"
                                     autocomplete="name"
                                     t-model="state.nameInput"
+                                    t-on-input="() => this.onAccountFieldInput('name')"
+                                    t-att-aria-invalid="state.accountInvalidField === 'name' ? 'true' : undefined"
                                     placeholder="Enter your full name"
-                                    class="ms-auth-input"
+                                    t-att-class="state.accountInvalidField === 'name' ? 'ms-auth-input is-invalid' : 'ms-auth-input'"
                                 />
                             </div>
                             <div class="ms-auth-field">
@@ -358,18 +377,22 @@
                                     type="email"
                                     autocomplete="email"
                                     t-model="state.emailInput"
+                                    t-on-input="() => this.onAccountFieldInput('email')"
+                                    t-att-aria-invalid="state.accountInvalidField === 'email' ? 'true' : undefined"
                                     placeholder="Enter your email"
-                                    class="ms-auth-input"
+                                    t-att-class="state.accountInvalidField === 'email' ? 'ms-auth-input is-invalid' : 'ms-auth-input'"
                                 />
                             </div>
                             <div class="ms-auth-field">
                                 <label for="acct-signup-pw" class="ms-auth-label">Password</label>
-                                <div class="ms-auth-pw-wrap">
+                                <div t-att-class="state.accountInvalidField === 'password' ? 'ms-auth-pw-wrap is-invalid' : 'ms-auth-pw-wrap'">
                                     <input
                                         id="acct-signup-pw"
                                         t-att-type="state.showPassword ? 'text' : 'password'"
                                         autocomplete="new-password"
                                         t-model="state.passwordInput"
+                                        t-on-input="() => this.onAccountFieldInput('password')"
+                                        t-att-aria-invalid="state.accountInvalidField === 'password' ? 'true' : undefined"
                                         placeholder="Create a password"
                                         class="ms-auth-pw-input"
                                     />
@@ -411,8 +434,10 @@
                                     type="email"
                                     autocomplete="email"
                                     t-model="state.emailInput"
+                                    t-on-input="() => this.onAccountFieldInput('email')"
+                                    t-att-aria-invalid="state.accountInvalidField === 'email' ? 'true' : undefined"
                                     placeholder="Enter your email"
-                                    class="ms-auth-input"
+                                    t-att-class="state.accountInvalidField === 'email' ? 'ms-auth-input is-invalid' : 'ms-auth-input'"
                                 />
                             </div>
 
@@ -423,12 +448,14 @@
                                         Reset Password
                                     </button>
                                 </div>
-                                <div class="ms-auth-pw-wrap">
+                                <div t-att-class="state.accountInvalidField === 'password' ? 'ms-auth-pw-wrap is-invalid' : 'ms-auth-pw-wrap'">
                                     <input
                                         id="acct-password"
                                         t-att-type="state.showPassword ? 'text' : 'password'"
                                         autocomplete="current-password"
                                         t-model="state.passwordInput"
+                                        t-on-input="() => this.onAccountFieldInput('password')"
+                                        t-att-aria-invalid="state.accountInvalidField === 'password' ? 'true' : undefined"
                                         placeholder="Enter your password"
                                         class="ms-auth-pw-input"
                                     />
@@ -748,13 +775,22 @@
                             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
                         </svg>
                         <input
+                            t-ref="searchInput"
                             type="search"
                             autofocus="autofocus"
                             t-model="state.searchQuery"
-                            placeholder="Search seminars, conferences, awards, or training divisions..."
+                            placeholder="Search seminars, conferences, books, awards, or training divisions..."
                             aria-label="Search across Mansmith"
                             class="ms-search-field"
                         />
+                        <button
+                            t-if="state.searchQuery"
+                            type="button"
+                            t-on-click="onClearSearch"
+                            class="ms-search-clear-btn"
+                        >
+                            Clear
+                        </button>
                         <button type="button" t-on-click="onCloseSearch" aria-label="Close search" class="ms-close-btn">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                         </button>

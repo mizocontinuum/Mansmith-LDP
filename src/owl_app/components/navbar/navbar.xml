@@ -235,6 +235,21 @@
 
                             <button
                                 type="button"
+                                t-on-click="onOpenSearch"
+                                aria-label="Search seminars, conferences, books, and divisions"
+                                title="Global search"
+                                class="ms-search-trigger"
+                            >
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="m21 21-4.3-4.3"/>
+                                </svg>
+                                <span class="ms-search-trigger-text">Search</span>
+                                <kbd class="ms-kbd-hint ms-tabular" t-esc="searchShortcutLabel"/>
+                            </button>
+
+                            <button
+                                type="button"
                                 t-on-click="onOpenCart"
                                 t-att-aria-label="'Order bag, ' + store.bagCount + ' items'"
                                 class="ms-cart-trigger"

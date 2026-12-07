@@ -4,6 +4,7 @@ import { Component, onMounted, onWillUnmount, useRef, useState } from "@odoo/owl
 import { registry } from "@web/core/registry";
 import { TESTIMONIALS_DATA } from "../../data/mansmith_catalog";
 import { mansmithStore } from "../../services/mansmith_store_service";
+import { getInitials } from "../../services/motion_utils";
 
 const QUICK_PATHWAYS = [
     { label: "Conferences", page: "conferences", path: "#conferences" },
@@ -143,12 +144,7 @@ export class Testimonials3D extends Component {
     }
 
     getInitials(name) {
-        return String(name || "")
-            .split(/\s+/)
-            .filter(Boolean)
-            .slice(0, 2)
-            .map((part) => (part[0] ? part[0].toUpperCase() : ""))
-            .join("");
+        return getInitials(name);
     }
 
     _measureTrack(resetScroll) {

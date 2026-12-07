@@ -2,7 +2,7 @@
 
 import { Component, useRef, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
-import { ASSET_URLS, FEATURED_BOOKS } from "../../data/mansmith_catalog";
+import { ASSET_URLS } from "../../data/mansmith_catalog";
 import { mansmithStore } from "../../services/mansmith_store_service";
 
 const SHOPEE_STORE_URL =
@@ -36,7 +36,6 @@ export class PublicationsShowcase extends Component {
     setup() {
         this.frameRef = useRef("galleryFrame");
         this.store = useState(mansmithStore);
-        this.books = FEATURED_BOOKS;
         this.collectionHighlights = COLLECTION_HIGHLIGHTS;
         this.booksImageUrl = ASSET_URLS.booksTote;
         this.shopeeStoreUrl = SHOPEE_STORE_URL;
@@ -46,17 +45,12 @@ export class PublicationsShowcase extends Component {
             window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         this.state = useState({
-            selectedBookIndex: 0,
             imageFailed: false,
             tiltRx: 0,
             tiltRy: 0,
             auraX: 0,
             auraY: 0,
         });
-    }
-
-    get activeBook() {
-        return this.books[this.state.selectedBookIndex] || this.books[0];
     }
 
     get galleryFrameStyle() {
@@ -67,10 +61,6 @@ export class PublicationsShowcase extends Component {
     get auraStyle() {
         if (this.reducedMotion) return "";
         return `transform: translate3d(${this.state.auraX}px, ${this.state.auraY}px, 0);`;
-    }
-
-    onSelectBook(idx) {
-        this.state.selectedBookIndex = idx;
     }
 
     onImageError() {

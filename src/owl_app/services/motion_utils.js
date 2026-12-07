@@ -371,3 +371,46 @@ export function createHorizontalMomentumController(getTrackEl, options = {}) {
         destroy,
     };
 }
+
+export function getInitials(name) {
+    return String(name || "")
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => (part[0] ? part[0].toUpperCase() : ""))
+        .join("");
+}
+
+const activeScrollLocks = new Set();
+let savedHtmlOverflow = "";
+let savedBodyOverflow = "";
+let savedBodyPaddingRight = "";
+
+export function setScrollLock(lockKey, locked) {
+    if (typeof document === "undefined" || typeof window === "undefined") return;
+    const wasLocked = activeScrollLocks.size > 0;
+    if (locked) {
+        activeScrollLocks.add(lockKey);
+    } else {
+        activeScrollLocks.delete(lockKey);
+    }
+    const isLocked = activeScrollLocks.size > 0;
+    if (!wasLocked && isLocked) {
+        const docEl = document.documentElement;
+        const scrollbarWidth = Math.max(0, window.innerWidth - docEl.clientWidth);
+        savedHtmlOverflow = docEl.style.overflow;
+        savedBodyOverflow = document.body.style.overflow;
+        savedBodyPaddingRight = document.body.style.paddingRight;
+        if (scrollbarWidth > 0) {
+            const currentPad = parseFloat(window.getComputedStyle(document.body).paddingRight) || 0;
+            document.body.style.paddingRight = `${currentPad + scrollbarWidth}px`;
+        }
+        docEl.style.overflow = "hidden";
+        document.body.style.overflow = "hidden";
+    } else if (wasLocked && !isLocked) {
+        document.documentElement.style.overflow = savedHtmlOverflow;
+        document.body.style.overflow = savedBodyOverflow;
+        document.body.style.paddingRight = savedBodyPaddingRight;
+    }
+}
+

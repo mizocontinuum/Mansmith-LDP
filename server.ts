@@ -4,6 +4,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import {
+    AWARD_PROGRAMS,
+    IN_HOUSE_MODULES,
+    SEMINAR_PROGRAMS,
+} from "./src/owl_app/data/mansmith_catalog.js";
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -33,367 +39,49 @@ interface ReservationRecord {
 }
 
 const SEED_CATALOG = {
-    testimonials: [
-        {
-            index_label: "01",
-            metric_value: "500%",
-            outcome: "5-Year Sales Growth",
-            quote: "By applying the marketing knowledge we learned from regularly attending trainings by Mansmith & Fielders, we were able to grow the sales of Bioderm Family Soap 500% in five years. This, in a category that is growing by less than 5% a year. What’s more, our brand now has its own slice whenever a pie chart is presented to show market share. Whereas before, we were anonymously lumped under the slice called “others”. Thanks to Josiah. The one on one session with you was especially helpful!",
-            author: "Stanley",
-            role: "VP, IPI Cebu",
-            program_tag: "Executive Marketing & Advisory",
-        },
-        {
-            index_label: "02",
-            metric_value: "Margin+",
-            outcome: "Pack-Price Architecture",
-            quote: "Instead of defaulting to margin-eroding trade discounts during a slow quarter, our commercial leads rebuilt our pack-price architecture after attending the Mansmith strategy workshops. We protected contribution margin across modern trade while expanding regional distributor depth.",
-            author: "Commercial Director",
-            role: "Consumer Goods Enterprise, Metro Manila",
-            program_tag: "Market-Driving Innovation",
-        },
-        {
-            index_label: "03",
-            metric_value: "2 Qtrs",
-            outcome: "Multi-Year SLA Retainers",
-            quote: "Our key account managers walked away with a common language for mapping enterprise buying committees. Within two quarters of our custom in-house cohort, our team moved renewal conversations from unit pricing to multi-year service agreements.",
-            author: "VP for Enterprise Sales",
-            role: "Industrial & Logistics Group",
-            program_tag: "In-House Commercial Cohort",
-        },
-        {
-            index_label: "04",
-            metric_value: "90 Days",
-            outcome: "Cross-Team Ownership",
-            quote: "Having both marketing and operations leaders in the same Mansmith workshop closed long-standing blind spots. Every department left with explicit 90-day ownership and clear metrics instead of generic frameworks.",
-            author: "Managing Director",
-            role: "Retail & Distribution Network",
-            program_tag: "Executive Strategy Lab",
-        },
-    ],
-    publications: [
-        {
-            index_label: "01",
-            name: "The Mansmith Mentors' Lens: The 8 P's of Marketing",
-            editors: "Edited by Chiqui Escareal-Go · With Mansmith Mentors",
-            format_label: "Paperback Anthology",
-            summary:
-                "Essential practitioner perspectives uniting positioning, product, packaging, pricing, placement, people, promotions, and profit protection in one desk reference.",
-            topics: "Value Architecture · Brand Positioning · Channel Execution",
-            shopee_url: "https://shopee.ph/search?keyword=The%20Mansmith%20Mentors%20Lens",
-        },
-        {
-            index_label: "02",
-            name: "Marketing Breakthroughs from Trials",
-            editors: "Edited by Chiqui Escareal-Go & Ned Roberto",
-            format_label: "Turnaround Case Volume",
-            summary:
-                "First-hand Philippine business turnaround lessons documenting how brands overcame stagnant categories, trade pressure, and commercial headwinds.",
-            topics: "Turnaround Strategy · Pricing Discipline · Category Growth",
-            shopee_url:
-                "https://shopee.ph/search?keyword=Marketing%20Breakthroughs%20from%20Trials%20Mansmith",
-        },
-        {
-            index_label: "03",
-            name: "RISING: Inspiring Stories of Resilience and Hope",
-            editors: "40th Anniversary Commemorative Edition · 50 Leaders",
-            format_label: "Hardbound / Special Edition",
-            summary:
-                "Fifty candid leadership stories from Filipino founders and executives navigating pivotal transitions with grit, clarity, and commercial stewardship.",
-            topics: "Founder Resilience · Trust Leadership · Long-Term Stewardship",
-            shopee_url: "https://shopee.ph/search?keyword=RISING%20Mansmith%20and%20Fielders",
-        },
-    ],
-    programs: [
-        {
-            code: "prog-consumer-behavior",
-            name: "15th Understanding Consumer Behavior and Psychology in Marketing",
-            subtitle:
-                "Behavioral insights, subconscious buyer triggers, and modern positioning in Philippine markets",
-            category: "Public Schedule",
-            discipline: "Marketing",
-            schedule_status: "scheduled",
-            date_label: "January 19, 2026",
-            month_label: "JAN",
-            day_label: "19",
-            time_label: "9 AM – 5 PM",
-            format_label: "Face-to-Face Seminar",
-            venue_label: "Ortigas Center, Pasig City",
-            image_url: "/mansmith_v2/static/src/img/event_consumer_behavior.png",
-            poster_crop: true,
-            faculty: "Chiqui Escareal-Go",
-            audience:
-                "Marketing Directors, Brand Managers, Consumer Insights Leads, and Commercial Planners",
-            price_php: 8800,
-            price_note: "Full-day Face-to-Face seminar · Lunch & workbook included",
-        },
-        {
-            code: "prog-prosperity-forum",
-            name: "2026 Mansmith Prosperity Forum",
-            subtitle: "How to Pivot, Re-Think, and Rebuild Trust in a Soft Economy",
-            category: "Conferences",
-            discipline: "Leadership",
-            schedule_status: "scheduled",
-            date_label: "December 2, 2026",
-            month_label: "DEC",
-            day_label: "02",
-            time_label: "1:30 PM – 5:00 PM",
-            format_label: "Live via Zoom",
-            venue_label: "Live via Zoom",
-            image_url: "/mansmith_v2/static/src/img/prosperity-forum.jpg",
-            poster_crop: false,
-            faculty: "Chiqui Escareal-Go & Josiah Go",
-            audience: "CEOs, Founders, General Managers, and Senior Commercial Leaders",
-            price_php: 4500,
-            price_note: "Per seat · Group rates available",
-        },
-        {
-            code: "prog-market-driving-summit",
-            name: "Market-Driving Innovation Summit",
-            subtitle: "Creating uncontested value propositions across B2B and consumer markets",
-            category: "Conferences",
-            discipline: "Innovation",
-            schedule_status: "scheduled",
-            date_label: "October 15, 2026",
-            month_label: "OCT",
-            day_label: "15",
-            time_label: "9:00 AM – 4:30 PM",
-            format_label: "Makati & Hybrid",
-            venue_label: "Makati & Live Stream",
-            image_url: "/mansmith_v2/static/src/img/business_summit_stage_1796098113728.jpg",
-            poster_crop: false,
-            faculty: "Josiah Go & Chiqui Escareal-Go",
-            audience: "Chief Marketing Officers, Product Directors, and Category Heads",
-            price_php: 8500,
-            price_note: "Full-day pass with digital workbook",
-        },
-        {
-            code: "prog-b2b-account-growth",
-            name: "Strategic Key Account & B2B Sales Mastery",
-            subtitle: "Protecting margins and expanding wallet share in enterprise accounts",
-            category: "Public Schedule",
-            discipline: "Sales",
-            schedule_status: "scheduled",
-            date_label: "November 12–13, 2026",
-            month_label: "NOV",
-            day_label: "12",
-            time_label: "9:00 AM – 12:30 PM",
-            format_label: "Live via Zoom",
-            venue_label: "Live via Zoom",
-            image_url: "/mansmith_v2/static/src/img/track_sales_studio_1796107699298.jpg",
-            poster_crop: false,
-            faculty: "Mansmith Commercial Practice",
-            audience: "National Sales Managers, Key Account Directors, and B2B Leads",
-            price_php: 7800,
-            price_note: "2-morning certification track",
-        },
-        {
-            code: "prog-sales-force-cadence",
-            name: "Sales Force Performance & Channel Management",
-            subtitle: "Quota architecture, territory productivity, and trade margin governance",
-            category: "Public Schedule",
-            discipline: "Sales Management",
-            schedule_status: "scheduled",
-            date_label: "November 19, 2026",
-            month_label: "NOV",
-            day_label: "19",
-            time_label: "9:00 AM – 4:00 PM",
-            format_label: "Live via Zoom",
-            venue_label: "Live via Zoom",
-            image_url: "/mansmith_v2/static/src/img/track_sales_management_studio_1796107698780.jpg",
-            poster_crop: false,
-            faculty: "Mansmith Commercial Practice",
-            audience: "VP Sales, Regional Sales Managers, and Trade Marketing Heads",
-            price_php: 6800,
-            price_note: "Full-day workshop with channel toolkit",
-        },
-        {
-            code: "prog-entrepreneurial-scale",
-            name: "Entrepreneurial Growth & Margin Blueprint",
-            subtitle:
-                "Unit economics, differentiated positioning, and resilient founder operating cadence",
-            category: "Public Schedule",
-            discipline: "Entrepreneurship",
-            schedule_status: "scheduled",
-            date_label: "December 8, 2026",
-            month_label: "DEC",
-            day_label: "08",
-            time_label: "1:00 PM – 5:00 PM",
-            format_label: "Live via Zoom",
-            venue_label: "Live via Zoom",
-            image_url: "/mansmith_v2/static/src/img/track_entrepreneurship_studio_1796107700940.jpg",
-            poster_crop: false,
-            faculty: "Josiah Go & Day 8 Faculty",
-            audience: "Founders, MSME Owners, and Second-Generation Enterprise Leaders",
-            price_php: 5500,
-            price_note: "Interactive half-day founder sprint",
-        },
-        {
-            code: "prog-brand-architecture",
-            name: "Brand Positioning & Product Portfolio Strategy",
-            subtitle: "Clarifying product roles to eliminate cannibalization across SKUs",
-            category: "Public Schedule",
-            discipline: "Product Strategy",
-            schedule_status: "scheduled",
-            date_label: "November 24, 2026",
-            month_label: "NOV",
-            day_label: "24",
-            time_label: "1:00 PM – 5:00 PM",
-            format_label: "Live via Zoom",
-            venue_label: "Live via Zoom",
-            image_url: "/mansmith_v2/static/src/img/track_strategy_studio_1796107699392.jpg",
-            poster_crop: false,
-            faculty: "Chiqui Escareal-Go",
-            audience: "Brand Managers, Product Leads, and Founder-Operators",
-            price_php: 5200,
-            price_note: "Per participant · Case kit included",
-        },
-        {
-            code: "prog-inhouse-strategy",
-            name: "Executive Strategy & Pivot Lab (In-House)",
-            subtitle:
-                "Bespoke team workshop calibrated to your company financials and competitive landscape",
-            category: "In-House",
-            discipline: "Leadership",
-            schedule_status: "custom",
-            date_label: "Scheduled by Cohort",
-            month_label: "OPEN",
-            day_label: "Q1",
-            time_label: "4 to 12 Hours",
-            format_label: "On-Site or Live Virtual",
-            venue_label: "Client Boardroom or Live Virtual",
-            image_url: "/mansmith_v2/static/src/img/executive_boardroom_seminar_1796098113248.jpg",
-            poster_crop: false,
-            faculty: "Mansmith Senior Faculty",
-            audience: "Executive Committees, BU Heads, and Cross-Functional Leadership Teams",
-            price_php: 185000,
-            price_note: "Up to 25 executives · Includes pre-work audit",
-        },
-    ],
-    awards: [
-        {
-            code: "award-ymma",
-            index_label: "01",
-            acronym: "YMMA",
-            name: "Mansmith Young Market Masters Awards",
-            track: "Marketing & Mentorship",
-            cadence: "Annual Recognition · Since 2006",
-            crop_class: "is-ymma",
-            tagline:
-                "Open for 35 years old and below who excel in marketing, sales and entrepreneurship.",
-            description:
-                "The premier national distinction honoring high-performing young Filipino leaders aged 35 and below who deliver measurable business turnarounds and category growth.",
-            eligibility:
-                "Marketing, sales, digital, innovation, and entrepreneurial leaders aged 35 years and below.",
-        },
-        {
-            code: "award-innovation",
-            index_label: "02",
-            acronym: "MIA",
-            name: "Mansmith Innovation Awards",
-            track: "Innovation & Sales",
-            cadence: "Annual Recognition · Global & Local",
-            crop_class: "is-innovation",
-            tagline:
-                "This award seeks to recognize Filipino innovators and inspire future innovators, and for both to be celebrated not just in the Philippines but also globally.",
-            description:
-                "Recognizing trailblazing Filipino innovators transforming products, services, and business models across industries while inspiring the next wave of creators worldwide.",
-            eligibility:
-                "Filipino founders, intrapreneurs, and product/service teams delivering verifiable breakthrough innovation.",
-        },
-        {
-            code: "award-mmma",
-            index_label: "03",
-            acronym: "MMMA",
-            name: "Mansmith Market Masters Awards",
-            track: "Marketing & Mentorship",
-            cadence: "Senior Mentorship Recognition",
-            crop_class: "is-mmma",
-            tagline:
-                "First and only mentoring recognition for senior marketers, based not on corporate performance, but on mentoring of Mansmith YMMA Winners.",
-            description:
-                "Created to honor seasoned marketing and commercial executives whose guidance and coaching helped shape Mansmith Young Market Masters Awardees.",
-            eligibility:
-                "Senior marketing executives and leaders who directly mentored Mansmith YMMA winners.",
-        },
-        {
-            code: "award-we",
-            index_label: "04",
-            acronym: "WE AWARDS",
-            name: "The WE Awards for Purposeful Entrepreneurship",
-            track: "Entrepreneurship",
-            cadence: "Purposeful Entrepreneurship",
-            crop_class: "is-we-awards",
-            tagline:
-                "For successful entrepreneurs who are able to balance business and family while leading or helping communities to thrive.",
-            description:
-                "Celebrating values-driven entrepreneurs who build resilient, profitable enterprises without sacrificing family stewardship or community upliftment.",
-            eligibility:
-                "Founders and entrepreneurs demonstrating sustained business performance, family stewardship, and civic impact.",
-        },
-        {
-            code: "award-sales-masters",
-            index_label: "05",
-            acronym: "MSMA",
-            name: "Mansmith Sales Masters Awards",
-            track: "Innovation & Sales",
-            cadence: "First-of-Its-Kind Sales Distinction",
-            crop_class: "is-sales-masters",
-            tagline:
-                "The first-of-its-kind industry recognition honors sales professionals who aspire to drive the industry forward with integrity in the Philippines, inspiring networks along the way.",
-            description:
-                "Dedicated to exemplary Philippine sales leaders who elevate commercial discipline, ethical client relationships, and high-trust network leadership.",
-            eligibility:
-                "High-impact Philippine sales leaders, VPs, directors, and frontline commercial builders.",
-        },
-    ],
-    inhouse: [
-        {
-            code: "inhouse-market-intelligence",
-            index_label: "01",
-            name: "Generating Market Intelligence",
-            icon_key: "market-intelligence",
-            pillar_tag: "Field Insights & Competitive Sensing",
-            audience: "Field Sales Teams, Trade Representatives, and Commercial Analysts",
-            delivery_format: "On-Site or Live Virtual",
-            summary:
-                "Equipping frontline teams to capture actionable intelligence from customers, consumers, and competitors directly in the field.",
-            bullet_points:
-                "How to obtain relevant information from the customer, consumers, and competitors while on the field.",
-        },
-        {
-            code: "inhouse-structured-selling",
-            index_label: "02",
-            name: "Structured Selling Process",
-            icon_key: "selling-process",
-            pillar_tag: "End-to-End Sales Execution",
-            audience: "Sales Executives, Key Account Managers, and Territory Leads",
-            delivery_format: "On-Site or Live Virtual",
-            summary:
-                "A disciplined six-step sales call methodology covering preparation, live presentation, objection handling, and post-call analysis.",
-            bullet_points: [
-                "Sales calls preparations: how to review plans, prepare sales tools, presentation materials, and mindset.",
-                "Basic Call Procedures: a step by step process in executing the sales plan per customer.",
-                "Effective Sales Presentation and Closing",
-                "Procedures in handling objections using positive communication style",
-                "How to analyze each call",
-                "Preparations for the next day's sales coverage: analysis and closing sales reports.",
-            ].join("\n"),
-        },
-        {
-            code: "inhouse-time-management",
-            index_label: "03",
-            name: "Time Management Approaches",
-            icon_key: "time-management",
-            pillar_tag: "Coverage & Team Productivity",
-            audience: "Sales Managers, Territory Supervisors, and Frontline Field Force",
-            delivery_format: "On-Site or Live Virtual",
-            summary:
-                "Practical territory prioritization and daily routing habits built to maximize productive selling time.",
-            bullet_points:
-                "Deliver the highest performance and productivity among your sales teams",
-        },
-    ],
+    programs: SEMINAR_PROGRAMS.map((p) => ({
+        code: p.id,
+        name: p.title,
+        subtitle: p.subtitle,
+        category: p.category,
+        discipline: p.discipline,
+        schedule_status: p.scheduleStatus,
+        date_label: p.dateLabel,
+        month_label: p.monthLabel,
+        day_label: p.dayLabel,
+        time_label: p.timeLabel,
+        format_label: p.formatLabel,
+        venue_label: p.venueLabel,
+        image_url: p.imageUrl,
+        poster_crop: p.posterCrop,
+        faculty: p.faculty,
+        audience: p.audience,
+        price_php: p.pricePhp,
+        price_note: p.priceNote,
+    })),
+    awards: AWARD_PROGRAMS.map((a, idx) => ({
+        code: a.id,
+        index_label: String(idx + 1).padStart(2, "0"),
+        acronym: a.acronym,
+        name: a.name,
+        track: a.track,
+        cadence: a.cadence,
+        crop_class: `is-${a.logoKey}`,
+        tagline: a.tagline,
+        description: a.description,
+        eligibility: a.eligibility,
+    })),
+    inhouse: IN_HOUSE_MODULES.map((m) => ({
+        code: m.id,
+        index_label: m.index,
+        name: m.name,
+        icon_key: m.iconKey,
+        pillar_tag: m.pillarTag,
+        audience: m.audience,
+        delivery_format: m.deliveryFormat,
+        summary: m.summary,
+        bullet_points: m.bullets.join("\n"),
+    })),
 };
 
 // In-memory persistence for inquiries and reservations
@@ -522,26 +210,22 @@ async function startServer(): Promise<void> {
         return res.json({ ok: true, id: record.id, reference });
     });
 
+    const staticDir = path.resolve(__dirname, isProduction ? "dist" : "public");
+    app.use(express.static(staticDir));
+    app.use(["/mansmith_v2", "/assets"], (_req: Request, res: Response) => {
+        res.status(404).type("text/plain").send("Asset not found");
+    });
+
     if (!isProduction) {
-        const publicDir = path.resolve(__dirname, "public");
-        app.use(express.static(publicDir));
-        app.use(["/mansmith_v2", "/assets"], (_req: Request, res: Response) => {
-            res.status(404).type("text/plain").send("Asset not found");
-        });
         const { createServer: createViteServer } = await import("vite");
         const vite = await createViteServer({
-            server: { middlewareMode: true },
+            server: { middlewareMode: true, hmr: false, ws: false },
             appType: "spa",
         });
         app.use(vite.middlewares);
     } else {
-        const distDir = path.resolve(__dirname, "dist");
-        app.use(express.static(distDir));
-        app.use(["/mansmith_v2", "/assets"], (_req: Request, res: Response) => {
-            res.status(404).type("text/plain").send("Asset not found");
-        });
         app.use((_req: Request, res: Response) => {
-            const indexPath = path.join(distDir, "index.html");
+            const indexPath = path.join(staticDir, "index.html");
             if (fs.existsSync(indexPath)) {
                 res.sendFile(indexPath);
             } else {

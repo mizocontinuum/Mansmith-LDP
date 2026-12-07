@@ -4,7 +4,7 @@ import { Component, useRef, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { FEATURED_EVENTS, formatPhp } from "../../data/mansmith_catalog";
 import { mansmithStore } from "../../services/mansmith_store_service";
-import { smoothScrollToElement } from "../../services/motion_utils";
+import { getInitials, smoothScrollToElement } from "../../services/motion_utils";
 
 const CUSTOM_BANNERS_STORAGE_KEY = "mansmith_custom_banners_v1";
 
@@ -135,10 +135,6 @@ export class FeaturedEvents extends Component {
         return this.activeMediaMeta?.orientation === "portrait";
     }
 
-    get isPosterGraphic() {
-        return this.isBannerFitMode;
-    }
-
     get hasImageError() {
         return Boolean(this.state.failedImages[this.activeEvent.id]);
     }
@@ -198,12 +194,7 @@ export class FeaturedEvents extends Component {
     }
 
     getInitials(name) {
-        return name
-            .split(/\s+/)
-            .filter(Boolean)
-            .slice(0, 2)
-            .map((part) => (part[0] ? part[0].toUpperCase() : ""))
-            .join("");
+        return getInitials(name);
     }
 
     formatSlideIndex(idx) {
@@ -393,14 +384,6 @@ export class FeaturedEvents extends Component {
             this.state.uploadFeedback = "Could not load that image file.";
         };
         reader.readAsDataURL(file);
-    }
-
-    onToggleFitMode() {
-        const id = this.activeEvent.id;
-        this.state.fitModeById = {
-            ...this.state.fitModeById,
-            [id]: this.isBannerFitMode ? "fill" : "fit",
-        };
     }
 
     onResetBanner() {

@@ -399,6 +399,7 @@ function createMansmithStore() {
 
         syncFromLocationHash() {
             if (typeof window === "undefined") return;
+            store.closeAllModals();
             const route = parseHashRoute(window.location.hash);
             store.openPage(route.page, route.sectionId, null, "none");
         },

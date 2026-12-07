@@ -135,6 +135,27 @@
                                     <t t-esc="activeEvent.dateLabel"/> · <t t-esc="activeEvent.timeLabel"/>
                                 </p>
                             </div>
+
+                            <button
+                                type="button"
+                                t-on-click="onPrev"
+                                aria-label="Previous featured slide"
+                                class="ms-stage-arrow is-prev"
+                            >
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"/>
+                                </svg>
+                            </button>
+                            <button
+                                type="button"
+                                t-on-click="onNext"
+                                aria-label="Next featured slide"
+                                class="ms-stage-arrow is-next"
+                            >
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+                            </button>
                         </div>
 
                         <div t-if="state.isDraggingBanner" class="ms-banner-drop-overlay" aria-live="polite">

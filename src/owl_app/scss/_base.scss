@@ -133,24 +133,6 @@
     background-color: #f0cb4b;
 }
 
-.o_mansmith_showcase_root .ms-img-cover {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.o_mansmith_showcase_root .ms-img-cover.is-top {
-    object-position: top;
-}
-
-.o_mansmith_showcase_root .ms-img-contain {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-}
-
 /* Shared Interactive Buttons */
 .o_mansmith_showcase_root .ms-btn-cluster {
     display: flex;

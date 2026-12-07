@@ -1,8 +1,9 @@
 /** @odoo-module **/
 
-import { Component, onMounted, onWillUnmount, useRef, useState } from "@odoo/owl";
+import { Component, onMounted, onWillUnmount, useEffect, useRef, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { mansmithStore } from "../../services/mansmith_store_service";
+import { setScrollLock, smoothScrollToElement } from "../../services/motion_utils";
 import {
     createDriveFolder,
     deleteDriveFile,
@@ -20,6 +21,7 @@ import {
 
 const WHO_WE_ARE_PDF_URL = "/assets/aistudio/Mansmith_-_Who_We_Are_3fb031ca.pdf";
 const HERO_WORKSHOP_PHOTO = "/mansmith_v2/static/src/img/about_workshop_collage.png";
+const HERO_COVER_SLIDE = "/mansmith_v2/static/src/img/who_we_are/slide-01.jpg";
 
 const SECTION_NAV_ITEMS = [
     { id: "wwa-four-is", num: "01", label: "4I's Framework" },
@@ -30,12 +32,12 @@ const SECTION_NAV_ITEMS = [
     { id: "wwa-ip-notice", num: "06", label: "IP Notice" },
 ];
 
-const ADVOCACY_FILTERS = [
-    { key: "all", label: "All Pillars", count: 12 },
-    { key: "awards", label: "Awards & Mentorship", count: 3 },
-    { key: "summits", label: "Conferences & Public Sector", count: 3 },
-    { key: "learning", label: "Digital & Youth Learning", count: 3 },
-    { key: "strategy", label: "Books, Strategy & Research", count: 3 },
+const ADVOCACY_FILTER_DEFS = [
+    { key: "all", label: "All Pillars" },
+    { key: "awards", label: "Awards & Mentorship" },
+    { key: "summits", label: "Conferences & Public Sector" },
+    { key: "learning", label: "Digital & Youth Learning" },
+    { key: "strategy", label: "Books, Strategy & Research" },
 ];
 
 const FOUR_IS_ADVOCACIES = [
@@ -355,35 +357,136 @@ const ADVOCACIES_LIST = [
     },
 ];
 
+const BUSINESS_MODEL_BLOCKS_LIST = [
+    {
+        key: "1",
+        num: "01",
+        pillar: "Marketing",
+        title: "Target Market",
+        label: "1. Target Market",
+        role: "Defines the specific customer segments—especially unserved and underserved groups—where growth opportunity is strongest.",
+        question: "Who are we intentionally serving, and which unmet pains or underserved segments can we own?",
+    },
+    {
+        key: "2",
+        num: "02",
+        pillar: "Marketing",
+        title: "Value Proposition",
+        label: "2. Value Proposition",
+        role: "Articulates the differentiated functional, emotional, and economic value delivered to target buyers versus alternatives.",
+        question: "Why should our target market choose us cleanly over entrenched competitors or non-consumption?",
+    },
+    {
+        key: "3",
+        num: "03",
+        pillar: "Marketing",
+        title: "Channel",
+        label: "3. Channel",
+        role: "Maps the physical, digital, and partner pathways through which offerings reach customers with speed and reliability.",
+        question: "How do we bridge discovery, purchase, and fulfillment with minimal friction at scale?",
+    },
+    {
+        key: "4",
+        num: "04",
+        pillar: "Marketing",
+        title: "Customer Bonding",
+        label: "4. Customer Bonding",
+        role: "Builds trust, advocacy, retention, and repeatable community engagement long after the first transaction.",
+        question: "What keeps customers loyal, engaged, and referring others across economic cycles?",
+    },
+    {
+        key: "5",
+        num: "05",
+        pillar: "Profit",
+        title: "Revenue Model",
+        label: "5. Revenue Model",
+        role: "Designs pricing architecture, monetization streams, payment terms, and recurring cash-flow levers.",
+        question: "How and when do customers pay so value capture scales alongside customer value?",
+    },
+    {
+        key: "6",
+        num: "06",
+        pillar: "Execution",
+        title: "Value Chain",
+        label: "6. Value Chain",
+        role: "Connects end-to-end sourcing, production, delivery, and service handoffs to protect quality and speed.",
+        question: "Which end-to-end activities must we perform differently or faster than the industry?",
+    },
+    {
+        key: "7",
+        num: "07",
+        pillar: "Execution",
+        title: "Processes",
+        label: "7. Processes",
+        role: "Codifies repeatable operating workflows, governance cadences, and quality checks so execution scales cleanly.",
+        question: "Which core routines must be standardized so teams deliver consistently without heroics?",
+    },
+    {
+        key: "8",
+        num: "08",
+        pillar: "Execution",
+        title: "Resources",
+        label: "8. Resources",
+        role: "Aligns proprietary talent, intellectual property, technology, capital, and brand equity behind the model.",
+        question: "What scarce assets and capabilities make our model difficult to copy?",
+    },
+    {
+        key: "9",
+        num: "09",
+        pillar: "Execution",
+        title: "Complementors",
+        label: "9. Complementors",
+        role: "Mobilizes strategic allies, ecosystem partners, agencies, and associations that expand reach and credibility.",
+        question: "Which external partners multiply our value without inflating fixed overhead?",
+    },
+    {
+        key: "10",
+        num: "10",
+        pillar: "Execution",
+        title: "Reconfiguration",
+        label: "10. Reconfiguration",
+        role: "Continuously adapts and re-architects operating trade-offs when market conditions or technology shift.",
+        question: "What must we rewire or innovate while cutting non-essential costs when conditions change?",
+    },
+    {
+        key: "11",
+        num: "11",
+        pillar: "Profit",
+        title: "Cost",
+        label: "11. Cost",
+        role: "Balances fixed vs. variable cost structures and capital efficiency to sustain resilient unit economics.",
+        question: "Which cost drivers can be engineered down without eroding our core value proposition?",
+    },
+];
+
 const BUSINESS_MODEL_GROUPS = [
     {
         pillar: "Execution",
-        blocks: [
-            "6. Value Chain",
-            "7. Processes",
-            "8. Resources",
-            "9. Complementors",
-            "10. Reconfiguration",
-        ],
+        blocks: BUSINESS_MODEL_BLOCKS_LIST.filter((b) => b.pillar === "Execution"),
     },
     {
         pillar: "Marketing",
-        blocks: [
-            "1. Target Market",
-            "2. Value Proposition",
-            "3. Channel",
-            "4. Customer Bonding",
-        ],
+        blocks: BUSINESS_MODEL_BLOCKS_LIST.filter((b) => b.pillar === "Marketing"),
     },
     {
         pillar: "Profit",
-        blocks: ["5. Revenue Model", "11. Cost"],
+        blocks: BUSINESS_MODEL_BLOCKS_LIST.filter((b) => b.pillar === "Profit"),
     },
 ];
+
+const ADVOCACY_FILTERS = ADVOCACY_FILTER_DEFS.map((def) => ({
+    ...def,
+    count:
+        def.key === "all"
+            ? ADVOCACIES_LIST.length
+            : ADVOCACIES_LIST.filter((adv) => adv.filterKey === def.key).length,
+}));
 
 const BUSINESS_MODEL_SLIDES = [
     {
         key: "map",
+        shortLabel: "11-Block Map",
+        slideBadge: "Slide 26",
         label: "11-Block Map (Slide 26)",
         title: "Mansmith Business Model Map — 11 Building Blocks",
         caption: "Copyright © Mansmith and Fielders, Inc. · Execution, Marketing & Profit Systems",
@@ -391,6 +494,8 @@ const BUSINESS_MODEL_SLIDES = [
     },
     {
         key: "pipeline",
+        shortLabel: "Impact Pipeline",
+        slideBadge: "Slide 27",
         label: "Impact Pipeline (Slide 27)",
         title: "Business Model Course to DTI Counselor Scholarships",
         caption: "Course → 55 Videos (4K) → Conference → Scholarships to 1,200 DTI Go Negosyo Counselors",
@@ -450,10 +555,10 @@ const KEY_FACILITATING_PARTNERS = [
 const LIGHTBOX_DECK_ITEMS = [
     {
         id: "hero-workshop",
-        title: "Mansmith & Fielders Institutional Showcase",
-        subtitle: "35-Slide Executive Profile · Est. 1990",
-        meta: "Facilitators-Practitioners in Action",
-        imageUrl: HERO_WORKSHOP_PHOTO,
+        title: "Mansmith and Fielders Inc — Who We Are",
+        subtitle: "35-Slide Institutional Deck · Est. 1990",
+        meta: "Slide 01 · Official Profile Cover",
+        imageUrl: HERO_COVER_SLIDE,
     },
     ...ADVOCACIES_LIST.map((adv) => ({
         id: `adv-${adv.number}`,
@@ -483,7 +588,10 @@ const LIGHTBOX_DECK_ITEMS = [
         meta: "Slide 34 · Institutional Faculty",
         imageUrl: "/mansmith_v2/static/src/img/who_we_are/slide-34.jpg",
     },
-];
+].map((item, idx) => ({
+    ...item,
+    num: String(idx + 1).padStart(2, "0"),
+}));
 
 export class WhoWeArePage extends Component {
     static template = "mansmith_v2.WhoWeArePage";
@@ -498,6 +606,7 @@ export class WhoWeArePage extends Component {
         this.fourIs = FOUR_IS_ADVOCACIES;
         this.coreValues = LEADS_CORE_VALUES;
         this.advocacies = ADVOCACIES_LIST;
+        this.businessModelBlocks = BUSINESS_MODEL_BLOCKS_LIST;
         this.businessModelGroups = BUSINESS_MODEL_GROUPS;
         this.businessModelSlides = BUSINESS_MODEL_SLIDES;
         this.keyPartners = KEY_FACILITATING_PARTNERS;
@@ -508,9 +617,12 @@ export class WhoWeArePage extends Component {
         this.state = useState({
             activeSection: "wwa-four-is",
             activeAdvFilter: "all",
+            expandedAdvs: {},
             activeBmSlide: "map",
+            selectedBmBlockKey: "1",
             lightboxIndex: -1,
             imageErrors: {},
+            jumpbarTop: 0,
             showPdfAndDrive: false,
             driveSignedIn: Boolean(getCachedDriveToken()),
             driveUser: getCurrentDriveUser(),
@@ -533,6 +645,47 @@ export class WhoWeArePage extends Component {
 
         this._unsubDriveAuth = null;
         this._activeBlobUrl = null;
+        this._scrollTickPending = false;
+        this._updateStickyAndActiveSection = () => {
+            if (typeof window === "undefined" || typeof document === "undefined") return;
+            const desktopHeader = document.querySelector(".ms-navbar.is-scrolled");
+            const mobileHeader = document.querySelector(".ms-navbar-top-band.is-mobile-stuck");
+            let stickyNavHeight = 0;
+            if (desktopHeader && window.innerWidth >= 1024) {
+                stickyNavHeight = Math.round(desktopHeader.getBoundingClientRect().height);
+            } else if (mobileHeader && window.innerWidth < 1024) {
+                stickyNavHeight = Math.round(mobileHeader.getBoundingClientRect().height);
+            }
+            if (this.state.jumpbarTop !== stickyNavHeight) {
+                this.state.jumpbarTop = stickyNavHeight;
+            }
+
+            const jumpbarEl = document.querySelector(".ms-wwa-jumpbar");
+            const jumpbarH = jumpbarEl ? Math.round(jumpbarEl.getBoundingClientRect().height) : 48;
+            const probeY = stickyNavHeight + jumpbarH + 40;
+            let currentId = SECTION_NAV_ITEMS[0].id;
+            for (const item of SECTION_NAV_ITEMS) {
+                const el = document.getElementById(item.id);
+                if (!el) continue;
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= probeY) {
+                    currentId = item.id;
+                }
+            }
+            if (this.state.activeSection !== currentId) {
+                this.state.activeSection = currentId;
+            }
+        };
+
+        this._onWindowScroll = () => {
+            if (this._scrollTickPending) return;
+            this._scrollTickPending = true;
+            window.requestAnimationFrame(() => {
+                this._scrollTickPending = false;
+                this._updateStickyAndActiveSection();
+            });
+        };
+
         this._onKeyDown = (ev) => {
             if (this.state.lightboxIndex < 0) return;
             if (ev.key === "Escape") {
@@ -544,9 +697,19 @@ export class WhoWeArePage extends Component {
             }
         };
 
+        useEffect(
+            () => {
+                setScrollLock("wwa-lightbox", this.state.lightboxIndex >= 0);
+            },
+            () => [this.state.lightboxIndex]
+        );
+
         onMounted(() => {
             if (typeof window !== "undefined") {
                 window.addEventListener("keydown", this._onKeyDown);
+                window.addEventListener("scroll", this._onWindowScroll, { passive: true });
+                window.addEventListener("resize", this._onWindowScroll, { passive: true });
+                this._updateStickyAndActiveSection();
             }
             this._unsubDriveAuth = initDriveAuth(
                 (user) => {
@@ -568,7 +731,10 @@ export class WhoWeArePage extends Component {
         onWillUnmount(() => {
             if (typeof window !== "undefined") {
                 window.removeEventListener("keydown", this._onKeyDown);
+                window.removeEventListener("scroll", this._onWindowScroll);
+                window.removeEventListener("resize", this._onWindowScroll);
             }
+            setScrollLock("wwa-lightbox", false);
             this._revokePreviewBlob();
             if (this._unsubDriveAuth) {
                 this._unsubDriveAuth();
@@ -594,6 +760,33 @@ export class WhoWeArePage extends Component {
         );
     }
 
+    get activeBmBlockDetail() {
+        return (
+            this.businessModelBlocks.find(
+                (blk) => blk.key === this.state.selectedBmBlockKey
+            ) || this.businessModelBlocks[0]
+        );
+    }
+
+    get activeBmBlockPosition() {
+        const idx = this.businessModelBlocks.findIndex(
+            (blk) => blk.key === this.state.selectedBmBlockKey
+        );
+        return idx >= 0 ? idx + 1 : 1;
+    }
+
+    get hasAnyExpandableVisibleAdvs() {
+        return this.filteredAdvocacies.some((adv) => this.hasOverflowHighlights(adv));
+    }
+
+    get areAllVisibleAdvsExpanded() {
+        const expandable = this.filteredAdvocacies.filter((adv) =>
+            this.hasOverflowHighlights(adv)
+        );
+        if (!expandable.length) return false;
+        return expandable.every((adv) => this.isAdvExpanded(adv.number));
+    }
+
     get activeLightboxItem() {
         if (
             this.state.lightboxIndex < 0 ||
@@ -604,12 +797,103 @@ export class WhoWeArePage extends Component {
         return this.lightboxDeck[this.state.lightboxIndex];
     }
 
+    get jumpbarStyle() {
+        return `top: ${this.state.jumpbarTop}px;`;
+    }
+
+    isAdvExpanded(advNumber) {
+        return Boolean(this.state.expandedAdvs[advNumber]);
+    }
+
+    hasOverflowHighlights(adv) {
+        return Array.isArray(adv?.highlights) && adv.highlights.length > 2;
+    }
+
+    getVisibleHighlights(adv) {
+        if (!adv || !Array.isArray(adv.highlights)) return [];
+        if (this.isAdvExpanded(adv.number) || adv.highlights.length <= 2) {
+            return adv.highlights;
+        }
+        return adv.highlights.slice(0, 2);
+    }
+
+    getHiddenHighlightCount(adv) {
+        if (!adv || !Array.isArray(adv.highlights)) return 0;
+        return Math.max(0, adv.highlights.length - 2);
+    }
+
+    onToggleAdvExpand(advNumber) {
+        if (!advNumber) return;
+        this.state.expandedAdvs[advNumber] = !this.state.expandedAdvs[advNumber];
+    }
+
+    onToggleExpandAllVisibleAdvs() {
+        const targetState = !this.areAllVisibleAdvsExpanded;
+        for (const adv of this.filteredAdvocacies) {
+            if (this.hasOverflowHighlights(adv)) {
+                this.state.expandedAdvs[adv.number] = targetState;
+            }
+        }
+    }
+
     onSelectAdvFilter(filterKey) {
         this.state.activeAdvFilter = filterKey;
     }
 
+    onAdvFilterKeyDown(ev, currentIndex) {
+        const len = this.advocacyFilters.length;
+        if (!len) return;
+        let nextIdx = -1;
+        if (ev.key === "ArrowRight") nextIdx = (currentIndex + 1) % len;
+        else if (ev.key === "ArrowLeft") nextIdx = (currentIndex - 1 + len) % len;
+        else if (ev.key === "Home") nextIdx = 0;
+        else if (ev.key === "End") nextIdx = len - 1;
+        if (nextIdx < 0) return;
+        ev.preventDefault();
+        const nextFilter = this.advocacyFilters[nextIdx];
+        this.onSelectAdvFilter(nextFilter.key);
+        const btn = document.getElementById(`ms-wwa-adv-tab-${nextFilter.key}`);
+        btn?.focus();
+    }
+
     onSelectBmSlide(slideKey) {
         this.state.activeBmSlide = slideKey;
+    }
+
+    onBmTabKeyDown(ev, currentIndex) {
+        const len = this.businessModelSlides.length;
+        if (!len) return;
+        let nextIdx = -1;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
+            nextIdx = (currentIndex + (ev.key === "ArrowRight" ? 1 : -1) + len) % len;
+        }
+        if (nextIdx < 0) return;
+        ev.preventDefault();
+        const nextSlide = this.businessModelSlides[nextIdx];
+        this.onSelectBmSlide(nextSlide.key);
+        const btn = document.getElementById(`ms-wwa-bm-tab-${nextSlide.key}`);
+        btn?.focus();
+    }
+
+    onSelectBmBlock(blockKey) {
+        if (!blockKey) return;
+        this.state.selectedBmBlockKey = blockKey;
+        if (this.state.activeBmSlide !== "map") {
+            this.state.activeBmSlide = "map";
+        }
+    }
+
+    onStepBmBlock(delta) {
+        const len = this.businessModelBlocks.length;
+        if (!len) return;
+        const currIdx = this.businessModelBlocks.findIndex(
+            (blk) => blk.key === this.state.selectedBmBlockKey
+        );
+        const safeIdx = currIdx >= 0 ? currIdx : 0;
+        const nextBlock = this.businessModelBlocks[(safeIdx + delta + len) % len];
+        if (nextBlock) {
+            this.state.selectedBmBlockKey = nextBlock.key;
+        }
     }
 
     onJumpToSection(sectionId) {
@@ -617,7 +901,15 @@ export class WhoWeArePage extends Component {
         if (typeof document !== "undefined") {
             const target = document.getElementById(sectionId);
             if (target) {
-                target.scrollIntoView({ behavior: "smooth", block: "start" });
+                const desktopNav = document.querySelector(".ms-navbar");
+                const mobileNav = document.querySelector(".ms-navbar-top-band");
+                const navH =
+                    window.innerWidth >= 1024
+                        ? desktopNav?.getBoundingClientRect().height || 68
+                        : mobileNav?.getBoundingClientRect().height || 64;
+                const jumpbarH =
+                    document.querySelector(".ms-wwa-jumpbar")?.getBoundingClientRect().height || 48;
+                smoothScrollToElement(target, Math.round(navH + jumpbarH + 8), 540);
             }
         }
     }
@@ -625,6 +917,11 @@ export class WhoWeArePage extends Component {
     onOpenLightboxById(itemId) {
         const idx = this.lightboxDeck.findIndex((item) => item.id === itemId);
         this.state.lightboxIndex = idx >= 0 ? idx : 0;
+    }
+
+    onSelectLightboxIndex(index) {
+        if (index < 0 || index >= this.lightboxDeck.length) return;
+        this.state.lightboxIndex = index;
     }
 
     onStepLightbox(delta) {

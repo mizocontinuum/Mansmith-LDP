@@ -913,43 +913,6 @@ export const TRAINING_GROUP_DIVISIONS = [
     },
 ];
 
-export const FEATURED_BOOKS = [
-    {
-        id: "mentors-lens-8ps",
-        index: "01",
-        title: "The Mansmith Mentors' Lens: The 8 P's of Marketing",
-        editors: "Edited by Chiqui Escareal-Go · With Mansmith Mentors",
-        format: "Paperback Anthology",
-        summary:
-            "Essential practitioner perspectives uniting positioning, product, packaging, pricing, placement, people, promotions, and profit protection in one desk reference.",
-        topics: "Value Architecture · Brand Positioning · Channel Execution",
-        shopeeUrl: "https://shopee.ph/search?keyword=The%20Mansmith%20Mentors%20Lens",
-    },
-    {
-        id: "marketing-breakthroughs",
-        index: "02",
-        title: "Marketing Breakthroughs from Trials",
-        editors: "Edited by Chiqui Escareal-Go & Ned Roberto",
-        format: "Turnaround Case Volume",
-        summary:
-            "First-hand Philippine business turnaround lessons documenting how brands overcame stagnant categories, trade pressure, and commercial headwinds.",
-        topics: "Turnaround Strategy · Pricing Discipline · Category Growth",
-        shopeeUrl:
-            "https://shopee.ph/search?keyword=Marketing%20Breakthroughs%20from%20Trials%20Mansmith",
-    },
-    {
-        id: "rising-50-leaders",
-        index: "03",
-        title: "RISING: Inspiring Stories of Resilience and Hope",
-        editors: "40th Anniversary Commemorative Edition · 50 Leaders",
-        format: "Hardbound / Special Edition",
-        summary:
-            "Fifty candid leadership stories from Filipino founders and executives navigating pivotal transitions with grit, clarity, and commercial stewardship.",
-        topics: "Founder Resilience · Trust Leadership · Long-Term Stewardship",
-        shopeeUrl: "https://shopee.ph/search?keyword=RISING%20Mansmith%20and%20Fielders",
-    },
-];
-
 export const PARTNERS_IMAGE_URL = `${IMG_BASE}/partners_logos_sheet.png`;
 
 export const PARTNERS_SPRITE_SIZE = { width: 2442, height: 1102 };
