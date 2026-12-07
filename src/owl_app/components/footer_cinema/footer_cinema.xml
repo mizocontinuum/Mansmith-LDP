@@ -56,30 +56,26 @@
                             <span class="ms-footer-cinema-follow">FOLLOW US:</span>
                             <div class="ms-footer-cinema-social-row">
                                 <t t-foreach="socialItems" t-as="item" t-key="item.id">
+                                    <a
+                                        t-if="item.href"
+                                        t-att-href="item.href"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        t-att-aria-label="item.label"
+                                        t-att-title="item.handle"
+                                        class="ms-footer-cinema-tile"
+                                    >
+                                        <t t-call="mansmith_v2.FooterSocialIcon"/>
+                                    </a>
                                     <button
+                                        t-else=""
                                         type="button"
                                         t-att-aria-label="item.label"
                                         t-att-title="item.handle"
                                         t-on-click="() => this.onSocialClick(item)"
                                         class="ms-footer-cinema-tile"
                                     >
-                                        <svg t-if="item.id === 'x'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.736-8.835L1.254 2.25H8.08l4.259 5.622L18.244 2.25z"/>
-                                        </svg>
-                                        <svg t-elif="item.id === 'linkedin'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
-                                            <rect x="2" y="9" width="4" height="12"/>
-                                            <circle cx="4" cy="4" r="2"/>
-                                        </svg>
-                                        <svg t-elif="item.id === 'youtube'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
-                                            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" class="ms-yt-cutout" fill="#050816"/>
-                                        </svg>
-                                        <svg t-else="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                            <rect x="2" y="2" width="20" height="20" rx="5"/>
-                                            <circle cx="12" cy="12" r="5"/>
-                                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-                                        </svg>
+                                        <t t-call="mansmith_v2.FooterSocialIcon"/>
                                     </button>
                                 </t>
                             </div>
@@ -164,5 +160,25 @@
                 </div>
             </div>
         </footer>
+    </t>
+
+    <t t-name="mansmith_v2.FooterSocialIcon">
+        <svg t-if="item.id === 'x'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.736-8.835L1.254 2.25H8.08l4.259 5.622L18.244 2.25z"/>
+        </svg>
+        <svg t-elif="item.id === 'linkedin'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+        </svg>
+        <svg t-elif="item.id === 'youtube'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+            <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" class="ms-yt-cutout" fill="#050816"/>
+        </svg>
+        <svg t-else="" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="5"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
     </t>
 </templates>

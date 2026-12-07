@@ -5,12 +5,6 @@ import { registry } from "@web/core/registry";
 import { ASSET_URLS } from "../../data/mansmith_catalog";
 import { mansmithStore } from "../../services/mansmith_store_service";
 
-const SOCIAL_CHANNELS = [
-    { label: "Facebook", handle: "@mansmithandfielders" },
-    { label: "LinkedIn", handle: "Mansmith and Fielders, Inc." },
-    { label: "Instagram", handle: "@mansmith.ph" },
-];
-
 export class MansmithNavbar extends Component {
     static template = "mansmith_v2.Navbar";
     static props = {};
@@ -21,14 +15,11 @@ export class MansmithNavbar extends Component {
         this.headerRef = useRef("headerRoot");
         this.store = useState(mansmithStore);
         this.logoUrl = ASSET_URLS.logo;
-        this.socialChannels = SOCIAL_CHANNELS;
 
         this.state = useState({
             bannerVisible: true,
             activeNav: "home",
             mobileMenuOpen: false,
-            socialPopoverOpen: false,
-            copiedHandle: null,
             isScrolled: false,
             isMobileStuck: false,
             navHeight: 62,
@@ -108,7 +99,6 @@ export class MansmithNavbar extends Component {
         this._onKeyDown = (e) => {
             if (e.key === "Escape") {
                 this.state.mobileMenuOpen = false;
-                this.state.socialPopoverOpen = false;
             }
         };
 
@@ -116,7 +106,6 @@ export class MansmithNavbar extends Component {
             const root = this.navbarRootRef.el;
             if (root && !root.contains(e.target)) {
                 this.state.mobileMenuOpen = false;
-                this.state.socialPopoverOpen = false;
             }
         };
 
@@ -202,7 +191,6 @@ export class MansmithNavbar extends Component {
 
     onExternalNavClick() {
         this.state.mobileMenuOpen = false;
-        this.state.socialPopoverOpen = false;
     }
 
     onNavClick(item) {
@@ -216,7 +204,6 @@ export class MansmithNavbar extends Component {
     navigateToPage(page, hashOverride = null) {
         this._manualNavLockUntil = Date.now() + 800;
         this.state.mobileMenuOpen = false;
-        this.state.socialPopoverOpen = false;
         this.store.openPage(page, null, hashOverride);
     }
 
@@ -224,28 +211,11 @@ export class MansmithNavbar extends Component {
         this._manualNavLockUntil = Date.now() + 800;
         this.store.activeNav = key;
         this.state.mobileMenuOpen = false;
-        this.state.socialPopoverOpen = false;
         this.store.openPage("home", sectionId, hashOverride);
-    }
-
-    onToggleSocial() {
-        this.state.socialPopoverOpen = !this.state.socialPopoverOpen;
     }
 
     onToggleMobileMenu() {
         this.state.mobileMenuOpen = !this.state.mobileMenuOpen;
-    }
-
-    async onCopyHandle(handle) {
-        try {
-            await navigator.clipboard?.writeText(handle);
-        } catch {
-            // Clipboard fallback handled visually
-        }
-        this.state.copiedHandle = handle;
-        window.setTimeout(() => {
-            this.state.copiedHandle = null;
-        }, 1800);
     }
 
     onOpenSearch() {

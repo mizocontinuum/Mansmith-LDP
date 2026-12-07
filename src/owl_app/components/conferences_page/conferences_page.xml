@@ -62,48 +62,46 @@
                                 <div class="ms-conf-card-head">
                                     <div class="ms-conf-emblem" aria-hidden="true">
                                         <t t-if="summit.logoKey === 'market-masters'">
-                                            <svg viewBox="0 0 48 56" width="30" height="36">
-                                                <path d="M6 12h36v18c0 12-18 22-18 22S6 42 6 30V12z" fill="#0b0f2b" stroke="#d99f12" stroke-width="2.5"/>
-                                                <path d="M14 9l4-5 6 4 6-4 4 5H14z" fill="#e8c74e"/>
-                                                <path d="M17 22c3-4 11-4 14 0-2 5-2 11-7 15-5-4-5-10-7-15z" fill="#e8c74e"/>
-                                            </svg>
+                                            <img
+                                                src="/assets/aistudio/image_77ed017a.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img"
+                                            />
                                         </t>
                                         <t t-elif="summit.logoKey === 'innovation'">
-                                            <svg viewBox="0 0 44 44" width="30" height="30">
-                                                <circle cx="22" cy="22" r="18" fill="none" stroke="#d99f12" stroke-width="2.2"/>
-                                                <path d="M22 10v8M22 26v8M10 22h8M26 22h8" stroke="#f4c424" stroke-width="2.4" stroke-linecap="round"/>
-                                                <circle cx="22" cy="22" r="4" fill="#f4c424"/>
-                                            </svg>
+                                            <img
+                                                src="/assets/aistudio/image_8a82f493.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img"
+                                            />
                                         </t>
                                         <t t-elif="summit.logoKey === 'brand-summit'">
-                                            <svg viewBox="0 0 44 44" width="30" height="30">
-                                                <polygon points="4,4 40,22 4,40" fill="#164684"/>
-                                                <polygon points="10,12 34,22 10,32" fill="#e8c74e"/>
-                                                <polygon points="4,22 24,22 4,40" fill="#0b2d5b"/>
-                                            </svg>
+                                            <img
+                                                src="/assets/aistudio/image_317af662.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img"
+                                            />
                                         </t>
                                         <t t-elif="summit.logoKey === 'sales-summit'">
-                                            <svg viewBox="0 0 56 36" width="36" height="24">
-                                                <circle cx="16" cy="11" r="5" fill="none" stroke="#164684" stroke-width="2.2"/>
-                                                <path d="M7 31c0-6 18-6 18 0" fill="none" stroke="#164684" stroke-width="2.2" stroke-linecap="round"/>
-                                                <circle cx="40" cy="11" r="5" fill="none" stroke="#164684" stroke-width="2.2"/>
-                                                <path d="M31 31c0-6 18-6 18 0" fill="none" stroke="#164684" stroke-width="2.2" stroke-linecap="round"/>
-                                                <circle cx="28" cy="9" r="5.5" fill="none" stroke="#d99f12" stroke-width="2.5"/>
-                                                <path d="M17 32c0-7.5 22-7.5 22 0" fill="none" stroke="#d99f12" stroke-width="2.5" stroke-linecap="round"/>
-                                            </svg>
+                                            <img
+                                                src="/assets/aistudio/image_76dff5c0.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img"
+                                            />
                                         </t>
                                         <t t-elif="summit.logoKey === 'ymma-summit'">
-                                            <svg viewBox="0 0 48 44" width="32" height="30">
-                                                <polygon points="4,40 44,6 44,40" fill="#0b468c"/>
-                                                <circle cx="15" cy="12" r="4" fill="#63a844"/>
-                                                <path d="M9 18l6 6 8-7-4 16H11l-2-15z" fill="#63a844"/>
-                                            </svg>
+                                            <img
+                                                src="/assets/aistudio/image_8c89add5.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img"
+                                            />
                                         </t>
                                         <t t-else="">
-                                            <svg viewBox="0 0 44 44" width="30" height="30">
-                                                <rect x="4" y="4" width="36" height="36" rx="8" fill="#133E68"/>
-                                                <text x="22" y="27" text-anchor="middle" fill="#e8c74e" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">D8</text>
-                                            </svg>
+                                            <img
+                                                src="/assets/aistudio/image_84a6e667.png"
+                                                alt=""
+                                                class="ms-conf-emblem-img"
+                                            />
                                         </t>
                                     </div>
 

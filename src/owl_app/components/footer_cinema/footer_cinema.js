@@ -22,9 +22,19 @@ const COMPANY_LINKS = [
 
 const SOCIAL_ITEMS = [
     { id: "x", label: "Follow Mansmith on X", handle: "@mansmithph" },
-    { id: "linkedin", label: "Follow Mansmith on LinkedIn", handle: "Mansmith and Fielders, Inc." },
+    {
+        id: "linkedin",
+        label: "Follow Mansmith on LinkedIn",
+        handle: "Mansmith and Fielders, Inc.",
+        href: "https://www.linkedin.com/company/mansmith-and-fielders",
+    },
     { id: "youtube", label: "Follow Mansmith on YouTube", handle: "Mansmith and Fielders YouTube" },
-    { id: "instagram", label: "Follow Mansmith on Instagram", handle: "@mansmith.ph" },
+    {
+        id: "instagram",
+        label: "Follow Mansmith on Instagram",
+        handle: "@mansmithandfielders",
+        href: "https://www.instagram.com/mansmithandfielders/",
+    },
 ];
 
 export class FooterCinema extends Component {

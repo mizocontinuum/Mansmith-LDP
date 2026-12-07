@@ -46,54 +46,39 @@
                                 <div aria-hidden="true" class="ms-tg-plinth-glow" t-att-style="getGlowStyle(division)"/>
                                 <div class="ms-plinth-white is-tg">
                                     <t t-if="division.logoKey === 'in-house'">
-                                        <div class="ms-tg-inhouse">
-                                            <span>In-house</span>
-                                            <span>seminar</span>
-                                        </div>
+                                        <img
+                                            src="/assets/aistudio/image_c9c7fa94.png"
+                                            alt="In-house Seminar"
+                                            class="ms-tg-inhouse-logo"
+                                        />
                                     </t>
                                     <t t-elif="division.logoKey === 'continuum'">
-                                        <div class="ms-mark-row">
-                                            <svg viewBox="0 0 46 52" width="40" height="44" aria-hidden="true">
-                                                <path d="M23 4 C31 14 40 22 40 31 A17 17 0 1 1 6 31 C6 22 15 14 23 4 Z" fill="none" stroke="#2395B8" stroke-width="2.6"/>
-                                                <circle cx="23" cy="25" r="5.5" fill="none" stroke="#133E68" stroke-width="2.4"/>
-                                                <circle cx="23" cy="35" r="6.2" fill="none" stroke="#2395B8" stroke-width="2.4"/>
-                                                <path d="M28 24 C31 28 31 33 27 37" fill="none" stroke="#133E68" stroke-width="2.2" stroke-linecap="round"/>
-                                            </svg>
-                                            <div class="ms-mark-left">
-                                                <span class="ms-tg-continuum-kicker">CONTINUUM</span>
-                                                <span class="ms-tg-continuum-sub">ACADEMY INC.</span>
-                                            </div>
-                                        </div>
+                                        <img
+                                            src="/assets/aistudio/image_16d25633.png"
+                                            alt="Continuum Academy Inc."
+                                            class="ms-tg-continuum-logo"
+                                        />
                                     </t>
                                     <t t-elif="division.logoKey === 'day8'">
-                                        <div class="ms-mark-col">
-                                            <div class="ms-tg-day8-wrap">
-                                                <span class="ms-tg-day8-word">Day 8</span>
-                                                <svg viewBox="0 0 28 28" width="24" height="24" class="ms-tg-day8-leaf" aria-hidden="true">
-                                                    <path d="M2 8 C12 4, 22 10, 18 22 C15 14, 10 11, 2 8 Z" fill="#E8B931"/>
-                                                    <path d="M10 16 C18 12, 26 6, 25 2 C22 11, 18 19, 10 24 Z" fill="#4E7E85"/>
-                                                </svg>
-                                            </div>
-                                            <span class="ms-mark-micro">Business Academy</span>
-                                        </div>
+                                        <img
+                                            src="/assets/aistudio/image_67c34016.png"
+                                            alt="Day 8 Business Academy"
+                                            class="ms-tg-day8-logo"
+                                        />
                                     </t>
                                     <t t-elif="division.logoKey === 'sensei'">
-                                        <div class="ms-mark-col">
-                                            <svg viewBox="0 0 64 40" width="56" height="36" aria-hidden="true">
-                                                <path d="M24 4 L12 16 L24 26 L16 34 L26 34 L36 25 L24 15 L34 4 Z" fill="#2BB673"/>
-                                                <path d="M34 11 L44 21 L34 31 L40 31 L50 21 L40 11 Z" fill="#28A9E0"/>
-                                                <path d="M44 13 L52 21 L44 29 L49 29 L57 21 L49 13 Z" fill="#1B82C5"/>
-                                            </svg>
-                                            <span class="ms-tg-sensei-word">SENSEI ACADEMY</span>
-                                        </div>
+                                        <img
+                                            src="/assets/aistudio/image_1e90e55b.png"
+                                            alt="Sensei Academy"
+                                            class="ms-tg-sensei-logo"
+                                        />
                                     </t>
                                     <t t-else="">
-                                        <div class="ms-mark-col">
-                                            <span class="ms-tg-coach-word">coach</span>
-                                            <span aria-hidden="true" class="ms-tg-coach-rule"/>
-                                            <span class="ms-tg-coach-sub">institute</span>
-                                            <span class="ms-tg-coach-cap">Corporate Achievers Institute</span>
-                                        </div>
+                                        <img
+                                            src="/assets/aistudio/image_27403a09.png"
+                                            alt="Coach Institute — Corporate Achievers Institute"
+                                            class="ms-tg-coach-logo"
+                                        />
                                     </t>
                                 </div>
 

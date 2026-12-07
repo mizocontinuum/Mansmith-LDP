@@ -174,23 +174,25 @@ function createMansmithStore() {
         },
 
         get bagCount() {
-            return store.cartItems.reduce((total, item) => total + item.quantity, 0);
+            return this.cartItems.reduce((total, item) => total + item.quantity, 0);
         },
 
         get cartQuantities() {
             const map = {};
-            for (const item of store.cartItems) {
+            for (const item of this.cartItems) {
                 map[item.id] = item.quantity;
             }
             return map;
         },
 
         get outlineProgram() {
-            return store.programsCatalog.find((p) => p.id === store.outlineProgramId) || null;
+            return (
+                this.programsCatalog.find((p) => p.id === this.outlineProgramId) || null
+            );
         },
 
         get cartSubtotal() {
-            return store.cartItems.reduce(
+            return this.cartItems.reduce(
                 (sum, item) => sum + item.pricePhp * item.quantity,
                 0
             );

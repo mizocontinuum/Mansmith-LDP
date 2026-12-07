@@ -9,33 +9,33 @@
                     <div class="ms-navbar-top">
                         <!-- Left: Social channels (Desktop) -->
                         <div class="ms-navbar-social">
-                            <button
-                                type="button"
+                            <a
+                                href="https://www.facebook.com/MansmithAndFielders/"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 aria-label="Facebook"
-                                t-att-aria-expanded="state.socialPopoverOpen ? 'true' : 'false'"
-                                t-on-click="onToggleSocial"
                                 class="ms-icon-btn"
                             >
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                     <path d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4.5 1.8-4.5 4.3V8H7v3.5h2.5V22H14V11.5h2.8L17.2 8z"/>
                                 </svg>
-                            </button>
-                            <button
-                                type="button"
+                            </a>
+                            <a
+                                href="https://www.linkedin.com/company/mansmith-and-fielders"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 aria-label="LinkedIn"
-                                t-att-aria-expanded="state.socialPopoverOpen ? 'true' : 'false'"
-                                t-on-click="onToggleSocial"
                                 class="ms-icon-btn"
                             >
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                     <path d="M4 9h3.5v11H4zM5.7 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.5c.5-.9 1.7-1.8 3.5-1.8 3.5 0 4.2 2.3 4.2 5.3V20h-3.5v-5.2c0-1.3 0-2.8-1.7-2.8s-2 1.3-2 2.7V20H10z"/>
                                 </svg>
-                            </button>
-                            <button
-                                type="button"
+                            </a>
+                            <a
+                                href="https://www.instagram.com/mansmithandfielders/"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 aria-label="Instagram"
-                                t-att-aria-expanded="state.socialPopoverOpen ? 'true' : 'false'"
-                                t-on-click="onToggleSocial"
                                 class="ms-icon-btn"
                             >
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -43,26 +43,7 @@
                                     <circle cx="12" cy="12" r="4"/>
                                     <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>
                                 </svg>
-                            </button>
-
-                            <div t-if="state.socialPopoverOpen" class="ms-social-popover">
-                                <p class="ms-popover-title">Official Mansmith Channels</p>
-                                <div class="ms-popover-list">
-                                    <t t-foreach="socialChannels" t-as="ch" t-key="ch.label">
-                                        <button
-                                            type="button"
-                                            t-on-click="() => this.onCopyHandle(ch.handle)"
-                                            class="ms-popover-item"
-                                        >
-                                            <span>
-                                                <span class="ms-popover-label" t-esc="ch.label"/>
-                                                <span class="ms-popover-handle" t-esc="ch.handle"/>
-                                            </span>
-                                            <span class="ms-popover-status" t-esc="state.copiedHandle === ch.handle ? 'Copied' : 'Copy'"/>
-                                        </button>
-                                    </t>
-                                </div>
-                            </div>
+                            </a>
                         </div>
 
                         <!-- Center: Brand Logo -->

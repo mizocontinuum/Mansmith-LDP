@@ -72,7 +72,7 @@
                             </svg>
                         </button>
 
-                        <a href="#practice-events" t-on-click.prevent="onViewEvents" class="ms-inline-link">
+                        <a href="#public-schedule" t-on-click.prevent="onViewEvents" class="ms-inline-link">
                             <span>View 2026 upcoming events</span>
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="M5 12h14"/>

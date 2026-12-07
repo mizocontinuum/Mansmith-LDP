@@ -85,7 +85,7 @@ export class Courses3D extends Component {
     }
 
     onViewEvents() {
-        this.store.scrollToSection("practice-events");
+        this.store.openPage("events", null, "#public-schedule");
     }
 }
 
