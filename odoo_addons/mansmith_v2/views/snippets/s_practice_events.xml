@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<odoo>
-    <template id="s_mansmith_practice_events" name="Mansmith Practice Tracks &amp; Upcoming Events">
-        <section class="s_mansmith_practice_events o_not_editable" data-name="Mansmith Practice &amp; Upcoming">
-            <owl-component name="mansmith_v2.PracticeEvents" props='{}'/>
-        </section>
-    </template>
-</odoo>

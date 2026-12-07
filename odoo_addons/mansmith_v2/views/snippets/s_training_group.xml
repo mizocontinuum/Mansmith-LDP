@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<odoo>
-    <template id="s_mansmith_training_group" name="Mansmith Training Group">
-        <section class="s_mansmith_training_group o_not_editable" data-name="Mansmith Training Group">
-            <owl-component name="mansmith_v2.TrainingGroup" props='{}'/>
-        </section>
-    </template>
-</odoo>

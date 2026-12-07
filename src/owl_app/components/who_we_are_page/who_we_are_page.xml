@@ -1,0 +1,732 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mansmith_v2.WhoWeArePage">
+        <div class="ms-wwa-page-wrap">
+            <!-- Hero & Editorial Institutional Profile Header -->
+            <section id="who-we-are-top" aria-labelledby="ms-wwa-heading" class="ms-wwa-hero">
+                <div class="ms-container">
+                    <div class="ms-about-topbar">
+                        <nav aria-label="Breadcrumb" class="ms-about-breadcrumb">
+                            <button type="button" t-on-click="onBackHome" class="ms-about-crumb-link">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"/>
+                                </svg>
+                                <span>Home</span>
+                            </button>
+                            <span aria-hidden="true" class="ms-about-crumb-sep">/</span>
+                            <button type="button" t-on-click="onBackToAbout" class="ms-about-crumb-link">
+                                <span>About Us</span>
+                            </button>
+                            <span aria-hidden="true" class="ms-about-crumb-sep">/</span>
+                            <span aria-current="page" class="ms-about-crumb-current">Who We Are</span>
+                        </nav>
+                        <span class="ms-about-established ms-tabular">www.mansmith.net · Est. 1990 · 35-Slide Institutional Deck</span>
+                    </div>
+
+                    <div class="ms-wwa-hero-grid">
+                        <div class="ms-wwa-hero-body">
+                            <span class="ms-eyebrow">Mansmith and Fielders Inc.</span>
+                            <h1 id="ms-wwa-heading" class="ms-wwa-title">Who We Are</h1>
+                            <div aria-hidden="true" class="ms-about-rule"/>
+                            <p class="ms-wwa-lead">
+                                Complete corporate profile covering Mansmith&apos;s 4I&apos;s Advocacies, LEADS Core Values,
+                                all 12 institutional advocacies across innovation, awards, summits, SME digital learning,
+                                youth development, philanthropic books, government mentoring, the 11-Block Business Model Map,
+                                SME surveys, and Key Facilitating Partners.
+                            </p>
+
+                            <p class="ms-wwa-inline-facts ms-tabular">
+                                <span>4I&apos;s Strategy</span>
+                                <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                                <span>LEADS Ethos</span>
+                                <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                                <span>12 National Advocacies</span>
+                                <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                                <span>11 Business Model Blocks</span>
+                                <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                                <span>4 Key Facilitating Partners</span>
+                            </p>
+
+                            <div class="ms-wwa-hero-actions">
+                                <button
+                                    type="button"
+                                    t-on-click="onTogglePdfAndDrive"
+                                    t-att-aria-expanded="state.showPdfAndDrive ? 'true' : 'false'"
+                                    aria-controls="ms-wwa-drive-drawer"
+                                    class="ms-btn-gold ms-btn-sheen"
+                                >
+                                    <span t-if="!state.showPdfAndDrive">Save to Google Drive &amp; Original PDF</span>
+                                    <span t-else="">Hide Google Drive &amp; PDF</span>
+                                </button>
+                                <button
+                                    type="button"
+                                    t-on-click="() => this.onOpenLightboxById('adv-01')"
+                                    class="ms-btn-outline"
+                                >
+                                    Browse Visual Slides
+                                </button>
+                                <a
+                                    t-att-href="whoWeArePdfUrl"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="ms-btn-outline"
+                                >
+                                    Open PDF
+                                </a>
+                                <a
+                                    t-att-href="whoWeArePdfUrl"
+                                    download="Mansmith - Who We Are.pdf"
+                                    class="ms-btn-outline"
+                                >
+                                    Download
+                                </a>
+                                <button type="button" t-on-click="onInquire" class="ms-btn-outline">
+                                    Inquire With Us
+                                </button>
+                            </div>
+                        </div>
+
+                        <figure class="ms-wwa-hero-visual">
+                            <button
+                                type="button"
+                                t-on-click="() => this.onOpenLightboxById('hero-workshop')"
+                                aria-label="Enlarge Mansmith facilitators-practitioners workshop photograph"
+                                class="ms-wwa-hero-photo-btn"
+                            >
+                                <img
+                                    t-if="!state.imageErrors['hero-workshop']"
+                                    t-att-src="heroWorkshopPhoto"
+                                    alt="Mansmith and Fielders facilitators and participants collaborating in an executive learning seminar"
+                                    referrerpolicy="no-referrer"
+                                    t-on-error="() => this.onImageError('hero-workshop')"
+                                    class="ms-wwa-hero-img"
+                                />
+                                <div t-else="" class="ms-wwa-img-fallback">
+                                    <span>Mansmith &amp; Fielders Institutional Showcase</span>
+                                </div>
+                                <div aria-hidden="true" class="ms-wwa-hero-scrim"/>
+                                <div class="ms-wwa-hero-caption">
+                                    <span class="ms-wwa-hero-fig ms-tabular">Fig. 00 · Institutional Profile</span>
+                                    <span class="ms-wwa-hero-cap-title">Facilitators-Practitioners in Action</span>
+                                    <span class="ms-wwa-hero-cap-sub">Click to inspect gallery &amp; original deck slides</span>
+                                </div>
+                            </button>
+                        </figure>
+                    </div>
+
+                    <!-- Optional Google Drive & Embedded PDF Panel -->
+                    <div t-if="state.showPdfAndDrive" id="ms-wwa-drive-drawer" class="ms-about-learn-panel ms-wwa-drive-drawer">
+                        <div class="ms-drive-bar">
+                            <div t-if="!state.driveSignedIn" class="ms-drive-auth-row">
+                                <div class="ms-drive-auth-copy">
+                                    <h2 class="ms-about-learn-title">Google Drive Workspace</h2>
+                                    <p class="ms-about-learn-sub">
+                                        Sign in with any Google account to save &quot;Mansmith - Who We Are.pdf&quot; to Google Drive, browse your files, or preview documents.
+                                    </p>
+                                </div>
+                                <button
+                                    type="button"
+                                    t-on-click="onGoogleDriveSignIn"
+                                    t-att-disabled="state.driveAuthBusy ? 'disabled' : undefined"
+                                    class="gsi-material-button"
+                                >
+                                    <div class="gsi-material-button-state"/>
+                                    <div class="gsi-material-button-content-wrapper">
+                                        <div class="gsi-material-button-icon">
+                                            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display: block;">
+                                                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                                                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                                                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                                                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                                                <path fill="none" d="M0 0h48v48H0z"/>
+                                            </svg>
+                                        </div>
+                                        <span class="gsi-material-button-contents">
+                                            <t t-if="state.driveAuthBusy">Connecting...</t>
+                                            <t t-else="">Sign in with Google</t>
+                                        </span>
+                                        <span style="display: none;">Sign in with Google</span>
+                                    </div>
+                                </button>
+                            </div>
+
+                            <div t-else="" class="ms-drive-connected">
+                                <div class="ms-drive-user-row">
+                                    <div class="ms-drive-user-meta">
+                                        <span class="ms-drive-badge">Google Drive Connected</span>
+                                        <span class="ms-drive-user-email" t-esc="state.driveUser ? (state.driveUser.displayName + (state.driveUser.email ? ' (' + state.driveUser.email + ')' : '')) : 'Google Account'"/>
+                                    </div>
+                                    <div class="ms-drive-user-actions">
+                                        <button
+                                            type="button"
+                                            t-on-click="loadDriveFiles"
+                                            t-att-disabled="state.driveLoading ? 'disabled' : undefined"
+                                            class="ms-about-pdf-action"
+                                        >
+                                            <t t-if="state.driveLoading">Loading...</t>
+                                            <t t-else="">Refresh</t>
+                                        </button>
+                                        <button type="button" t-on-click="onGoogleDriveSignOut" class="ms-about-pdf-action">
+                                            Sign out
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="ms-drive-toolbar">
+                                    <button
+                                        type="button"
+                                        t-on-click="onSaveWhoWeAreToDrive"
+                                        t-att-disabled="state.driveUploading ? 'disabled' : undefined"
+                                        class="ms-btn-gold ms-drive-save-btn"
+                                    >
+                                        <t t-if="state.driveUploading">Saving to Google Drive...</t>
+                                        <t t-else="">Save &quot;Mansmith - Who We Are.pdf&quot; to Drive</t>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        t-on-click="onTriggerDriveUpload"
+                                        t-att-disabled="state.driveUploading ? 'disabled' : undefined"
+                                        class="ms-about-pdf-action"
+                                    >
+                                        Upload File
+                                    </button>
+                                    <button type="button" t-on-click="onToggleFolderForm" class="ms-about-pdf-action">
+                                        New Folder
+                                    </button>
+                                    <input t-ref="driveUploadInput" type="file" t-on-change="onDriveFileSelected" style="display: none;"/>
+                                </div>
+
+                                <form t-if="state.folderFormOpen" t-on-submit.prevent="onCreateFolderSubmit" class="ms-drive-folder-form">
+                                    <input
+                                        type="text"
+                                        t-model="state.newFolderName"
+                                        placeholder="Folder name (e.g. Mansmith Profile)"
+                                        aria-label="New Google Drive folder name"
+                                        class="ms-drive-input"
+                                    />
+                                    <button type="submit" t-att-disabled="state.driveMutating ? 'disabled' : undefined" class="ms-about-pdf-action">
+                                        Create
+                                    </button>
+                                    <button type="button" t-on-click="onToggleFolderForm" class="ms-about-pdf-action">
+                                        Cancel
+                                    </button>
+                                </form>
+
+                                <form t-on-submit.prevent="onSearchDriveSubmit" class="ms-drive-search-row">
+                                    <input
+                                        type="search"
+                                        t-model="state.driveSearchQuery"
+                                        placeholder="Search your Google Drive files..."
+                                        aria-label="Search Google Drive files"
+                                        class="ms-drive-input"
+                                    />
+                                    <button type="submit" class="ms-about-pdf-action">Search Drive</button>
+                                </form>
+
+                                <div t-if="state.pendingAction" role="alertdialog" aria-modal="false" class="ms-drive-confirm-box">
+                                    <p class="ms-drive-confirm-title">
+                                        <t t-if="state.pendingAction.type === 'delete'">
+                                            Delete &quot;<t t-esc="state.pendingAction.file.name"/>&quot; from Google Drive?
+                                        </t>
+                                        <t t-else="">
+                                            Rename &quot;<t t-esc="state.pendingAction.file.name"/>&quot; in Google Drive?
+                                        </t>
+                                    </p>
+                                    <p t-if="state.pendingAction.type === 'delete'" class="ms-drive-confirm-copy">
+                                        This permanently removes the file from your Google Drive and cannot be undone.
+                                    </p>
+                                    <div t-else="" class="ms-drive-confirm-input-wrap">
+                                        <input type="text" t-model="state.pendingAction.newName" aria-label="New file name" class="ms-drive-input"/>
+                                    </div>
+                                    <div class="ms-drive-confirm-actions">
+                                        <button
+                                            type="button"
+                                            t-on-click="onConfirmPendingAction"
+                                            t-att-disabled="state.driveMutating ? 'disabled' : undefined"
+                                            t-att-class="state.pendingAction.type === 'delete' ? 'ms-drive-danger-btn' : 'ms-about-pdf-action'"
+                                        >
+                                            <t t-if="state.driveMutating">Applying...</t>
+                                            <t t-elif="state.pendingAction.type === 'delete'">Confirm Delete</t>
+                                            <t t-else="">Confirm Rename</t>
+                                        </button>
+                                        <button type="button" t-on-click="onCancelPendingAction" class="ms-about-pdf-action">
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="ms-drive-file-list-wrap">
+                                    <p t-if="state.driveLoading and state.driveFiles.length === 0" class="ms-drive-empty">
+                                        Loading files from your Google Drive...
+                                    </p>
+                                    <p t-elif="state.driveFiles.length === 0" class="ms-drive-empty">
+                                        No matching files found in Google Drive. Save &quot;Mansmith - Who We Are.pdf&quot; above to add it to your Drive.
+                                    </p>
+                                    <ul t-else="" class="ms-drive-file-list">
+                                        <t t-foreach="state.driveFiles" t-as="file" t-key="file.id">
+                                            <li class="ms-drive-file-row">
+                                                <div class="ms-drive-file-main">
+                                                    <span class="ms-drive-file-type" t-esc="getDriveTypeLabel(file.mimeType)"/>
+                                                    <span class="ms-drive-file-name" t-esc="file.name"/>
+                                                    <span t-if="file.size" class="ms-drive-file-size ms-tabular" t-esc="formatDriveSize(file.size)"/>
+                                                </div>
+                                                <div class="ms-drive-file-actions">
+                                                    <button
+                                                        t-if="file.mimeType !== 'application/vnd.google-apps.folder'"
+                                                        type="button"
+                                                        t-on-click="() => this.onPreviewDriveFile(file)"
+                                                        class="ms-drive-mini-btn"
+                                                    >
+                                                        Preview
+                                                    </button>
+                                                    <a
+                                                        t-if="file.webViewLink"
+                                                        t-att-href="file.webViewLink"
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        class="ms-drive-mini-btn"
+                                                    >
+                                                        Open
+                                                    </a>
+                                                    <button type="button" t-on-click="() => this.onRequestRenameFile(file)" class="ms-drive-mini-btn">
+                                                        Rename
+                                                    </button>
+                                                    <button type="button" t-on-click="() => this.onRequestDeleteFile(file)" class="ms-drive-mini-btn is-danger">
+                                                        Delete
+                                                    </button>
+                                                </div>
+                                            </li>
+                                        </t>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <p t-if="state.driveError" role="alert" class="ms-drive-status is-error" t-esc="state.driveError"/>
+                            <p t-elif="state.driveNotice" role="status" class="ms-drive-status is-notice" t-esc="state.driveNotice"/>
+                        </div>
+
+                        <div class="ms-about-pdf-frame-wrap">
+                            <object
+                                t-att-data="state.previewIsBlob ? state.previewUrl : (state.previewUrl + '#view=FitH')"
+                                type="application/pdf"
+                                t-att-aria-label="state.previewTitle"
+                                class="ms-about-pdf-frame"
+                            >
+                                <div class="ms-about-pdf-fallback">
+                                    <p>Inline PDF preview is not available in this browser.</p>
+                                    <a
+                                        t-att-href="(state.activeDriveFile and state.activeDriveFile.webViewLink) ? state.activeDriveFile.webViewLink : state.previewUrl"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="ms-btn-gold"
+                                    >
+                                        Open <t t-esc="state.previewTitle"/>
+                                    </a>
+                                </div>
+                            </object>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter Navigation Ribbon -->
+            <nav aria-label="Who We Are sections" class="ms-wwa-jumpbar">
+                <div class="ms-container ms-wwa-jumpbar-inner">
+                    <div class="ms-wwa-jump-links">
+                        <t t-foreach="sectionNavItems" t-as="nav" t-key="nav.id">
+                            <button
+                                type="button"
+                                t-on-click="() => this.onJumpToSection(nav.id)"
+                                t-att-class="state.activeSection === nav.id ? 'ms-wwa-jump-btn is-active' : 'ms-wwa-jump-btn'"
+                            >
+                                <span class="ms-wwa-jump-num ms-tabular" t-esc="nav.num"/>
+                                <span t-esc="nav.label"/>
+                            </button>
+                        </t>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Slide 2: Mansmith 4I's Advocacies in Marketing, Sales & Innovation -->
+            <section id="wwa-four-is" aria-labelledby="ms-wwa-four-is-title" class="ms-wwa-section">
+                <div class="ms-container">
+                    <div class="ms-wwa-section-head">
+                        <span class="ms-eyebrow">01 · Strategic Framework</span>
+                        <h2 id="ms-wwa-four-is-title" class="ms-wwa-sec-title">
+                            Mansmith 4I&apos;s Advocacies in Marketing, Sales &amp; Innovation
+                        </h2>
+                        <p class="ms-wwa-sec-sub">
+                            Every program, summit, publication, and digital platform flows through four institutional pillars.
+                        </p>
+                    </div>
+                    <div class="ms-wwa-4i-grid">
+                        <t t-foreach="fourIs" t-as="item" t-key="item.index">
+                            <article class="ms-wwa-4i-card">
+                                <div class="ms-wwa-4i-media">
+                                    <img
+                                        t-if="!state.imageErrors['4i-' + item.index]"
+                                        t-att-src="item.imageUrl"
+                                        t-att-alt="item.imageAlt"
+                                        loading="lazy"
+                                        referrerpolicy="no-referrer"
+                                        t-on-error="() => this.onImageError('4i-' + item.index)"
+                                        class="ms-wwa-4i-img"
+                                    />
+                                    <div t-else="" class="ms-wwa-img-fallback">
+                                        <span t-esc="item.title"/>
+                                    </div>
+                                    <div aria-hidden="true" class="ms-wwa-4i-media-scrim"/>
+                                    <span class="ms-wwa-4i-fig ms-tabular" t-esc="item.index"/>
+                                </div>
+                                <div class="ms-wwa-4i-body">
+                                    <span class="ms-wwa-card-kicker" t-esc="item.kicker"/>
+                                    <h3 class="ms-wwa-card-title" t-esc="item.title"/>
+                                    <p class="ms-wwa-card-copy" t-esc="item.summary"/>
+                                </div>
+                            </article>
+                        </t>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 3: Our Core Values (LEADS) -->
+            <section id="wwa-leads" aria-labelledby="ms-wwa-leads-title" class="ms-wwa-section ms-wwa-alt-band">
+                <div class="ms-container">
+                    <div class="ms-wwa-section-head">
+                        <span class="ms-eyebrow">02 · Institutional Ethos</span>
+                        <h2 id="ms-wwa-leads-title" class="ms-wwa-sec-title">Our Core Values (LEADS)</h2>
+                        <p class="ms-wwa-sec-sub">
+                            Five enduring principles guiding Mansmith&apos;s leadership, curriculum quality, client confidentiality, and public stewardship.
+                        </p>
+                    </div>
+                    <div class="ms-wwa-leads-grid">
+                        <t t-foreach="coreValues" t-as="val" t-key="val.index">
+                            <article class="ms-wwa-leads-card">
+                                <div class="ms-wwa-leads-top">
+                                    <span class="ms-wwa-leads-letter" t-esc="val.letter"/>
+                                    <span class="ms-wwa-card-idx ms-tabular" t-esc="val.index"/>
+                                </div>
+                                <h3 class="ms-wwa-card-title" t-esc="val.title"/>
+                                <p class="ms-wwa-card-copy" t-esc="val.description"/>
+                            </article>
+                        </t>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slides 4-33: Advocacies 1 through 12 with Real Visual Exhibits -->
+            <section id="wwa-advocacies" aria-labelledby="ms-wwa-adv-title" class="ms-wwa-section">
+                <div class="ms-container">
+                    <div class="ms-wwa-adv-header-row">
+                        <div class="ms-wwa-section-head">
+                            <span class="ms-eyebrow">03 · 12 Institutional Pillars</span>
+                            <h2 id="ms-wwa-adv-title" class="ms-wwa-sec-title">Mansmith Advocacies 1 – 12</h2>
+                            <p class="ms-wwa-sec-sub ms-tabular">
+                                Showing <t t-esc="filteredAdvocacies.length"/> of 12 national advocacies · Click any image to inspect full presentation visual
+                            </p>
+                        </div>
+
+                        <div role="tablist" aria-label="Filter advocacies by category" class="ms-wwa-filter-tabs">
+                            <t t-foreach="advocacyFilters" t-as="flt" t-key="flt.key">
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    t-att-aria-selected="state.activeAdvFilter === flt.key ? 'true' : 'false'"
+                                    t-on-click="() => this.onSelectAdvFilter(flt.key)"
+                                    t-att-class="state.activeAdvFilter === flt.key ? 'ms-wwa-filter-tab is-active' : 'ms-wwa-filter-tab'"
+                                >
+                                    <span t-esc="flt.label"/>
+                                    <span class="ms-wwa-filter-count ms-tabular" t-esc="flt.count"/>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+
+                    <div class="ms-wwa-adv-grid">
+                        <t t-foreach="filteredAdvocacies" t-as="adv" t-key="adv.number">
+                            <article class="ms-wwa-adv-card">
+                                <figure class="ms-wwa-adv-figure">
+                                    <button
+                                        type="button"
+                                        t-on-click="() => this.onOpenLightboxById('adv-' + adv.number)"
+                                        t-att-aria-label="'Inspect slide visual for ' + adv.title"
+                                        t-att-class="adv.imageFit === 'cover' ? 'ms-wwa-adv-media is-cover' : 'ms-wwa-adv-media is-contain'"
+                                    >
+                                        <img
+                                            t-if="!state.imageErrors['adv-' + adv.number]"
+                                            t-att-src="adv.imageUrl"
+                                            t-att-alt="adv.title + ' — ' + adv.subtitle"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            t-on-error="() => this.onImageError('adv-' + adv.number)"
+                                            class="ms-wwa-adv-img"
+                                        />
+                                        <div t-else="" class="ms-wwa-img-fallback">
+                                            <span t-esc="adv.title"/>
+                                        </div>
+                                        <span class="ms-wwa-adv-zoom-hint">
+                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <circle cx="11" cy="11" r="8"/>
+                                                <path d="m21 21-4.3-4.3"/>
+                                                <path d="M11 8v6"/>
+                                                <path d="M8 11h6"/>
+                                            </svg>
+                                            <span>Enlarge</span>
+                                        </span>
+                                    </button>
+                                    <figcaption class="ms-wwa-adv-figcap ms-tabular" t-esc="adv.slideLabel"/>
+                                </figure>
+
+                                <div class="ms-wwa-adv-body">
+                                    <div class="ms-wwa-adv-head">
+                                        <span class="ms-wwa-adv-num ms-tabular">
+                                            Advocacy <t t-esc="adv.number"/>
+                                            <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                                            <span class="ms-wwa-adv-cat-inline" t-esc="adv.category"/>
+                                        </span>
+                                    </div>
+                                    <h3 class="ms-wwa-adv-title" t-esc="adv.title"/>
+                                    <p class="ms-wwa-adv-sub" t-esc="adv.subtitle"/>
+                                    <p class="ms-wwa-adv-meta ms-tabular" t-esc="adv.meta"/>
+                                    <p class="ms-wwa-card-copy" t-esc="adv.summary"/>
+                                    <ul class="ms-wwa-adv-list">
+                                        <t t-foreach="adv.highlights" t-as="line" t-key="line_index">
+                                            <li>
+                                                <span aria-hidden="true" class="ms-diamond"/>
+                                                <span t-esc="line"/>
+                                            </li>
+                                        </t>
+                                    </ul>
+                                </div>
+                            </article>
+                        </t>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slides 26-27: Mansmith Business Model Map & Scholarship Pipeline -->
+            <section id="wwa-business-model" aria-labelledby="ms-wwa-bm-title" class="ms-wwa-section ms-wwa-alt-band">
+                <div class="ms-container">
+                    <div class="ms-wwa-section-head">
+                        <span class="ms-eyebrow">04 · 11 Building Blocks</span>
+                        <h2 id="ms-wwa-bm-title" class="ms-wwa-sec-title">Mansmith Business Model Map</h2>
+                        <p class="ms-wwa-sec-sub">
+                            Copyright © Mansmith and Fielders, Inc. — Uniting Execution, Marketing, and Profit across every functional team.
+                        </p>
+                    </div>
+
+                    <div class="ms-wwa-bm-split">
+                        <div class="ms-wwa-bm-architecture">
+                            <div class="ms-wwa-bm-grid">
+                                <t t-foreach="businessModelGroups" t-as="grp" t-key="grp.pillar">
+                                    <div class="ms-wwa-bm-col">
+                                        <h3 class="ms-wwa-bm-pillar" t-esc="grp.pillar"/>
+                                        <ul class="ms-wwa-bm-blocks">
+                                            <t t-foreach="grp.blocks" t-as="blk" t-key="blk">
+                                                <li class="ms-wwa-bm-block" t-esc="blk"/>
+                                            </t>
+                                        </ul>
+                                    </div>
+                                </t>
+                            </div>
+
+                            <div class="ms-wwa-pipeline">
+                                <span class="ms-wwa-pipe-step">Course</span>
+                                <span aria-hidden="true" class="ms-wwa-pipe-arrow">→</span>
+                                <span class="ms-wwa-pipe-step">55 Videos (4K)</span>
+                                <span aria-hidden="true" class="ms-wwa-pipe-arrow">→</span>
+                                <span class="ms-wwa-pipe-step">Conference</span>
+                                <span aria-hidden="true" class="ms-wwa-pipe-arrow">→</span>
+                                <span class="ms-wwa-pipe-step is-highlight">Scholarships to 1,200 DTI&apos;s Go Negosyo Counselors (P4 million+)</span>
+                            </div>
+                        </div>
+
+                        <aside class="ms-wwa-bm-visual-card">
+                            <div class="ms-wwa-bm-tabs">
+                                <t t-foreach="businessModelSlides" t-as="bs" t-key="bs.key">
+                                    <button
+                                        type="button"
+                                        t-on-click="() => this.onSelectBmSlide(bs.key)"
+                                        t-att-class="state.activeBmSlide === bs.key ? 'ms-wwa-bm-tab is-active' : 'ms-wwa-bm-tab'"
+                                        t-esc="bs.label"
+                                    />
+                                </t>
+                            </div>
+
+                            <button
+                                type="button"
+                                t-on-click="() => this.onOpenLightboxById(state.activeBmSlide === 'map' ? 'bm-map' : 'bm-pipeline')"
+                                aria-label="Enlarge Business Model diagram slide"
+                                class="ms-wwa-bm-diagram-btn"
+                            >
+                                <img
+                                    t-if="!state.imageErrors['bm-' + activeBusinessSlide.key]"
+                                    t-att-src="activeBusinessSlide.imageUrl"
+                                    t-att-alt="activeBusinessSlide.title"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer"
+                                    t-on-error="() => this.onImageError('bm-' + activeBusinessSlide.key)"
+                                    class="ms-wwa-bm-diagram-img"
+                                />
+                                <div t-else="" class="ms-wwa-img-fallback">
+                                    <span t-esc="activeBusinessSlide.title"/>
+                                </div>
+                            </button>
+                            <p class="ms-wwa-bm-caption" t-esc="activeBusinessSlide.caption"/>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 34: Key Facilitating Partners with Portraits -->
+            <section id="wwa-partners" aria-labelledby="ms-wwa-partners-title" class="ms-wwa-section">
+                <div class="ms-container">
+                    <div class="ms-wwa-partners-head">
+                        <div class="ms-wwa-section-head">
+                            <span class="ms-eyebrow">05 · Faculty Leadership</span>
+                            <h2 id="ms-wwa-partners-title" class="ms-wwa-sec-title">Key Facilitating Partners</h2>
+                            <p class="ms-wwa-sec-sub">
+                                Principal practitioners combining boardroom track records with advanced executive education.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            t-on-click="() => this.onOpenLightboxById('partners-slide')"
+                            class="ms-btn-outline"
+                        >
+                            View Original Slide 34
+                        </button>
+                    </div>
+
+                    <div class="ms-wwa-partners-grid">
+                        <t t-foreach="keyPartners" t-as="partner" t-key="partner.index">
+                            <article class="ms-wwa-partner-card">
+                                <div class="ms-wwa-partner-top">
+                                    <div class="ms-wwa-partner-portrait-frame">
+                                        <img
+                                            t-if="!state.imageErrors['partner-' + partner.index]"
+                                            t-att-src="partner.photoUrl"
+                                            t-att-alt="partner.name + ' — ' + partner.role"
+                                            loading="lazy"
+                                            referrerpolicy="no-referrer"
+                                            t-on-error="() => this.onImageError('partner-' + partner.index)"
+                                            class="ms-wwa-partner-portrait"
+                                        />
+                                        <div t-else="" class="ms-wwa-partner-initials">
+                                            <span t-esc="partner.initials"/>
+                                        </div>
+                                    </div>
+                                    <div class="ms-wwa-partner-ident">
+                                        <span class="ms-wwa-card-idx ms-tabular" t-esc="partner.index"/>
+                                        <h3 class="ms-wwa-card-title" t-esc="partner.name"/>
+                                        <p class="ms-wwa-partner-role" t-esc="partner.role"/>
+                                    </div>
+                                </div>
+                                <ul class="ms-wwa-adv-list">
+                                    <t t-foreach="partner.credentials" t-as="cred" t-key="cred_index">
+                                        <li>
+                                            <span aria-hidden="true" class="ms-diamond"/>
+                                            <span t-esc="cred"/>
+                                        </li>
+                                    </t>
+                                </ul>
+                            </article>
+                        </t>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 35: Intellectual Property Notice -->
+            <section id="wwa-ip-notice" aria-labelledby="ms-wwa-ip-title" class="ms-wwa-section ms-wwa-alt-band ms-wwa-ip-section">
+                <div class="ms-container">
+                    <div class="ms-wwa-ip-box">
+                        <div class="ms-wwa-ip-content">
+                            <span class="ms-eyebrow">06 · Rights &amp; Permissions</span>
+                            <h2 id="ms-wwa-ip-title" class="ms-wwa-sec-title">Intellectual Property Notice</h2>
+                            <ul class="ms-wwa-adv-list">
+                                <li>
+                                    <span aria-hidden="true" class="ms-diamond"/>
+                                    <span>All rights reserved.</span>
+                                </li>
+                                <li>
+                                    <span aria-hidden="true" class="ms-diamond"/>
+                                    <span>
+                                        No part of this seminar may be reproduced or utilized in any form or by any means,
+                                        electronic or mechanical, including photocopying, recording, or by any information
+                                        storage or retrieval system, without the written permission of Mansmith and Fielders Inc.
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="ms-wwa-ip-actions">
+                            <button type="button" t-on-click="onInquire" class="ms-btn-gold ms-btn-sheen">
+                                Request Institutional Inquiry
+                            </button>
+                            <button type="button" t-on-click="onBackToAbout" class="ms-btn-outline">
+                                Back to About Us
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Presentation Slide Lightbox Modal -->
+            <div
+                t-if="activeLightboxItem"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="ms-wwa-lightbox-title"
+                class="ms-wwa-lightbox-backdrop"
+                t-on-click="onCloseLightbox"
+            >
+                <div class="ms-wwa-lightbox-dialog" t-on-click.stop="">
+                    <header class="ms-wwa-lightbox-head">
+                        <div class="ms-wwa-lightbox-meta">
+                            <span class="ms-wwa-adv-num ms-tabular" t-esc="activeLightboxItem.meta"/>
+                            <h2 id="ms-wwa-lightbox-title" class="ms-wwa-lightbox-title" t-esc="activeLightboxItem.title"/>
+                            <p class="ms-wwa-lightbox-sub" t-esc="activeLightboxItem.subtitle"/>
+                        </div>
+                        <div class="ms-wwa-lightbox-controls">
+                            <span class="ms-wwa-lightbox-counter ms-tabular">
+                                <t t-esc="state.lightboxIndex + 1"/> / <t t-esc="lightboxDeck.length"/>
+                            </span>
+                            <button
+                                type="button"
+                                t-on-click="() => this.onStepLightbox(-1)"
+                                aria-label="Previous visual"
+                                class="ms-wwa-lightbox-btn"
+                            >
+                                Prev
+                            </button>
+                            <button
+                                type="button"
+                                t-on-click="() => this.onStepLightbox(1)"
+                                aria-label="Next visual"
+                                class="ms-wwa-lightbox-btn"
+                            >
+                                Next
+                            </button>
+                            <button
+                                type="button"
+                                t-on-click="onCloseLightbox"
+                                aria-label="Close slide viewer"
+                                class="ms-wwa-lightbox-btn is-close"
+                            >
+                                Close
+                            </button>
+                        </div>
+                    </header>
+
+                    <div class="ms-wwa-lightbox-stage">
+                        <img
+                            t-att-src="activeLightboxItem.imageUrl"
+                            t-att-alt="activeLightboxItem.title"
+                            referrerpolicy="no-referrer"
+                            class="ms-wwa-lightbox-img"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

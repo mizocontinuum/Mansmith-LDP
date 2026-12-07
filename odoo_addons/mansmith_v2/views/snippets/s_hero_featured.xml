@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<odoo>
-    <template id="s_mansmith_hero_featured" name="Mansmith Hero &amp; Featured Events">
-        <section class="s_mansmith_hero_featured o_not_editable" data-name="Mansmith Featured Events">
-            <owl-component name="mansmith_v2.FeaturedEvents" props='{}'/>
-        </section>
-    </template>
-</odoo>

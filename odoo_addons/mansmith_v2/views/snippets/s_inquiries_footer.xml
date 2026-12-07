@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<odoo>
-    <template id="s_mansmith_inquiries_footer" name="Mansmith Inquiries &amp; Studio Footer">
-        <section class="s_mansmith_inquiries_footer o_not_editable" data-name="Mansmith Inquiries &amp; Footer">
-            <owl-component name="mansmith_v2.InquiriesFooter" props='{}'/>
-        </section>
-    </template>
-</odoo>

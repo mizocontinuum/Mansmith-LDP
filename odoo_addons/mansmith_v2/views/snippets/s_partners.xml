@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<odoo>
-    <template id="s_mansmith_partners" name="Mansmith Official Partners Showcase">
-        <section class="s_mansmith_partners o_not_editable" data-name="Mansmith Partners">
-            <owl-component name="mansmith_v2.PartnersShowcase" props='{"inquiryUrl": "/contactus"}'/>
-        </section>
-    </template>
-</odoo>

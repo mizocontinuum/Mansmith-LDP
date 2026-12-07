@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140" width="220" height="140">
+  <rect width="220" height="140" rx="10" fill="#07080F"/>
+  <path d="M220 40 L220 140 L0 140 L0 90 C60 95 140 75 220 40 Z" fill="#111528"/>
+  <rect x="14" y="16" width="92" height="10" rx="3" fill="#FFFFFF" opacity="0.85"/>
+  <g transform="translate(14 38)">
+    <rect width="58" height="86" rx="7" fill="#0E111D" stroke="#E8C74E" stroke-opacity="0.45"/>
+    <rect x="7" y="10" width="44" height="26" rx="4" fill="#FFFFFF"/>
+    <rect x="7" y="46" width="38" height="6" rx="2" fill="#FFFFFF" opacity="0.8"/>
+    <rect x="7" y="66" width="44" height="12" rx="4" fill="#E8C74E"/>
+  </g>
+  <g transform="translate(81 38)">
+    <rect width="58" height="86" rx="7" fill="#0E111D" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <rect x="7" y="10" width="44" height="26" rx="4" fill="#FFFFFF"/>
+    <rect x="7" y="46" width="38" height="6" rx="2" fill="#FFFFFF" opacity="0.8"/>
+    <rect x="7" y="66" width="44" height="12" rx="4" fill="#E8C74E"/>
+  </g>
+  <g transform="translate(148 38)">
+    <rect width="58" height="86" rx="7" fill="#0E111D" stroke="#FFFFFF" stroke-opacity="0.18"/>
+    <rect x="7" y="10" width="44" height="26" rx="4" fill="#FFFFFF"/>
+    <rect x="7" y="46" width="38" height="6" rx="2" fill="#FFFFFF" opacity="0.8"/>
+    <rect x="7" y="66" width="44" height="12" rx="4" fill="#E8C74E"/>
+  </g>
+</svg>
