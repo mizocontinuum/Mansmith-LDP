@@ -1,5 +1,21 @@
 /* Mansmith 3D Showcase - Shared Primitives, Typography & Buttons */
 
+.o_mansmith_showcase_root {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+.o_mansmith_showcase_root img,
+.o_mansmith_showcase_root video {
+    max-width: 100%;
+    height: auto;
+}
+
+.o_mansmith_showcase_root canvas,
+.o_mansmith_showcase_root iframe {
+    max-width: 100%;
+}
+
 .o_mansmith_showcase_root .ms-container {
     width: 100%;
     max-width: 1280px;
