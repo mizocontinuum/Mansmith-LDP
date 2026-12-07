@@ -103,17 +103,6 @@
                             </button>
                         </div>
                     </div>
-
-                    <div class="ms-search-footer">
-                        <span class="ms-search-count ms-tabular">
-                            <t t-esc="totalSearchMatches"/> matching <t t-esc="totalSearchMatches === 1 ? 'result' : 'results'"/>
-                        </span>
-                        <span class="ms-search-hints">
-                            <kbd class="ms-kbd-hint">Esc</kbd> to close
-                            <span aria-hidden="true">·</span>
-                            <kbd class="ms-kbd-hint">⌘K</kbd> toggle
-                        </span>
-                    </div>
                 </div>
             </div>
 
@@ -888,6 +877,17 @@
                                 </div>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="ms-search-footer">
+                        <span class="ms-search-count ms-tabular">
+                            <t t-esc="totalSearchMatches"/> matching <t t-esc="totalSearchMatches === 1 ? 'result' : 'results'"/>
+                        </span>
+                        <span class="ms-search-hints">
+                            <kbd class="ms-kbd-hint">Esc</kbd> to close
+                            <span aria-hidden="true">·</span>
+                            <kbd class="ms-kbd-hint">⌘K</kbd> toggle
+                        </span>
                     </div>
                 </div>
             </div>

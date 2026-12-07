@@ -245,7 +245,6 @@
                                     <path d="m21 21-4.3-4.3"/>
                                 </svg>
                                 <span class="ms-search-trigger-text">Search</span>
-                                <kbd class="ms-kbd-hint ms-tabular" t-esc="searchShortcutLabel"/>
                             </button>
 
                             <button

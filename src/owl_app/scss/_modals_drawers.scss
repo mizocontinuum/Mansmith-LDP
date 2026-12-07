@@ -1244,6 +1244,51 @@
     color: #94a3b8;
 }
 
+.o_mansmith_showcase_root .ms-search-clear-btn {
+    flex-shrink: 0;
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.o_mansmith_showcase_root .ms-search-clear-btn:hover {
+    border-color: rgba(244, 196, 36, 0.55);
+    background-color: rgba(244, 196, 36, 0.1);
+    color: #f4c424;
+}
+
+.o_mansmith_showcase_root .ms-search-footer {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.7rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    background-color: rgba(7, 11, 30, 0.72);
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root .ms-search-count {
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root .ms-search-hints {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;

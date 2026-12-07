@@ -29,31 +29,28 @@
                             <h1 id="ms-wwa-heading" class="ms-wwa-title">Who We Are</h1>
                             <div aria-hidden="true" class="ms-about-rule"/>
                             <p class="ms-wwa-lead">
-                                Complete corporate profile covering Mansmith&apos;s 4I&apos;s Advocacies, LEADS Core Values,
+                                Complete corporate profile covering Mansmith&apos;s LEADS Core Values,
                                 all 12 institutional advocacies across innovation, awards, summits, SME digital learning,
-                                youth development, philanthropic books, government mentoring, the 11-Block Business Model Map,
-                                SME surveys, and Key Facilitating Partners.
+                                youth development, philanthropic books, government mentoring, SME surveys,
+                                Key Facilitating Partners, and the complete 35-slide deck.
                             </p>
 
-                            <p class="ms-wwa-inline-facts ms-tabular">
-                                <span>4I&apos;s Strategy</span>
-                                <span aria-hidden="true" class="ms-wwa-dot">·</span>
-                                <span>LEADS Ethos</span>
-                                <span aria-hidden="true" class="ms-wwa-dot">·</span>
-                                <span>12 National Advocacies</span>
-                                <span aria-hidden="true" class="ms-wwa-dot">·</span>
-                                <span>11 Business Model Blocks</span>
-                                <span aria-hidden="true" class="ms-wwa-dot">·</span>
-                                <span>4 Key Facilitating Partners</span>
-                            </p>
+                            <dl class="ms-wwa-metrics-bar">
+                                <t t-foreach="heroMetrics" t-as="metric" t-key="metric.label">
+                                    <div class="ms-wwa-metric-cell">
+                                        <dt class="ms-wwa-metric-value ms-tabular" t-esc="metric.value"/>
+                                        <dd class="ms-wwa-metric-label" t-esc="metric.label"/>
+                                    </div>
+                                </t>
+                            </dl>
 
                             <div class="ms-wwa-hero-actions">
                                 <button
                                     type="button"
-                                    t-on-click="() => this.onOpenLightboxById('hero-workshop')"
+                                    t-on-click="() => this.onOpenLightboxBySlide(1)"
                                     class="ms-btn-gold ms-btn-sheen"
                                 >
-                                    <span>Browse 35-Slide Visual Deck</span>
+                                    <span>Browse All 35 Slides</span>
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <path d="M5 12h14"/>
                                         <path d="m12 5 7 7-7 7"/>
@@ -69,13 +66,18 @@
                                     <span t-if="!state.showPdfAndDrive">Save to Google Drive &amp; PDF</span>
                                     <span t-else="">Hide Google Drive &amp; PDF</span>
                                 </button>
-                                <button type="button" t-on-click="onInquire" class="ms-btn-outline">
-                                    Inquire With Us
-                                </button>
                             </div>
 
                             <div class="ms-wwa-doc-bar">
                                 <span class="ms-wwa-doc-label ms-tabular">Original Institutional Deck (PDF)</span>
+                                <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                                <button
+                                    type="button"
+                                    t-on-click="() => this.onScrollToSection('wwa-deck')"
+                                    class="ms-wwa-doc-link ms-wwa-doc-btn"
+                                >
+                                    View Slide Carousel ↓
+                                </button>
                                 <span aria-hidden="true" class="ms-wwa-dot">·</span>
                                 <a
                                     t-att-href="whoWeArePdfUrl"
@@ -118,9 +120,9 @@
                                 </div>
                                 <div aria-hidden="true" class="ms-wwa-hero-scrim"/>
                                 <div class="ms-wwa-hero-caption">
-                                    <span class="ms-wwa-hero-fig ms-tabular">Fig. 00 · Institutional Profile</span>
+                                    <span class="ms-wwa-hero-fig ms-tabular">Fig. 00 · Complete 35-Page Deck</span>
                                     <span class="ms-wwa-hero-cap-title">Facilitators-Practitioners in Action</span>
-                                    <span class="ms-wwa-hero-cap-sub">Inspect official Slide 01 cover &amp; 16 presentation exhibits</span>
+                                    <span class="ms-wwa-hero-cap-sub">Inspect all 35 official slides (Slide 01 – Slide 35)</span>
                                 </div>
                             </button>
                         </figure>
@@ -341,68 +343,212 @@
                 </div>
             </section>
 
-            <!-- Chapter Navigation Ribbon -->
-            <nav aria-label="Who We Are sections" t-att-style="jumpbarStyle" class="ms-wwa-jumpbar">
-                <div class="ms-container ms-wwa-jumpbar-inner">
-                    <div class="ms-wwa-jump-links">
-                        <t t-foreach="sectionNavItems" t-as="nav" t-key="nav.id">
+            <!-- 01 · Complete 35-Slide Institutional Deck Gallery (Spatial Carousel Stage right below Hero) -->
+            <section id="wwa-deck" aria-labelledby="ms-wwa-deck-title" class="ms-wwa-section ms-wwa-deck-stage">
+                <div aria-hidden="true" class="ms-grid-bg"/>
+                <div aria-hidden="true" class="ms-webgl-fallback"/>
+                <div aria-hidden="true" class="ms-contrast-scrim"/>
+
+                <div class="ms-stage-inner">
+                    <div class="ms-stage-header">
+                        <div class="ms-wwa-deck-head-copy">
+                            <span class="ms-eyebrow">01 · Complete 35-Page Deck</span>
+                            <h2 id="ms-wwa-deck-title" class="ms-wwa-sec-title">
+                                Every Page of Mansmith — Who We Are
+                            </h2>
+                            <p class="ms-wwa-sec-sub ms-tabular">
+                                Showing <t t-esc="filteredDeckSlides.length"/> of <t t-esc="lightboxDeck.length"/> official presentation pages · Drag, use arrows, or click the active slide to inspect
+                            </p>
+                        </div>
+
+                        <div class="ms-controls-cluster">
+                            <span class="ms-counter ms-tabular" t-esc="deckCounterLabel"/>
+
+                            <button type="button" t-on-click="onDeckPrev" aria-label="Previous presentation slide" class="ms-arrow-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m12 19-7-7 7-7"/>
+                                    <path d="M19 12H5"/>
+                                </svg>
+                            </button>
+                            <button type="button" t-on-click="onDeckNext" aria-label="Next presentation slide" class="ms-arrow-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"/>
+                                    <path d="m12 5 7 7-7 7"/>
+                                </svg>
+                            </button>
                             <button
                                 type="button"
-                                t-on-click="() => this.onJumpToSection(nav.id)"
-                                t-att-class="state.activeSection === nav.id ? 'ms-wwa-jump-btn is-active' : 'ms-wwa-jump-btn'"
+                                t-on-click="() => this.onOpenLightboxBySlide(activeDeckSlide.slideNum)"
+                                class="ms-wwa-deck-open-btn"
                             >
-                                <span class="ms-wwa-jump-num ms-tabular" t-esc="nav.num"/>
-                                <span t-esc="nav.label"/>
+                                <span>Full Viewer</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M15 3h6v6"/>
+                                    <path d="M9 21H3v-6"/>
+                                    <path d="M21 3l-7 7"/>
+                                    <path d="M3 21l7-7"/>
+                                </svg>
                             </button>
-                        </t>
+                        </div>
+                    </div>
+
+                    <div class="ms-wwa-deck-toolbar">
+                        <div role="tablist" aria-label="Filter presentation slides by chapter" class="ms-wwa-filter-tabs">
+                            <t t-foreach="deckChapterFilters" t-as="ch" t-key="ch.key">
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    t-att-id="'ms-wwa-deck-tab-' + ch.key"
+                                    aria-controls="ms-wwa-deck-panel"
+                                    t-att-aria-selected="state.activeDeckChapter === ch.key ? 'true' : 'false'"
+                                    t-att-tabindex="state.activeDeckChapter === ch.key ? '0' : '-1'"
+                                    t-on-click="() => this.onSelectDeckChapter(ch.key)"
+                                    t-on-keydown="(ev) => this.onDeckChapterKeyDown(ev, ch_index)"
+                                    t-att-class="state.activeDeckChapter === ch.key ? 'ms-wwa-filter-tab is-active' : 'ms-wwa-filter-tab'"
+                                >
+                                    <span t-esc="ch.label"/>
+                                    <span class="ms-wwa-filter-count ms-tabular" t-esc="ch.count"/>
+                                </button>
+                            </t>
+                        </div>
+
+                        <div class="ms-wwa-deck-active-meta ms-tabular">
+                            <span class="ms-wwa-deck-active-num" t-esc="'Page ' + activeDeckSlide.num"/>
+                            <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                            <span class="ms-wwa-deck-active-chapter" t-esc="activeDeckSlide.chapterLabel"/>
+                            <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                            <a
+                                t-att-href="whoWeArePdfUrl + '#page=' + activeDeckSlide.slideNum"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="ms-wwa-deck-pdf-link"
+                            >
+                                PDF p.<t t-esc="activeDeckSlide.slideNum"/> ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <div
+                        id="ms-wwa-deck-panel"
+                        role="tabpanel"
+                        t-att-aria-labelledby="'ms-wwa-deck-tab-' + state.activeDeckChapter"
+                    >
+                        <div
+                            t-ref="deckViewport"
+                            role="region"
+                            aria-roledescription="presentation slide carousel"
+                            aria-label="Mansmith 35-slide institutional deck"
+                            tabindex="0"
+                            t-on-mouseenter="onDeckMouseEnter"
+                            t-on-mouseleave="onDeckMouseLeave"
+                            t-on-focusin="onDeckFocusIn"
+                            t-on-focusout="onDeckFocusOut"
+                            t-on-keydown="onDeckStageKeyDown"
+                            t-on-pointerdown="onDeckPointerDown"
+                            t-on-pointermove="onDeckPointerMove"
+                            t-on-pointerup="onDeckPointerUp"
+                            t-on-pointercancel="onDeckPointerCancel"
+                            t-on-wheel="onDeckWheel"
+                            class="ms-carousel-perspective ms-wwa-deck-viewport"
+                        >
+                            <div t-ref="deckTrack" class="ms-carousel-track">
+                                <t t-foreach="deckTrackItems" t-as="slide" t-key="slide.trackKey">
+                                    <figure
+                                        t-att-aria-hidden="slide.isClone ? 'true' : undefined"
+                                        t-att-class="slide.sourceIndex === state.activeDeckIndex ? 'ms-carousel-card-slot ms-wwa-deck-slot is-active' : 'ms-carousel-card-slot ms-wwa-deck-slot'"
+                                        t-on-click="() => this.onSelectDeckSlideCard(slide.sourceIndex, slide.slideNum)"
+                                    >
+                                        <div class="ms-card-tilt-housing ms-wwa-deck-housing">
+                                            <div aria-hidden="true" class="ms-card-chassis">
+                                                <div class="ms-card-rim-bar"/>
+                                            </div>
+
+                                            <div class="ms-card-plane-top ms-wwa-deck-card-top">
+                                                <div class="ms-card-metric-wrap">
+                                                    <span aria-hidden="true" class="ms-quote-badge ms-wwa-deck-badge ms-tabular" t-esc="slide.num"/>
+                                                    <div class="ms-card-metric-copy">
+                                                        <p class="ms-metric-value ms-tabular" t-esc="'Slide ' + slide.num + ' of 35'"/>
+                                                        <p class="ms-metric-label" t-esc="slide.chapterLabel"/>
+                                                    </div>
+                                                </div>
+
+                                                <button
+                                                    type="button"
+                                                    t-on-click.stop="() => this.onOpenLightboxBySlide(slide.slideNum)"
+                                                    t-att-aria-label="'Inspect Slide ' + slide.num + ' of 35: ' + slide.title"
+                                                    class="ms-wwa-deck-inspect-btn"
+                                                >
+                                                    <span>Inspect</span>
+                                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <circle cx="11" cy="11" r="8"/>
+                                                        <path d="m21 21-4.3-4.3"/>
+                                                        <path d="M11 8v6"/>
+                                                        <path d="M8 11h6"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+
+                                            <div class="ms-wwa-deck-slide-frame">
+                                                <img
+                                                    t-if="!state.imageErrors['deck-' + slide.num]"
+                                                    t-att-src="slide.imageUrl"
+                                                    t-att-alt="'Slide ' + slide.num + ': ' + slide.title"
+                                                    loading="lazy"
+                                                    referrerpolicy="no-referrer"
+                                                    draggable="false"
+                                                    t-on-error="() => this.onImageError('deck-' + slide.num)"
+                                                    class="ms-wwa-deck-img"
+                                                />
+                                                <div t-else="" class="ms-wwa-img-fallback">
+                                                    <span t-esc="slide.title"/>
+                                                </div>
+                                            </div>
+
+                                            <figcaption class="ms-card-plane-footer ms-wwa-deck-card-footer">
+                                                <div class="ms-wwa-deck-caption-copy">
+                                                    <span class="ms-card-author ms-wwa-deck-card-title" t-esc="slide.title"/>
+                                                    <span class="ms-wwa-deck-card-sub" t-esc="slide.subtitle"/>
+                                                </div>
+                                                <span aria-hidden="true" class="ms-wwa-deck-card-cue">Open →</span>
+                                            </figcaption>
+                                        </div>
+                                    </figure>
+                                </t>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </nav>
 
-            <!-- Slide 2: Mansmith 4I's Advocacies in Marketing, Sales & Innovation -->
-            <section id="wwa-four-is" aria-labelledby="ms-wwa-four-is-title" class="ms-wwa-section">
-                <div class="ms-container">
-                    <div class="ms-wwa-section-head">
-                        <span class="ms-eyebrow">01 · Strategic Framework</span>
-                        <h2 id="ms-wwa-four-is-title" class="ms-wwa-sec-title">
-                            Mansmith 4I&apos;s Advocacies in Marketing, Sales &amp; Innovation
-                        </h2>
-                        <p class="ms-wwa-sec-sub">
-                            Every program, summit, publication, and digital platform flows through four institutional pillars.
-                        </p>
-                    </div>
-                    <div class="ms-wwa-4i-grid">
-                        <t t-foreach="fourIs" t-as="item" t-key="item.index">
-                            <article class="ms-wwa-4i-card">
-                                <div class="ms-wwa-4i-media">
-                                    <img
-                                        t-if="!state.imageErrors['4i-' + item.index]"
-                                        t-att-src="item.imageUrl"
-                                        t-att-alt="item.imageAlt"
-                                        loading="lazy"
-                                        referrerpolicy="no-referrer"
-                                        t-on-error="() => this.onImageError('4i-' + item.index)"
-                                        class="ms-wwa-4i-img"
-                                    />
-                                    <div t-else="" class="ms-wwa-img-fallback">
-                                        <span t-esc="item.title"/>
-                                    </div>
-                                    <div aria-hidden="true" class="ms-wwa-4i-media-scrim"/>
-                                    <span class="ms-wwa-4i-fig ms-tabular" t-esc="item.index"/>
-                                </div>
-                                <div class="ms-wwa-4i-body">
-                                    <span class="ms-wwa-card-kicker" t-esc="item.kicker"/>
-                                    <h3 class="ms-wwa-card-title" t-esc="item.title"/>
-                                    <p class="ms-wwa-card-copy" t-esc="item.summary"/>
-                                </div>
-                            </article>
-                        </t>
+                <!-- Slide Index Quick-Jump Dock -->
+                <div class="ms-wwa-deck-dock">
+                    <div class="ms-wwa-deck-dock-inner">
+                        <div class="ms-wwa-deck-dock-head">
+                            <p class="ms-quick-dock-kicker ms-wwa-deck-dock-kicker">Jump Directly to Slide</p>
+                            <p class="ms-wwa-deck-dock-current ms-tabular">
+                                <span class="ms-wwa-deck-dock-num" t-esc="'Slide ' + activeDeckSlide.num"/>
+                                <span aria-hidden="true" class="ms-wwa-dot">·</span>
+                                <span t-esc="activeDeckSlide.title"/>
+                            </p>
+                        </div>
+                        <nav t-ref="deckScrubber" aria-label="Jump to presentation slide index" class="ms-wwa-deck-scrubber">
+                            <t t-foreach="filteredDeckSlides" t-as="idxSlide" t-key="idxSlide.id">
+                                <button
+                                    type="button"
+                                    t-on-click="() => this.onJumpToDeckIndex(idxSlide_index)"
+                                    t-att-aria-label="'Jump to Slide ' + idxSlide.num + ': ' + idxSlide.title"
+                                    t-att-title="'Slide ' + idxSlide.num + ': ' + idxSlide.title"
+                                    t-att-aria-current="state.activeDeckIndex === idxSlide_index ? 'true' : undefined"
+                                    t-att-class="state.activeDeckIndex === idxSlide_index ? 'ms-wwa-deck-index-btn is-active ms-tabular' : 'ms-wwa-deck-index-btn ms-tabular'"
+                                    t-esc="idxSlide.num"
+                                />
+                            </t>
+                        </nav>
                     </div>
                 </div>
             </section>
 
             <!-- Slide 3: Our Core Values (LEADS) -->
-            <section id="wwa-leads" aria-labelledby="ms-wwa-leads-title" class="ms-wwa-section ms-wwa-alt-band">
+            <section id="wwa-leads" aria-labelledby="ms-wwa-leads-title" class="ms-wwa-section">
                 <div class="ms-container">
                     <div class="ms-wwa-section-head">
                         <span class="ms-eyebrow">02 · Institutional Ethos</span>
@@ -427,7 +573,7 @@
             </section>
 
             <!-- Slides 4-33: Advocacies 1 through 12 with Real Visual Exhibits -->
-            <section id="wwa-advocacies" aria-labelledby="ms-wwa-adv-title" class="ms-wwa-section">
+            <section id="wwa-advocacies" aria-labelledby="ms-wwa-adv-title" class="ms-wwa-section ms-wwa-alt-band">
                 <div class="ms-container">
                     <div class="ms-wwa-adv-header-row">
                         <div class="ms-wwa-section-head">
@@ -486,21 +632,22 @@
                         class="ms-wwa-adv-grid"
                     >
                         <t t-foreach="filteredAdvocacies" t-as="adv" t-key="adv.number">
+                            <t t-set="activeSlide" t-value="getActiveAdvSlide(adv)"/>
                             <article t-att-class="isAdvExpanded(adv.number) ? 'ms-wwa-adv-card is-expanded' : 'ms-wwa-adv-card'">
                                 <figure class="ms-wwa-adv-figure">
                                     <button
                                         type="button"
-                                        t-on-click="() => this.onOpenLightboxById('adv-' + adv.number)"
-                                        t-att-aria-label="'Inspect slide visual for Advocacy ' + adv.number + ': ' + adv.title"
+                                        t-on-click="() => this.onOpenLightboxBySlide(activeSlide.slideNum)"
+                                        t-att-aria-label="'Inspect ' + activeSlide.label + ' for Advocacy ' + adv.number + ': ' + adv.title"
                                         t-att-class="adv.imageFit === 'cover' ? 'ms-wwa-adv-media is-cover' : 'ms-wwa-adv-media is-contain'"
                                     >
                                         <img
-                                            t-if="!state.imageErrors['adv-' + adv.number]"
-                                            t-att-src="adv.imageUrl"
-                                            t-att-alt="adv.title + ' — ' + adv.subtitle"
+                                            t-if="!state.imageErrors['adv-' + adv.number + '-' + activeSlide.slideNum]"
+                                            t-att-src="activeSlide.imageUrl"
+                                            t-att-alt="adv.title + ' — ' + activeSlide.label"
                                             loading="lazy"
                                             referrerpolicy="no-referrer"
-                                            t-on-error="() => this.onImageError('adv-' + adv.number)"
+                                            t-on-error="() => this.onImageError('adv-' + adv.number + '-' + activeSlide.slideNum)"
                                             class="ms-wwa-adv-img"
                                         />
                                         <div t-else="" class="ms-wwa-img-fallback">
@@ -513,13 +660,26 @@
                                                 <path d="M11 8v6"/>
                                                 <path d="M8 11h6"/>
                                             </svg>
-                                            <span>Inspect Slide</span>
+                                            <span>Inspect Slide <t t-esc="activeSlide.num"/></span>
                                         </span>
                                     </button>
                                     <figcaption class="ms-wwa-adv-figcap ms-tabular">
-                                        <span class="ms-wwa-adv-figlabel" t-esc="adv.slideLabel"/>
+                                        <span class="ms-wwa-adv-figlabel" t-esc="activeSlide.label || adv.slideLabel"/>
                                         <span class="ms-wwa-adv-figidx" t-esc="'Pillar ' + adv.number"/>
                                     </figcaption>
+                                    <div t-if="adv.slides and adv.slides.length &gt; 1" class="ms-wwa-adv-slide-tabs" role="group" t-att-aria-label="'Slides for Advocacy ' + adv.number">
+                                        <t t-foreach="adv.slides" t-as="sl" t-key="sl.slideNum">
+                                            <button
+                                                type="button"
+                                                t-on-click="() => this.onSelectAdvSlide(adv.number, sl.slideNum)"
+                                                t-att-aria-pressed="activeSlide.slideNum === sl.slideNum ? 'true' : 'false'"
+                                                t-att-title="sl.label"
+                                                t-att-class="activeSlide.slideNum === sl.slideNum ? 'ms-wwa-adv-slide-tab is-active ms-tabular' : 'ms-wwa-adv-slide-tab ms-tabular'"
+                                            >
+                                                <t t-esc="sl.shortLabel"/>
+                                            </button>
+                                        </t>
+                                    </div>
                                 </figure>
 
                                 <div class="ms-wwa-adv-body">
@@ -532,11 +692,14 @@
                                     <p class="ms-wwa-adv-meta ms-tabular" t-esc="adv.meta"/>
                                     <p class="ms-wwa-card-copy" t-esc="adv.summary"/>
 
-                                    <ul class="ms-wwa-adv-list">
+                                    <ul class="ms-wwa-adv-list ms-wwa-adv-details-list">
                                         <t t-foreach="getVisibleHighlights(adv)" t-as="line" t-key="line_index">
                                             <li>
                                                 <span aria-hidden="true" class="ms-diamond"/>
-                                                <span t-esc="line"/>
+                                                <div class="ms-wwa-adv-detail-content">
+                                                    <strong class="ms-wwa-adv-detail-label" t-esc="line.label"/>
+                                                    <span class="ms-wwa-adv-detail-text" t-esc="line.text"/>
+                                                </div>
                                             </li>
                                         </t>
                                     </ul>
@@ -572,7 +735,7 @@
 
                                         <button
                                             type="button"
-                                            t-on-click="() => this.onOpenLightboxById('adv-' + adv.number)"
+                                            t-on-click="() => this.onOpenLightboxBySlide(activeSlide.slideNum)"
                                             class="ms-wwa-adv-slide-link"
                                         >
                                             <span>Full Slide</span>
@@ -586,175 +749,12 @@
                 </div>
             </section>
 
-            <!-- Slides 26-27: Mansmith Business Model Map & Scholarship Pipeline -->
-            <section id="wwa-business-model" aria-labelledby="ms-wwa-bm-title" class="ms-wwa-section ms-wwa-alt-band">
-                <div class="ms-container">
-                    <div class="ms-wwa-section-head">
-                        <span class="ms-eyebrow">04 · 11 Building Blocks</span>
-                        <h2 id="ms-wwa-bm-title" class="ms-wwa-sec-title">Mansmith Business Model Map</h2>
-                        <p class="ms-wwa-sec-sub">
-                            Copyright © Mansmith and Fielders, Inc. — Uniting Execution, Marketing, and Profit across every functional team. Select any building block below to inspect its strategic role.
-                        </p>
-                    </div>
-
-                    <div class="ms-wwa-bm-split">
-                        <div class="ms-wwa-bm-architecture">
-                            <div class="ms-wwa-bm-grid">
-                                <t t-foreach="businessModelGroups" t-as="grp" t-key="grp.pillar">
-                                    <div class="ms-wwa-bm-col">
-                                        <div class="ms-wwa-bm-col-head">
-                                            <h3 class="ms-wwa-bm-pillar" t-esc="grp.pillar"/>
-                                            <span class="ms-wwa-bm-col-count ms-tabular" t-esc="grp.blocks.length + ' blocks'"/>
-                                        </div>
-                                        <ul class="ms-wwa-bm-blocks">
-                                            <t t-foreach="grp.blocks" t-as="blk" t-key="blk.key">
-                                                <li class="ms-wwa-bm-block-item">
-                                                    <button
-                                                        type="button"
-                                                        t-att-aria-pressed="state.selectedBmBlockKey === blk.key ? 'true' : 'false'"
-                                                        t-on-click="() => this.onSelectBmBlock(blk.key)"
-                                                        t-att-class="state.selectedBmBlockKey === blk.key ? 'ms-wwa-bm-block is-active' : 'ms-wwa-bm-block'"
-                                                    >
-                                                        <span class="ms-wwa-bm-block-num ms-tabular" t-esc="blk.num"/>
-                                                        <span class="ms-wwa-bm-block-name" t-esc="blk.title"/>
-                                                    </button>
-                                                </li>
-                                            </t>
-                                        </ul>
-                                    </div>
-                                </t>
-                            </div>
-
-                            <div class="ms-wwa-pipeline">
-                                <span class="ms-wwa-pipe-step">Course</span>
-                                <span aria-hidden="true" class="ms-wwa-pipe-arrow">→</span>
-                                <span class="ms-wwa-pipe-step">55 Videos (4K)</span>
-                                <span aria-hidden="true" class="ms-wwa-pipe-arrow">→</span>
-                                <span class="ms-wwa-pipe-step">Conference</span>
-                                <span aria-hidden="true" class="ms-wwa-pipe-arrow">→</span>
-                                <span class="ms-wwa-pipe-step is-highlight">Scholarships to 1,200 DTI&apos;s Go Negosyo Counselors (P4 million+)</span>
-                            </div>
-                        </div>
-
-                        <aside class="ms-wwa-bm-visual-card" aria-label="Business Model Map Slide &amp; Block Inspector">
-                            <div class="ms-wwa-bm-aside-head">
-                                <div role="tablist" aria-label="Business model visual slides" class="ms-wwa-bm-tabs">
-                                    <t t-foreach="businessModelSlides" t-as="bs" t-key="bs.key">
-                                        <button
-                                            type="button"
-                                            role="tab"
-                                            t-att-id="'ms-wwa-bm-tab-' + bs.key"
-                                            aria-controls="ms-wwa-bm-panel"
-                                            t-att-aria-selected="state.activeBmSlide === bs.key ? 'true' : 'false'"
-                                            t-att-tabindex="state.activeBmSlide === bs.key ? '0' : '-1'"
-                                            t-on-click="() => this.onSelectBmSlide(bs.key)"
-                                            t-on-keydown="(ev) => this.onBmTabKeyDown(ev, bs_index)"
-                                            t-att-class="state.activeBmSlide === bs.key ? 'ms-wwa-bm-tab is-active' : 'ms-wwa-bm-tab'"
-                                        >
-                                            <span t-esc="bs.shortLabel"/>
-                                            <span class="ms-wwa-bm-tab-slide ms-tabular" t-esc="bs.slideBadge"/>
-                                        </button>
-                                    </t>
-                                </div>
-                            </div>
-
-                            <div
-                                id="ms-wwa-bm-panel"
-                                role="tabpanel"
-                                t-att-aria-labelledby="'ms-wwa-bm-tab-' + state.activeBmSlide"
-                                class="ms-wwa-bm-panel"
-                            >
-                                <button
-                                    type="button"
-                                    t-on-click="() => this.onOpenLightboxById(state.activeBmSlide === 'map' ? 'bm-map' : 'bm-pipeline')"
-                                    t-att-aria-label="'Enlarge ' + activeBusinessSlide.title"
-                                    class="ms-wwa-bm-diagram-btn"
-                                >
-                                    <img
-                                        t-if="!state.imageErrors['bm-' + activeBusinessSlide.key]"
-                                        t-att-src="activeBusinessSlide.imageUrl"
-                                        t-att-alt="activeBusinessSlide.title"
-                                        loading="lazy"
-                                        referrerpolicy="no-referrer"
-                                        t-on-error="() => this.onImageError('bm-' + activeBusinessSlide.key)"
-                                        class="ms-wwa-bm-diagram-img"
-                                    />
-                                    <div t-else="" class="ms-wwa-img-fallback">
-                                        <span t-esc="activeBusinessSlide.title"/>
-                                    </div>
-                                    <span class="ms-wwa-adv-zoom-hint">
-                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <circle cx="11" cy="11" r="8"/>
-                                            <path d="m21 21-4.3-4.3"/>
-                                            <path d="M11 8v6"/>
-                                            <path d="M8 11h6"/>
-                                        </svg>
-                                        <span>Inspect Slide</span>
-                                    </span>
-                                </button>
-
-                                <div class="ms-wwa-bm-caption-row">
-                                    <p class="ms-wwa-bm-caption" t-esc="activeBusinessSlide.caption"/>
-                                    <button
-                                        type="button"
-                                        t-on-click="() => this.onOpenLightboxById(state.activeBmSlide === 'map' ? 'bm-map' : 'bm-pipeline')"
-                                        class="ms-wwa-adv-slide-link"
-                                    >
-                                        <span>Enlarge Slide</span>
-                                        <span aria-hidden="true">→</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="ms-wwa-bm-inspector" aria-live="polite">
-                                <div class="ms-wwa-bm-inspector-top">
-                                    <div class="ms-wwa-bm-inspector-kicker ms-tabular">
-                                        <span class="ms-wwa-bm-inspector-idx">
-                                            Block <t t-esc="activeBmBlockDetail.num"/>
-                                        </span>
-                                        <span aria-hidden="true" class="ms-wwa-dot">·</span>
-                                        <span class="ms-wwa-bm-inspector-pillar" t-esc="activeBmBlockDetail.pillar + ' Pillar'"/>
-                                    </div>
-                                    <div class="ms-wwa-bm-stepper" aria-label="Step through building blocks">
-                                        <button
-                                            type="button"
-                                            t-on-click="() => this.onStepBmBlock(-1)"
-                                            aria-label="Previous building block"
-                                            class="ms-wwa-bm-step-btn"
-                                        >
-                                            ←
-                                        </button>
-                                        <span class="ms-wwa-bm-step-count ms-tabular">
-                                            <t t-esc="activeBmBlockPosition"/> / <t t-esc="businessModelBlocks.length"/>
-                                        </span>
-                                        <button
-                                            type="button"
-                                            t-on-click="() => this.onStepBmBlock(1)"
-                                            aria-label="Next building block"
-                                            class="ms-wwa-bm-step-btn"
-                                        >
-                                            →
-                                        </button>
-                                    </div>
-                                </div>
-
-                                <h3 class="ms-wwa-bm-inspector-title" t-esc="activeBmBlockDetail.title"/>
-                                <p class="ms-wwa-bm-inspector-role" t-esc="activeBmBlockDetail.role"/>
-                                <p class="ms-wwa-bm-inspector-prompt">
-                                    <strong>Diagnostic Question:</strong> <t t-esc="activeBmBlockDetail.question"/>
-                                </p>
-                            </div>
-                        </aside>
-                    </div>
-                </div>
-            </section>
-
             <!-- Slide 34: Key Facilitating Partners with Portraits -->
             <section id="wwa-partners" aria-labelledby="ms-wwa-partners-title" class="ms-wwa-section">
                 <div class="ms-container">
                     <div class="ms-wwa-partners-head">
                         <div class="ms-wwa-section-head">
-                            <span class="ms-eyebrow">05 · Faculty Leadership</span>
+                            <span class="ms-eyebrow">04 · Faculty Leadership</span>
                             <h2 id="ms-wwa-partners-title" class="ms-wwa-sec-title">Key Facilitating Partners</h2>
                             <p class="ms-wwa-sec-sub">
                                 Principal practitioners combining boardroom track records with advanced executive education.
@@ -812,7 +812,7 @@
                 <div class="ms-container">
                     <div class="ms-wwa-ip-box">
                         <div class="ms-wwa-ip-content">
-                            <span class="ms-eyebrow">06 · Rights &amp; Permissions</span>
+                            <span class="ms-eyebrow">05 · Rights &amp; Permissions</span>
                             <h2 id="ms-wwa-ip-title" class="ms-wwa-sec-title">Intellectual Property Notice</h2>
                             <ul class="ms-wwa-adv-list">
                                 <li>
@@ -832,6 +832,9 @@
                         <div class="ms-wwa-ip-actions">
                             <button type="button" t-on-click="onInquire" class="ms-btn-gold ms-btn-sheen">
                                 Request Institutional Inquiry
+                            </button>
+                            <button type="button" t-on-click="() => this.onOpenLightboxBySlide(35)" class="ms-btn-outline">
+                                View Slide 35
                             </button>
                             <button type="button" t-on-click="onBackToAbout" class="ms-btn-outline">
                                 Back to About Us
@@ -861,6 +864,14 @@
                             <span class="ms-wwa-lightbox-counter ms-tabular">
                                 <t t-esc="state.lightboxIndex + 1"/> / <t t-esc="lightboxDeck.length"/>
                             </span>
+                            <a
+                                t-att-href="whoWeArePdfUrl + '#page=' + activeLightboxItem.slideNum"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="ms-wwa-lightbox-btn"
+                            >
+                                PDF p.<t t-esc="activeLightboxItem.slideNum"/>
+                            </a>
                             <button
                                 type="button"
                                 t-on-click="() => this.onStepLightbox(-1)"
@@ -890,24 +901,38 @@
 
                     <div class="ms-wwa-lightbox-stage">
                         <img
+                            t-if="!state.imageErrors['lightbox-' + activeLightboxItem.id]"
+                            t-key="activeLightboxItem.id"
                             t-att-src="activeLightboxItem.imageUrl"
                             t-att-alt="activeLightboxItem.title"
+                            decoding="async"
                             referrerpolicy="no-referrer"
+                            t-on-error="() => this.onImageError('lightbox-' + activeLightboxItem.id)"
                             class="ms-wwa-lightbox-img"
                         />
+                        <div t-else="" class="ms-wwa-img-fallback">
+                            <span t-esc="activeLightboxItem.title"/>
+                        </div>
                     </div>
 
-                    <nav aria-label="Jump to presentation slide" class="ms-wwa-lightbox-strip">
+                    <nav t-ref="lightboxStrip" aria-label="Jump to presentation slide" class="ms-wwa-lightbox-strip">
                         <t t-foreach="lightboxDeck" t-as="item" t-key="item.id">
                             <button
                                 type="button"
                                 t-on-click="() => this.onSelectLightboxIndex(item_index)"
-                                t-att-title="item.title"
+                                t-att-title="'Slide ' + item.num + ': ' + item.title"
                                 t-att-aria-label="'Slide ' + item.num + ': ' + item.title"
                                 t-att-aria-current="state.lightboxIndex === item_index ? 'true' : undefined"
                                 t-att-class="state.lightboxIndex === item_index ? 'ms-wwa-lightbox-pill is-active' : 'ms-wwa-lightbox-pill'"
                             >
-                                <span class="ms-tabular" t-esc="item.num"/>
+                                <img
+                                    t-att-src="item.imageUrl"
+                                    t-att-alt="''"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer"
+                                    class="ms-wwa-lightbox-thumb"
+                                />
+                                <span class="ms-wwa-lightbox-pill-num ms-tabular" t-esc="item.num"/>
                             </button>
                         </t>
                     </nav>

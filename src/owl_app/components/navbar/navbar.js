@@ -161,13 +161,6 @@ export class MansmithNavbar extends Component {
         return this.isLightMode ? "Switch to dark mode" : "Switch to light mode";
     }
 
-    get searchShortcutLabel() {
-        if (typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "")) {
-            return "⌘K";
-        }
-        return "Ctrl K";
-    }
-
     get spacerStyle() {
         return `height: ${this.state.navHeight}px;`;
     }

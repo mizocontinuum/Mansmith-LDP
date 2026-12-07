@@ -405,9 +405,11 @@ export function setScrollLock(lockKey, locked) {
             const currentPad = parseFloat(window.getComputedStyle(document.body).paddingRight) || 0;
             document.body.style.paddingRight = `${currentPad + scrollbarWidth}px`;
         }
+        docEl.classList.add("ms-modal-lock-active");
         docEl.style.overflow = "hidden";
         document.body.style.overflow = "hidden";
     } else if (wasLocked && !isLocked) {
+        document.documentElement.classList.remove("ms-modal-lock-active");
         document.documentElement.style.overflow = savedHtmlOverflow;
         document.body.style.overflow = savedBodyOverflow;
         document.body.style.paddingRight = savedBodyPaddingRight;
