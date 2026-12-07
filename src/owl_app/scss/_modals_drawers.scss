@@ -168,9 +168,8 @@
     padding: 1rem;
     overflow: hidden;
     overscroll-behavior: contain;
-    background-color: rgba(4, 6, 16, 0.84);
-    backdrop-filter: blur(12px);
-    animation: ms-backdrop-fade 0.22s ease both;
+    background-color: rgba(4, 6, 16, 0.90);
+    animation: ms-backdrop-fade 0.18s ease both;
 }
 
 .o_mansmith_showcase_root .ms-modal-backdrop.is-top {
@@ -433,9 +432,8 @@
     justify-content: flex-end;
     overflow: hidden;
     overscroll-behavior: contain;
-    background-color: rgba(4, 6, 16, 0.84);
-    backdrop-filter: blur(12px);
-    animation: ms-backdrop-fade 0.22s ease both;
+    background-color: rgba(4, 6, 16, 0.90);
+    animation: ms-backdrop-fade 0.18s ease both;
 }
 
 .o_mansmith_showcase_root .ms-drawer-panel {
