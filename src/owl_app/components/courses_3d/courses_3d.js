@@ -25,6 +25,7 @@ export class Courses3D extends Component {
         });
 
         this._stageController = null;
+        this._mountRafId = null;
         this.totalCatalogCourses = COURSE_DISCIPLINES.reduce(
             (sum, d) => sum + d.courseCount,
             0
@@ -33,16 +34,26 @@ export class Courses3D extends Component {
         onMounted(() => {
             const el = this.stageMountRef.el;
             if (el) {
-                this._stageController = mountCoursesPrismStage(el, {
-                    reducedMotion: this.reducedMotion,
-                    onUnavailable: () => {
-                        this.state.webglAvailable = false;
-                    },
+                this._mountRafId = window.requestAnimationFrame(() => {
+                    this._mountRafId = null;
+                    if (!this.stageMountRef.el) {
+                        return;
+                    }
+                    this._stageController = mountCoursesPrismStage(this.stageMountRef.el, {
+                        reducedMotion: this.reducedMotion,
+                        onUnavailable: () => {
+                            this.state.webglAvailable = false;
+                        },
+                    });
                 });
             }
         });
 
         onWillUnmount(() => {
+            if (this._mountRafId !== null) {
+                window.cancelAnimationFrame(this._mountRafId);
+                this._mountRafId = null;
+            }
             this._stageController?.destroy();
             this._stageController = null;
         });
