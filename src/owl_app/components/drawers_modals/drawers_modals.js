@@ -207,7 +207,9 @@ export class DrawersAndModals extends Component {
     }
 
     onReserveFromOutline(program) {
-        this.store.addProgram(program);
+        if (program) {
+            this.store.addProgram(program);
+        }
         this.store.outlineProgramId = null;
     }
 

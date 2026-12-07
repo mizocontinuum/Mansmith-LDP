@@ -266,6 +266,9 @@ function createMansmithStore() {
         },
 
         addProgram(program) {
+            if (!program || !program.id) {
+                return;
+            }
             store.addCartItem(
                 {
                     id: program.id,
