@@ -102,7 +102,7 @@ function loadInitialTheme() {
     } catch {
         // Ignore storage restrictions
     }
-    return "light";
+    return "dark";
 }
 
 function applyDocumentTheme(theme) {
