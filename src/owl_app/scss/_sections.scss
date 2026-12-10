@@ -9,17 +9,6 @@
     }
 }
 
-@keyframes ms-popover-pop {
-    from {
-        opacity: 0;
-        transform: translate3d(0, -6px, 0) scale(0.97);
-    }
-    to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-}
-
 @keyframes ms-dropdown-enter {
     from {
         opacity: 0;
@@ -271,82 +260,6 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 .o_mansmith_showcase_root .ms-util-btn:active {
     transform: scale(0.92);
     transition-duration: 0.08s;
-}
-
-.o_mansmith_showcase_root .ms-social-popover {
-    position: absolute;
-    left: 0;
-    top: 2.85rem;
-    z-index: 60;
-    width: 17.5rem;
-    padding: 1rem;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background-color: #0d132b;
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    animation: ms-popover-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.o_mansmith_showcase_root .ms-popover-title {
-    margin: 0;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #f4c424;
-}
-
-.o_mansmith_showcase_root .ms-popover-list {
-    margin-top: 0.75rem;
-    display: grid;
-    gap: 0.5rem;
-}
-
-.o_mansmith_showcase_root .ms-popover-item {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background-color: #070b1e;
-    text-align: left;
-    cursor: pointer;
-    transition:
-        border-color 0.18s ease,
-        background-color 0.18s ease,
-        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.o_mansmith_showcase_root .ms-popover-item:hover {
-    border-color: rgba(244, 196, 36, 0.55);
-    background-color: #101733;
-    transform: translateX(2px);
-}
-
-.o_mansmith_showcase_root .ms-popover-item:active {
-    transform: scale(0.98);
-    transition-duration: 0.08s;
-}
-
-.o_mansmith_showcase_root .ms-popover-label {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #ffffff;
-}
-
-.o_mansmith_showcase_root .ms-popover-handle {
-    display: block;
-    font-size: 0.6875rem;
-    color: #94a3b8;
-}
-
-.o_mansmith_showcase_root .ms-popover-status {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    color: #f4c424;
 }
 
 .o_mansmith_showcase_root .ms-navbar-brand {
@@ -1164,17 +1077,6 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 @media (min-width: 1024px) {
     .o_mansmith_showcase_root .ms-featured-stage {
         grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    }
-}
-
-@keyframes ms-featured-img-enter {
-    from {
-        opacity: 0;
-        transform: scale(0.992);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1);
     }
 }
 
@@ -2515,194 +2417,6 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
     mix-blend-mode: multiply;
 }
 
-.o_mansmith_showcase_root .ms-mark-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-}
-
-.o_mansmith_showcase_root .ms-mark-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.o_mansmith_showcase_root .ms-mark-left {
-    text-align: left;
-    line-height: 1.05;
-}
-
-.o_mansmith_showcase_root .ms-mark-center {
-    text-align: center;
-    line-height: 1.05;
-}
-
-.o_mansmith_showcase_root .ms-mark-kicker {
-    display: block;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    color: #0f172a;
-}
-
-.o_mansmith_showcase_root .ms-mark-gold {
-    display: block;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: #c9940c;
-}
-
-.o_mansmith_showcase_root .ms-mark-sub {
-    display: block;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: #334155;
-}
-
-.o_mansmith_showcase_root .ms-mark-muted {
-    display: block;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.28em;
-    color: #64748b;
-}
-
-.o_mansmith_showcase_root .ms-mark-big {
-    display: block;
-    margin-top: 2px;
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    color: #0b0f2b;
-}
-
-.o_mansmith_showcase_root .ms-mark-blue-xl {
-    display: block;
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: #164684;
-}
-
-.o_mansmith_showcase_root .ms-mark-navy-lg {
-    display: block;
-    font-size: 0.875rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: #0b2d5b;
-}
-
-.o_mansmith_showcase_root .ms-mark-blue-sm {
-    margin-top: 0.35rem;
-    font-size: 0.875rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: #164684;
-}
-
-.o_mansmith_showcase_root .ms-mark-black-3xl {
-    display: block;
-    font-size: 2rem;
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    color: #0f172a;
-}
-
-.o_mansmith_showcase_root .ms-mark-gold-spaced {
-    display: block;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.3em;
-    color: #d99f12;
-}
-
-.o_mansmith_showcase_root .ms-mark-ymma-stack {
-    display: grid;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    line-height: 1.15;
-    color: #0b468c;
-    text-align: left;
-}
-
-.o_mansmith_showcase_root .ms-mark-teal-xl {
-    display: block;
-    font-size: 1.65rem;
-    font-weight: 700;
-    color: #3e757b;
-}
-
-.o_mansmith_showcase_root .ms-mark-micro {
-    display: block;
-    margin-top: 0.25rem;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: #64748b;
-}
-
-.o_mansmith_showcase_root .ms-mark-teal-sm {
-    display: block;
-    margin-top: 0.25rem;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: #0b6e78;
-}
-
-.o_mansmith_showcase_root .ms-sensei-bars {
-    display: flex;
-    gap: 4px;
-}
-
-.o_mansmith_showcase_root .ms-sensei-bars span {
-    width: 14px;
-    height: 14px;
-    border-radius: 3px;
-}
-
-.o_mansmith_showcase_root .ms-sensei-bars .s1 { background: #16a34a; }
-.o_mansmith_showcase_root .ms-sensei-bars .s2 { background: #38bdf8; }
-.o_mansmith_showcase_root .ms-sensei-bars .s3 { background: #1d4ed8; }
-
-.o_mansmith_showcase_root .ms-mark-cyan-sm {
-    margin-top: 0.45rem;
-    font-size: 0.875rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: #0284c7;
-}
-
-.o_mansmith_showcase_root .ms-mark-amber-xs {
-    display: block;
-    margin-top: 2px;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    color: #d97706;
-}
-
-.o_mansmith_showcase_root .ms-mark-amber-xl {
-    display: block;
-    font-size: 1.5rem;
-    font-weight: 900;
-    color: #b45309;
-}
-
-.o_mansmith_showcase_root .ms-mark-we-sub {
-    margin-top: 0.25rem;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #475569;
-    text-align: center;
-}
-
 .o_mansmith_showcase_root .ms-scrubber-wrap {
     margin-top: 1.25rem;
     display: flex;
@@ -3286,86 +3000,6 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 .o_mansmith_showcase_root .ms-tg-sensei-logo,
 .o_mansmith_showcase_root .ms-tg-coach-logo {
     max-height: 4.75rem;
-}
-
-.o_mansmith_showcase_root .ms-tg-continuum-kicker {
-    display: block;
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    color: #2395b8;
-}
-
-.o_mansmith_showcase_root .ms-tg-continuum-sub {
-    display: block;
-    margin-top: 0.25rem;
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    color: #133e68;
-}
-
-.o_mansmith_showcase_root .ms-tg-day8-wrap {
-    position: relative;
-    display: inline-flex;
-    align-items: flex-end;
-    padding-right: 1rem;
-}
-
-.o_mansmith_showcase_root .ms-tg-day8-word {
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 1.5rem;
-    font-weight: 600;
-    color: #546b72;
-}
-
-.o_mansmith_showcase_root .ms-tg-day8-leaf {
-    position: absolute;
-    right: -0.5rem;
-    top: -0.5rem;
-}
-
-.o_mansmith_showcase_root .ms-tg-sensei-word {
-    margin-top: 0.25rem;
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    color: #2395b8;
-}
-
-.o_mansmith_showcase_root .ms-tg-coach-word {
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 1.5rem;
-    font-weight: 600;
-    background: linear-gradient(90deg, #c8372d, #e67e22);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.o_mansmith_showcase_root .ms-tg-coach-rule {
-    width: 7rem;
-    height: 1px;
-    margin: 0.25rem 0;
-    background-color: rgba(30, 41, 59, 0.8);
-}
-
-.o_mansmith_showcase_root .ms-tg-coach-sub {
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.36em;
-    color: #0f172a;
-}
-
-.o_mansmith_showcase_root .ms-tg-coach-cap {
-    margin-top: 0.2rem;
-    font-size: 8px;
-    font-weight: 500;
-    color: #475569;
 }
 
 /* ============================================================================
@@ -4217,92 +3851,6 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
     max-width: 20rem;
 }
 
-.o_mansmith_showcase_root .ms-footer-cinema-form-wrap {
-    margin-top: 1rem;
-    width: 100%;
-    max-width: 20.5rem;
-}
-
-.o_mansmith_showcase_root .ms-footer-cinema-pill {
-    display: flex;
-    align-items: center;
-    background-color: rgba(13, 19, 43, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 9999px;
-    padding: 4px 4px 4px 14px;
-    backdrop-filter: blur(10px);
-    transition: border-color 0.16s ease;
-}
-
-.o_mansmith_showcase_root .ms-footer-cinema-pill:focus-within {
-    border-color: rgba(244, 196, 36, 0.65);
-}
-
-.o_mansmith_showcase_root .ms-footer-cinema-input {
-    flex: 1;
-    min-width: 0;
-    border: 0;
-    background: transparent;
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 0.8125rem;
-    outline: none;
-}
-
-.o_mansmith_showcase_root .ms-footer-cinema-input::placeholder {
-    color: rgba(255, 255, 255, 0.68);
-}
-
-@keyframes ms-footer-sub-enter {
-    from {
-        opacity: 0;
-        transform: translateY(5px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.o_mansmith_showcase_root .ms-footer-cinema-sub-btn {
-    border: 0;
-    background-color: rgba(244, 196, 36, 0.24);
-    color: #fbf0c4;
-    border-radius: 9999px;
-    padding: 6px 14px;
-    font-family: inherit;
-    font-size: 0.75rem;
-    font-weight: 600;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition:
-        background-color 0.18s ease,
-        color 0.18s ease,
-        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.o_mansmith_showcase_root .ms-footer-cinema-sub-btn:hover {
-    background-color: #f4c424;
-    color: #070b1e;
-}
-
-.o_mansmith_showcase_root .ms-footer-cinema-sub-btn:active {
-    transform: scale(0.94);
-    transition-duration: 0.08s;
-}
-
-.o_mansmith_showcase_root .ms-footer-sub-label {
-    display: inline-block;
-    animation: ms-footer-sub-enter 0.22s ease both;
-}
-
-.o_mansmith_showcase_root .ms-footer-cinema-error {
-    margin: 0.4rem 0 0 0.75rem;
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: #fda4af;
-}
-
 .o_mansmith_showcase_root .ms-footer-cinema-social {
     margin-top: 1.15rem;
 }
@@ -4424,12 +3972,6 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 .o_mansmith_showcase_root .ms-footer-cinema-bottom-meta {
     color: #cbd5e1;
     opacity: 0.85;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .o_mansmith_showcase_root .ms-footer-sub-label {
-        animation: none;
-    }
 }
 
 /* ============================================================================
@@ -5303,11 +4845,8 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 }
 
 .o_mansmith_showcase_root .ms-wwa-hero-photo-btn:focus-visible,
-.o_mansmith_showcase_root .ms-wwa-jump-btn:focus-visible,
 .o_mansmith_showcase_root .ms-wwa-filter-tab:focus-visible,
 .o_mansmith_showcase_root .ms-wwa-adv-media:focus-visible,
-.o_mansmith_showcase_root .ms-wwa-bm-tab:focus-visible,
-.o_mansmith_showcase_root .ms-wwa-bm-diagram-btn:focus-visible,
 .o_mansmith_showcase_root .ms-wwa-lightbox-btn:focus-visible {
     outline: 2px solid #f4c424;
     outline-offset: 2px;
@@ -5394,85 +4933,6 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
     margin-top: 2rem;
 }
 
-/* Chapter Jump Bar */
-.o_mansmith_showcase_root .ms-wwa-jumpbar {
-    position: sticky;
-    top: 0;
-    z-index: 25;
-    background-color: rgba(9, 13, 22, 0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.o_mansmith_showcase_root .ms-wwa-jumpbar-inner {
-    padding-top: 0.42rem;
-    padding-bottom: 0.42rem;
-}
-
-@media (min-width: 768px) {
-    .o_mansmith_showcase_root .ms-wwa-jumpbar-inner {
-        padding-top: 0.55rem;
-        padding-bottom: 0.55rem;
-    }
-}
-
-.o_mansmith_showcase_root .ms-wwa-jump-links {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-}
-
-.o_mansmith_showcase_root .ms-wwa-jump-links::-webkit-scrollbar {
-    display: none;
-}
-
-.o_mansmith_showcase_root .ms-wwa-jump-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.42rem;
-    flex-shrink: 0;
-    scroll-snap-align: center;
-    white-space: nowrap;
-    min-height: 36px;
-    padding: 0.35rem 0.72rem;
-    border-radius: 0.5rem;
-    border: 1px solid transparent;
-    background: transparent;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #cbd5e1;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-@media (min-width: 768px) {
-    .o_mansmith_showcase_root .ms-wwa-jump-btn {
-        min-height: 38px;
-        padding: 0.45rem 0.85rem;
-        font-size: 0.8125rem;
-    }
-}
-
-.o_mansmith_showcase_root .ms-wwa-jump-btn:hover {
-    color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.05);
-}
-
-.o_mansmith_showcase_root .ms-wwa-jump-btn.is-active {
-    color: #f4c424;
-    background-color: rgba(244, 196, 36, 0.09);
-    border-color: rgba(244, 196, 36, 0.32);
-}
-
-.o_mansmith_showcase_root .ms-wwa-jump-num {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.72rem;
-    opacity: 0.8;
-}
-
 .o_mansmith_showcase_root .ms-wwa-section {
     padding: clamp(2.5rem, 5vw, 4.25rem) 0;
     background-color: #0b0f17;
@@ -5512,90 +4972,6 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
     color: #cbd5e1;
 }
 
-/* 4I's Visual Grid (Orphan-free 1 -> 2x2 -> 4 columns) */
-.o_mansmith_showcase_root .ms-wwa-4i-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.15rem;
-}
-
-@media (min-width: 600px) {
-    .o_mansmith_showcase_root .ms-wwa-4i-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.25rem;
-    }
-}
-
-@media (min-width: 1100px) {
-    .o_mansmith_showcase_root .ms-wwa-4i-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-.o_mansmith_showcase_root .ms-wwa-4i-card {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: 0.9rem;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    background-color: rgba(15, 23, 42, 0.7);
-    transition: border-color 0.25s ease, transform 0.25s ease;
-}
-
-.o_mansmith_showcase_root .ms-wwa-4i-card:hover {
-    border-color: rgba(244, 196, 36, 0.42);
-    transform: translateY(-2px);
-}
-
-.o_mansmith_showcase_root .ms-wwa-4i-media {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    background-color: #090d16;
-}
-
-.o_mansmith_showcase_root .ms-wwa-4i-img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.o_mansmith_showcase_root .ms-wwa-4i-card:hover .ms-wwa-4i-img {
-    transform: scale(1.04);
-}
-
-.o_mansmith_showcase_root .ms-wwa-4i-media-scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 40%, rgba(9, 13, 22, 0.75) 100%);
-    pointer-events: none;
-}
-
-.o_mansmith_showcase_root .ms-wwa-4i-fig {
-    position: absolute;
-    left: 1rem;
-    bottom: 0.75rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    color: #f4c424;
-}
-
-.o_mansmith_showcase_root .ms-wwa-4i-body {
-    padding: 1.25rem 1.35rem 1.4rem;
-}
-
-.o_mansmith_showcase_root .ms-wwa-card-kicker {
-    display: block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #94a3b8;
-}
-
 .o_mansmith_showcase_root .ms-wwa-leads-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -5632,8 +5008,6 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 .o_mansmith_showcase_root .ms-wwa-leads-card,
 .o_mansmith_showcase_root .ms-wwa-adv-card,
 .o_mansmith_showcase_root .ms-wwa-partner-card,
-.o_mansmith_showcase_root .ms-wwa-bm-col,
-.o_mansmith_showcase_root .ms-wwa-bm-visual-card,
 .o_mansmith_showcase_root .ms-wwa-ip-box {
     padding: 1.35rem 1.4rem;
     border-radius: 0.9rem;
@@ -5876,9 +5250,7 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 }
 
 .o_mansmith_showcase_root .ms-wwa-adv-media:hover .ms-wwa-adv-img,
-.o_mansmith_showcase_root .ms-wwa-adv-media:focus-visible .ms-wwa-adv-img,
-.o_mansmith_showcase_root .ms-wwa-bm-diagram-btn:hover .ms-wwa-bm-diagram-img,
-.o_mansmith_showcase_root .ms-wwa-bm-diagram-btn:focus-visible .ms-wwa-bm-diagram-img {
+.o_mansmith_showcase_root .ms-wwa-adv-media:focus-visible .ms-wwa-adv-img {
     transform: scale(1.03);
 }
 
@@ -5903,9 +5275,7 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 }
 
 .o_mansmith_showcase_root .ms-wwa-adv-media:hover .ms-wwa-adv-zoom-hint,
-.o_mansmith_showcase_root .ms-wwa-adv-media:focus-visible .ms-wwa-adv-zoom-hint,
-.o_mansmith_showcase_root .ms-wwa-bm-diagram-btn:hover .ms-wwa-adv-zoom-hint,
-.o_mansmith_showcase_root .ms-wwa-bm-diagram-btn:focus-visible .ms-wwa-adv-zoom-hint {
+.o_mansmith_showcase_root .ms-wwa-adv-media:focus-visible .ms-wwa-adv-zoom-hint {
     opacity: 1;
     transform: translateY(0);
 }
@@ -6149,347 +5519,6 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 .o_mansmith_showcase_root .ms-wwa-adv-slide-link:hover {
     border-color: rgba(244, 196, 36, 0.4);
     background-color: rgba(244, 196, 36, 0.1);
-}
-
-/* Business Model Map Split & Interactive Slide/Block Exhibit */
-.o_mansmith_showcase_root .ms-wwa-bm-split {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-    align-items: start;
-}
-
-@media (min-width: 1060px) {
-    .o_mansmith_showcase_root .ms-wwa-bm-split {
-        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    }
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-}
-
-@media (min-width: 640px) {
-    .o_mansmith_showcase_root .ms-wwa-bm-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-col-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-bottom: 0.85rem;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-pillar {
-    margin: 0;
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: 0.95rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #f4c424;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-col-count {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: #94a3b8;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-blocks {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-block-item {
-    margin: 0;
-    padding: 0;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-block {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.55rem 0.75rem;
-    border-radius: 0.5rem;
-    background-color: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    text-align: left;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #f8fafc;
-    cursor: pointer;
-    transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-block:hover {
-    border-color: rgba(244, 196, 36, 0.45);
-    background-color: rgba(244, 196, 36, 0.08);
-    transform: translateX(2px);
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-block.is-active {
-    border-color: #f4c424;
-    background-color: rgba(244, 196, 36, 0.15);
-    color: #ffffff;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-block-num {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: #f4c424;
-    flex-shrink: 0;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-block-name {
-    line-height: 1.3;
-}
-
-.o_mansmith_showcase_root .ms-wwa-pipeline {
-    margin-top: 1.25rem;
-    padding: 1rem 1.25rem;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(244, 196, 36, 0.35);
-    background-color: rgba(244, 196, 36, 0.06);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.65rem 0.85rem;
-}
-
-.o_mansmith_showcase_root .ms-wwa-pipe-step {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #f8fafc;
-}
-
-.o_mansmith_showcase_root .ms-wwa-pipe-step.is-highlight {
-    color: #f4c424;
-}
-
-.o_mansmith_showcase_root .ms-wwa-pipe-arrow {
-    color: #f4c424;
-    font-weight: 700;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-visual-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-    padding: 1.25rem;
-}
-
-@media (min-width: 1060px) {
-    .o_mansmith_showcase_root .ms-wwa-bm-visual-card {
-        position: sticky;
-        top: 8.5rem;
-    }
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-tabs {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-}
-
-@media (min-width: 460px) {
-    .o_mansmith_showcase_root .ms-wwa-bm-tabs {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-tab {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.45rem;
-    min-height: 40px;
-    padding: 0.52rem 0.75rem;
-    border-radius: 0.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    background-color: rgba(9, 13, 22, 0.75);
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #cbd5e1;
-    text-align: left;
-    cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-tab:hover {
-    border-color: rgba(244, 196, 36, 0.45);
-    color: #ffffff;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-tab.is-active {
-    border-color: #f4c424;
-    background-color: rgba(244, 196, 36, 0.14);
-    color: #f4c424;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-tab-slide {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.7rem;
-    opacity: 0.85;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-panel {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-diagram-btn {
-    position: relative;
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    padding: 0;
-    border-radius: 0.65rem;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background-color: #05080f;
-    cursor: pointer;
-    overflow: hidden;
-    transition: border-color 0.2s ease;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-diagram-btn:hover {
-    border-color: rgba(244, 196, 36, 0.55);
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-diagram-img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-caption-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 0.75rem;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-caption {
-    margin: 0;
-    font-size: 0.77rem;
-    line-height: 1.45;
-    color: #94a3b8;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-inspector {
-    padding: 0.95rem 1.05rem;
-    border-radius: 0.68rem;
-    border: 1px solid rgba(244, 196, 36, 0.28);
-    background-color: rgba(9, 13, 22, 0.72);
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-inspector-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 0.75rem;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-inspector-kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #f4c424;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-inspector-pillar {
-    color: #cbd5e1;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-stepper {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    flex-shrink: 0;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-step-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.65rem;
-    height: 1.65rem;
-    border-radius: 0.38rem;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background-color: rgba(255, 255, 255, 0.04);
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #f8fafc;
-    cursor: pointer;
-    transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-step-btn:hover {
-    border-color: #f4c424;
-    color: #f4c424;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-step-count {
-    min-width: 3rem;
-    text-align: center;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: #94a3b8;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-inspector-title {
-    margin: 0.1rem 0 0;
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: 1.02rem;
-    font-weight: 700;
-    color: #ffffff;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-inspector-role {
-    margin: 0;
-    font-size: 0.835rem;
-    line-height: 1.55;
-    color: #e2e8f0;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-inspector-prompt {
-    margin: 0.15rem 0 0;
-    padding-top: 0.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 0.8rem;
-    line-height: 1.5;
-    color: #cbd5e1;
-}
-
-.o_mansmith_showcase_root .ms-wwa-bm-inspector-prompt strong {
-    color: #f4c424;
-    font-weight: 700;
 }
 
 /* Partners with Sharp Portraits */
@@ -7225,8 +6254,6 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 
 @media (prefers-reduced-motion: reduce) {
     .o_mansmith_showcase_root .ms-wwa-hero-img,
-    .o_mansmith_showcase_root .ms-wwa-4i-card,
-    .o_mansmith_showcase_root .ms-wwa-4i-img,
     .o_mansmith_showcase_root .ms-wwa-adv-img,
     .o_mansmith_showcase_root .ms-wwa-deck-slot,
     .o_mansmith_showcase_root .ms-wwa-deck-open-btn,
@@ -8799,6 +7826,18 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
         opacity 0.28s ease;
 }
 
+.o_mansmith_showcase_root .ms-cf-logo-img {
+    display: block;
+    width: 196px;
+    max-width: none;
+    height: auto;
+    max-height: 118px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    user-select: none;
+    pointer-events: none;
+}
+
 .o_mansmith_showcase_root .ms-cf-card.is-dist-1 .ms-cf-artwork {
     opacity: 0.9;
 }
@@ -9608,25 +8647,6 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 .o_mansmith_showcase_root .ms-cf-dot.is-active {
     width: 1.5rem;
     background-color: #f4c424;
-}
-
-.o_mansmith_showcase_root .ms-mark-b2b-sub {
-    display: block;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.28em;
-    color: #0f172a;
-}
-
-.o_mansmith_showcase_root .ms-mark-day8-head {
-    position: relative;
-    display: inline-flex;
-    align-items: flex-start;
-}
-
-.o_mansmith_showcase_root .ms-mark-day8-arc {
-    margin-left: -0.2rem;
-    margin-top: -0.2rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -11797,15 +10817,19 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 
 /* Section 2: Books Catalog Grid */
 .o_mansmith_showcase_root .ms-bk-catalog-section {
-    padding: 3.75rem 0 4.25rem;
+    padding: 2rem 0 2.25rem;
     background-color: #070b1e;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 @media (min-width: 992px) {
     .o_mansmith_showcase_root .ms-bk-catalog-section {
-        padding: 4.5rem 0;
+        padding: 2.25rem 0 2.5rem;
     }
+}
+
+.o_mansmith_showcase_root .ms-bk-catalog-section .ms-container {
+    max-width: 1040px;
 }
 
 .o_mansmith_showcase_root .ms-bk-catalog-head {
@@ -11813,12 +10837,16 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.75rem;
+}
+
+.o_mansmith_showcase_root .ms-bk-catalog-head .ms-title {
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
 }
 
 .o_mansmith_showcase_root .ms-bk-catalog-section .ms-ev-result-count {
     font-family: "DM Sans", system-ui, sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -11826,13 +10854,13 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 }
 
 .o_mansmith_showcase_root .ms-bk-toolbar {
-    margin-top: 1.5rem;
-    padding-top: 1.25rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 1rem;
+    gap: 0.75rem;
 }
 
 @media (min-width: 992px) {
@@ -11851,14 +10879,14 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 }
 
 .o_mansmith_showcase_root .ms-bk-toolbar .ms-ev-disc-btn {
-    min-height: 40px;
-    padding: 0 0.95rem;
-    border-radius: 10px;
+    min-height: 34px;
+    padding: 0 0.75rem;
+    border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background-color: rgba(15, 22, 50, 0.92);
     color: #dbe4f0;
     font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
@@ -11917,14 +10945,14 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 .o_mansmith_showcase_root .ms-bk-toolbar .ms-ev-select {
     appearance: none;
     -webkit-appearance: none;
-    min-height: 40px;
-    padding: 0 2.3rem 0 0.95rem;
-    border-radius: 10px;
+    min-height: 34px;
+    padding: 0 2rem 0 0.75rem;
+    border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.16);
     background-color: #0f1633;
     color: #f8fafc;
     font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     cursor: pointer;
     transition: border-color 0.2s ease;
@@ -11957,21 +10985,21 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 
 @media (min-width: 992px) {
     .o_mansmith_showcase_root .ms-bk-toolbar .ms-ev-search-wrap {
-        flex: 0 0 260px;
-        width: 260px;
+        flex: 0 0 220px;
+        width: 220px;
     }
 }
 
 .o_mansmith_showcase_root .ms-bk-toolbar .ms-ev-search-input {
     width: 100%;
-    min-height: 40px;
-    padding: 0 2.45rem 0 0.95rem;
-    border-radius: 10px;
+    min-height: 34px;
+    padding: 0 2.2rem 0 0.75rem;
+    border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.16);
     background-color: #0f1633;
     color: #ffffff;
     font-family: "DM Sans", "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 500;
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -12046,10 +11074,10 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 }
 
 .o_mansmith_showcase_root .ms-bk-grid {
-    margin-top: 2rem;
+    margin-top: 1.15rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.35rem;
+    gap: 0.85rem;
 }
 
 @media (min-width: 640px) {
@@ -12058,10 +11086,16 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
     }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
     .o_mansmith_showcase_root .ms-bk-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-bk-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.9rem;
     }
 }
 
@@ -12069,10 +11103,10 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border-radius: 1rem;
+    border-radius: 0.85rem;
     border: 1px solid rgba(255, 255, 255, 0.1);
     background-color: #0d132b;
-    box-shadow: 0 22px 44px -26px rgba(0, 0, 0, 0.85);
+    box-shadow: 0 18px 36px -24px rgba(0, 0, 0, 0.82);
     transition:
         transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.24s ease,
@@ -12092,10 +11126,10 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 
 .o_mansmith_showcase_root .ms-bk-card-media {
     position: relative;
-    aspect-ratio: 3 / 4;
+    height: 150px;
     background: radial-gradient(circle at 50% 45%, #162048 0%, #090e24 100%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 1.5rem;
+    padding: 0.75rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -12128,19 +11162,19 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 
 .o_mansmith_showcase_root .ms-bk-3d-trigger {
     position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
+    top: 0.6rem;
+    right: 0.6rem;
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    min-height: 34px;
-    padding: 0.35rem 0.7rem;
-    border-radius: 0.5rem;
+    gap: 0.3rem;
+    min-height: 28px;
+    padding: 0.25rem 0.55rem;
+    border-radius: 0.45rem;
     border: 1px solid rgba(255, 255, 255, 0.16);
     background-color: rgba(7, 11, 30, 0.9);
     color: #f6e3a0;
     font-family: "DM Sans", system-ui, sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
@@ -12167,26 +11201,26 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 1.25rem 1.35rem 1.35rem;
+    padding: 0.75rem 0.85rem 0.85rem;
 }
 
 .o_mansmith_showcase_root .ms-bk-card-kicker {
     margin: 0;
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.35rem;
     font-family: "DM Sans", system-ui, sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.625rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #f4c424;
 }
 
 .o_mansmith_showcase_root .ms-bk-card-title {
-    margin: 0.4rem 0 0;
+    margin: 0.25rem 0 0;
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: 1.0625rem;
+    font-size: 0.875rem;
     font-weight: 700;
     line-height: 1.3;
     letter-spacing: -0.02em;
@@ -12207,20 +11241,27 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 }
 
 .o_mansmith_showcase_root .ms-bk-card-author {
-    margin: 0.35rem 0 0;
+    margin: 0.2rem 0 0;
     font-family: "DM Sans", system-ui, sans-serif;
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     color: #94a3b8;
 }
 
 .o_mansmith_showcase_root .ms-bk-card-foot {
     margin-top: auto;
-    padding-top: 1.15rem;
+    padding-top: 0.65rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.o_mansmith_showcase_root .ms-bk-card-foot .ms-btn-outline.is-sm,
+.o_mansmith_showcase_root .ms-bk-card-foot .ms-btn-gold.is-sm {
+    min-height: 30px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.75rem;
 }
 
 .o_mansmith_showcase_root .ms-bk-card-price-wrap {
@@ -12230,7 +11271,7 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 
 .o_mansmith_showcase_root .ms-bk-card-price {
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-    font-size: 1.125rem;
+    font-size: 0.9375rem;
     font-weight: 800;
     letter-spacing: -0.02em;
     color: #ffffff;
@@ -12238,7 +11279,7 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 
 .o_mansmith_showcase_root .ms-bk-in-bag {
     font-family: "DM Sans", system-ui, sans-serif;
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
     font-weight: 600;
     color: #34d399;
 }

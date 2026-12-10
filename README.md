@@ -1,25 +1,20 @@
-# Mansmith Executive 3D Showcase (`mansmith_v2`) — Odoo
+# Mansmith Executive 3D Showcase
 
-Complete Odoo module featuring OWL 2 `public_components`, QWeb Website Builder snippets, Three.js WebGL stages, Python ORM models, JSON-RPC controllers, and modular SCSS.
+Interactive web showcase for Mansmith and Fielders, Inc. built with `@odoo/owl`, Three.js WebGL stages, modular SCSS, Vite, and Express.
 
-## Directory Structure
+## Structure
 
-- `models/` — `mansmith.program`, `mansmith.testimonial`, `mansmith.publication`, `mansmith.inquiry`, `mansmith.registration`
-- `controllers/main.py` — `/mansmith-showcase` page route, `/mansmith/api/catalog`, `/mansmith/api/inquiry` (`jsonrpc`), `/mansmith/api/reservation` (`jsonrpc`)
-- `security/ir.model.access.csv` — Public read for catalog models, public create for inquiries/registrations, full website manager access
-- `data/mansmith_seed_data.xml` — Pre-seeded showcase records
-- `views/backend/mansmith_views.xml` — Odoo `<list>` and `<form>` views and Website configuration menus
-- `views/snippets/` — Modular `<owl-component>` snippets and `website.snippets` registration
-- `views/pages/showcase_page.xml` — Pre-built `/mansmith-showcase` website page
-- `static/src/data/mansmith_catalog.js` — Frontend domain catalog & asset URLs
-- `static/src/services/mansmith_store_service.js` — Reactive OWL store service & JSON-RPC actions
-- `static/src/stage3d/` — Three.js architectural rotunda & 3D prism constellation WebGL stages
-- `static/src/components/` — Modular OWL 2 components + `.xml` QWeb templates
-- `static/src/scss/` — Modular SCSS (`_tokens.scss`, `_base.scss`, `_sections.scss`, `_modals_drawers.scss`, `mansmith_v2.scss`)
+- `server.ts` — Express server serving `/mansmith/api/catalog`, `/mansmith/api/inquiry`, `/mansmith/api/reservation`, static assets, and Vite middlewares in development
+- `src/main.ts` — OWL application bootstrap and template loader
+- `src/owl_app/components/` — Modular OWL components and XML templates
+- `src/owl_app/data/mansmith_catalog.js` — Programs, conferences, awards, books, training divisions, and partners catalog
+- `src/owl_app/services/` — Reactive store, Google Drive integration, and motion utilities
+- `src/owl_app/stage3d/` — Three.js 3D books showcase and courses prism stages
+- `src/owl_app/scss/` — Modular SCSS stylesheets
 
-## Installation in Odoo
+## Scripts
 
-1. Copy `mansmith_v2` into your Odoo custom addons path.
-2. Restart Odoo and update the Apps list.
-3. Install **Mansmith Executive 3D Showcase**.
-4. Visit `/mansmith-showcase` or drag any Mansmith snippet inside Website Builder.
+- `npm run dev` — Start development server on port 3000
+- `npm run build` — Build frontend bundle with Vite
+- `npm run start` — Serve production build via `server.ts`
+- `npm run lint` — Type-check with TypeScript

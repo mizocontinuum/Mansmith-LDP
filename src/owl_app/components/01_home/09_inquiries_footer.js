@@ -3,7 +3,7 @@
 import { Component, useEffect, useState } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { mansmithStore } from "../../services/mansmith_store_service";
-import { FooterCinema } from "../footer_cinema/footer_cinema";
+import { FooterCinema } from "../00_layout/footer";
 
 const TOPIC_PRESETS = [
     "2026 Mansmith Prosperity Forum",

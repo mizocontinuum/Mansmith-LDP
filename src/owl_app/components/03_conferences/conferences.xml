@@ -167,103 +167,60 @@
                                 <div class="ms-cf-card-plaque">
                                     <div class="ms-cf-artwork">
                                         <t t-if="slot.card.logoKey === 'market-masters'">
-                                            <div class="ms-mark-row">
-                                                <svg viewBox="0 0 48 56" width="44" height="52" aria-hidden="true">
-                                                    <path d="M6 12h36v18c0 12-18 22-18 22S6 42 6 30V12z" fill="#0b0f2b" stroke="#d99f12" stroke-width="2.5"/>
-                                                    <path d="M14 9l4-5 6 4 6-4 4 5H14z" fill="#e8c74e"/>
-                                                    <path d="M17 22c3-4 11-4 14 0-2 5-2 11-7 15-5-4-5-10-7-15z" fill="#e8c74e"/>
-                                                </svg>
-                                                <div class="ms-mark-left">
-                                                    <span class="ms-mark-kicker">MANSMITH</span>
-                                                    <span class="ms-mark-gold">MARKET MASTERS</span>
-                                                    <span class="ms-mark-sub">CONFERENCE</span>
-                                                </div>
-                                            </div>
+                                            <img
+                                                src="/assets/aistudio/image_77ed017a.png"
+                                                alt="Mansmith Market Masters Conference"
+                                                class="ms-cf-logo-img"
+                                            />
                                         </t>
-
                                         <t t-elif="slot.card.logoKey === 'innovation'">
-                                            <div class="ms-mark-center">
-                                                <span class="ms-mark-muted">MANSMITH</span>
-                                                <span class="ms-mark-big">INNOVATION</span>
-                                            </div>
+                                            <img
+                                                src="/assets/aistudio/image_8a82f493.png"
+                                                alt="Mansmith Innovation"
+                                                class="ms-cf-logo-img"
+                                            />
                                         </t>
-
                                         <t t-elif="slot.card.logoKey === 'brand-summit'">
-                                            <div class="ms-mark-row">
-                                                <svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true">
-                                                    <polygon points="4,4 40,22 4,40" fill="#164684"/>
-                                                    <polygon points="10,12 34,22 10,32" fill="#e8c74e"/>
-                                                    <polygon points="4,22 24,22 4,40" fill="#0b2d5b"/>
-                                                </svg>
-                                                <div class="ms-mark-left">
-                                                    <span class="ms-mark-blue-xl">BRAND</span>
-                                                    <span class="ms-mark-navy-lg">SUMMIT</span>
-                                                </div>
-                                            </div>
+                                            <img
+                                                src="/assets/aistudio/image_317af662.png"
+                                                alt="Brand Summit"
+                                                class="ms-cf-logo-img"
+                                            />
                                         </t>
-
                                         <t t-elif="slot.card.logoKey === 'sales-summit'">
-                                            <div class="ms-mark-col">
-                                                <svg viewBox="0 0 88 36" width="84" height="34" aria-hidden="true">
-                                                    <circle cx="24" cy="11" r="6" fill="none" stroke="#164684" stroke-width="2.4"/>
-                                                    <path d="M12 32c0-7 24-7 24 0" fill="none" stroke="#164684" stroke-width="2.4" stroke-linecap="round"/>
-                                                    <circle cx="64" cy="11" r="6" fill="none" stroke="#164684" stroke-width="2.4"/>
-                                                    <path d="M52 32c0-7 24-7 24 0" fill="none" stroke="#164684" stroke-width="2.4" stroke-linecap="round"/>
-                                                    <circle cx="44" cy="9" r="7" fill="none" stroke="#e5b822" stroke-width="2.8"/>
-                                                    <path d="M29 33c0-9 30-9 30 0" fill="none" stroke="#e5b822" stroke-width="2.8" stroke-linecap="round"/>
-                                                </svg>
-                                                <span class="ms-mark-blue-sm">SALES SUMMIT</span>
-                                            </div>
+                                            <img
+                                                src="/assets/aistudio/image_76dff5c0.png"
+                                                alt="Sales Summit"
+                                                class="ms-cf-logo-img"
+                                            />
                                         </t>
-
                                         <t t-elif="slot.card.logoKey === 'b2b-summit'">
-                                            <div class="ms-mark-center">
-                                                <span class="ms-mark-kicker">MANSMITH</span>
-                                                <span class="ms-mark-black-3xl">B2B</span>
-                                                <span class="ms-mark-b2b-sub">SUMMIT</span>
-                                            </div>
+                                            <img
+                                                src="/assets/aistudio/image_97315bf1.png"
+                                                alt="Mansmith B2B Summit"
+                                                class="ms-cf-logo-img"
+                                            />
                                         </t>
-
                                         <t t-elif="slot.card.logoKey === 'ymma-summit'">
-                                            <div class="ms-mark-row">
-                                                <svg viewBox="0 0 48 44" width="46" height="42" aria-hidden="true">
-                                                    <polygon points="4,40 44,6 44,40" fill="#0b468c"/>
-                                                    <circle cx="15" cy="12" r="4" fill="#63a844"/>
-                                                    <path d="M9 18l6 6 8-7-4 16H11l-2-15z" fill="#63a844"/>
-                                                </svg>
-                                                <div class="ms-mark-ymma-stack">
-                                                    <span>YOUNG</span>
-                                                    <span>MARKET</span>
-                                                    <span>MASTERS</span>
-                                                    <span>SUMMIT</span>
-                                                </div>
-                                            </div>
+                                            <img
+                                                src="/assets/aistudio/image_8c89add5.png"
+                                                alt="Young Market Masters Summit"
+                                                class="ms-cf-logo-img"
+                                            />
                                         </t>
-
                                         <t t-elif="slot.card.logoKey === 'day8-msme'">
-                                            <div class="ms-mark-col">
-                                                <div class="ms-mark-day8-head">
-                                                    <span class="ms-mark-teal-xl">Day 8</span>
-                                                    <svg viewBox="0 0 28 24" width="22" height="19" aria-hidden="true" class="ms-mark-day8-arc">
-                                                        <path d="M4 20 C6 8, 16 4, 24 6 C17 11, 14 16, 12 22 Z" fill="#f59e0b"/>
-                                                        <circle cx="20" cy="4" r="2.5" fill="#0ea5e9"/>
-                                                    </svg>
-                                                </div>
-                                                <span class="ms-mark-micro">BUSINESS ACADEMY</span>
-                                                <span class="ms-mark-teal-sm">MSME SUMMIT</span>
-                                            </div>
+                                            <img
+                                                src="/assets/aistudio/image_84a6e667.png"
+                                                alt="Day 8 Business Academy MSME Summit"
+                                                class="ms-cf-logo-img"
+                                            />
                                         </t>
-
                                         <t t-else="">
-                                            <div class="ms-mark-col">
-                                                <svg viewBox="0 0 64 34" width="56" height="30" aria-hidden="true">
-                                                    <path d="M12 4h18L20 14h16L18 30H4l14-12H4z" fill="#16a34a"/>
-                                                    <path d="M34 9l10 8-10 8" fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                                                    <path d="M46 9l10 8-10 8" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                                                </svg>
-                                                <span class="ms-mark-cyan-sm">SENSEITIONAL</span>
-                                                <span class="ms-mark-micro">SENSEI STUDENT SUMMIT</span>
-                                            </div>
+                                            <img
+                                                src="/assets/aistudio/image_148c5bc8.png"
+                                                alt="Senseitional — Sensei Student Summit"
+                                                class="ms-cf-logo-img"
+                                            />
                                         </t>
                                     </div>
                                 </div>

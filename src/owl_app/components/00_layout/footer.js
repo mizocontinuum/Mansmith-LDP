@@ -21,14 +21,24 @@ const COMPANY_LINKS = [
 ];
 
 const SOCIAL_ITEMS = [
-    { id: "x", label: "Follow Mansmith on X", handle: "@mansmithph" },
+    {
+        id: "facebook",
+        label: "Follow Mansmith on Facebook",
+        handle: "Mansmith and Fielders, Inc.",
+        href: "https://www.facebook.com/MansmithAndFielders/",
+    },
     {
         id: "linkedin",
         label: "Follow Mansmith on LinkedIn",
         handle: "Mansmith and Fielders, Inc.",
         href: "https://www.linkedin.com/company/mansmith-and-fielders",
     },
-    { id: "youtube", label: "Follow Mansmith on YouTube", handle: "Mansmith and Fielders YouTube" },
+    {
+        id: "youtube",
+        label: "Follow Mansmith on YouTube",
+        handle: "@MansmithandFieldersInc",
+        href: "https://www.youtube.com/@MansmithandFieldersInc",
+    },
     {
         id: "instagram",
         label: "Follow Mansmith on Instagram",
@@ -48,18 +58,13 @@ export class FooterCinema extends Component {
         this.companyLinks = COMPANY_LINKS;
         this.socialItems = SOCIAL_ITEMS;
 
-        this._resetTimer = null;
         this._copiedTimer = null;
 
         this.state = useState({
-            email: "",
-            isSubscribed: false,
-            error: "",
             copiedLabel: "",
         });
 
         onWillUnmount(() => {
-            if (this._resetTimer) window.clearTimeout(this._resetTimer);
             if (this._copiedTimer) window.clearTimeout(this._copiedTimer);
         });
     }
@@ -79,37 +84,6 @@ export class FooterCinema extends Component {
 
     onOpenPrivacyPage() {
         this.store.openPage("privacy");
-    }
-
-    async onSubscribeSubmit() {
-        const trimmed = this.state.email.trim();
-        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
-        if (!valid) {
-            this.state.error = "Please enter a valid email address.";
-            return;
-        }
-
-        this.state.error = "";
-        this.state.isSubscribed = true;
-        this.state.email = "";
-
-        if (this._resetTimer) {
-            window.clearTimeout(this._resetTimer);
-        }
-        this._resetTimer = window.setTimeout(() => {
-            this.state.isSubscribed = false;
-            this._resetTimer = null;
-        }, 3000);
-
-        // Best-effort non-blocking dispatch to Odoo inquiry endpoint
-        this.store.submitInquiry({
-            name: "Newsletter Subscriber",
-            organization: "",
-            email: trimmed,
-            phone: "",
-            topic: "Mansmith Executive Updates Subscription",
-            message: "Subscribed via showcase footer newsletter form.",
-        });
     }
 
     async onSocialClick(item) {

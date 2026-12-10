@@ -10,7 +10,7 @@ import {
 } from "firebase/auth";
 import firebaseConfig from "../../../firebase-applet-config.json";
 
-export const SCOPES = [
+const SCOPES = [
     "https://www.googleapis.com/auth/drive",
     "https://www.googleapis.com/auth/drive.activity",
     "https://www.googleapis.com/auth/drive.activity.readonly",

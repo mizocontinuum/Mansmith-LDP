@@ -1,6 +1,6 @@
 import { App, whenReady } from "@odoo/owl";
 import "./owl_app/scss/mansmith_v2.scss";
-import { MansmithShowcaseApp } from "./owl_app/components/showcase_app/showcase_app.js";
+import { MansmithShowcaseApp } from "./owl_app/components/00_layout/app_shell";
 
 const xmlTemplates = import.meta.glob("./owl_app/components/**/*.xml", {
     query: "?raw",

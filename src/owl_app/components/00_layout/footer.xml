@@ -7,7 +7,7 @@
 
             <div class="ms-footer-cinema-content">
                 <div class="ms-footer-cinema-top">
-                    <!-- Left Block: Logo, Description, Pill Subscribe Form, Social Tiles -->
+                    <!-- Left Block: Logo, Description & Social Tiles -->
                     <div class="ms-footer-cinema-left">
                         <div class="ms-footer-cinema-logo-row">
                             <img
@@ -25,32 +25,6 @@
                             company in the Philippines offering the widest range of marketing and sales, strategy and
                             innovation courses in Asia.
                         </p>
-
-                        <form
-                            t-on-submit.prevent="onSubscribeSubmit"
-                            novalidate="novalidate"
-                            class="ms-footer-cinema-form-wrap"
-                        >
-                            <div class="ms-footer-cinema-pill">
-                                <label for="footer-subscribe-email" class="ms-sr-only">Email address</label>
-                                <input
-                                    id="footer-subscribe-email"
-                                    type="email"
-                                    required="required"
-                                    t-model="state.email"
-                                    placeholder="you@company.ph"
-                                    class="ms-footer-cinema-input"
-                                />
-                                <button type="submit" class="ms-footer-cinema-sub-btn">
-                                    <span
-                                        t-key="state.isSubscribed ? 'sub' : 'idle'"
-                                        t-att-class="state.isSubscribed ? 'ms-footer-sub-label is-done' : 'ms-footer-sub-label'"
-                                        t-esc="state.isSubscribed ? 'Subscribed!' : 'Subscribe'"
-                                    />
-                                </button>
-                            </div>
-                            <p t-if="state.error" role="alert" class="ms-footer-cinema-error" t-esc="state.error"/>
-                        </form>
 
                         <div class="ms-footer-cinema-social">
                             <span class="ms-footer-cinema-follow">FOLLOW US:</span>
@@ -163,8 +137,8 @@
     </t>
 
     <t t-name="mansmith_v2.FooterSocialIcon">
-        <svg t-if="item.id === 'x'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.736-8.835L1.254 2.25H8.08l4.259 5.622L18.244 2.25z"/>
+        <svg t-if="item.id === 'facebook'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4.5 1.8-4.5 4.3V8H7v3.5h2.5V22H14V11.5h2.8L17.2 8z"/>
         </svg>
         <svg t-elif="item.id === 'linkedin'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>

@@ -1,24 +1,5 @@
 /* Mansmith 3D Showcase - Design Tokens & Global Scoped Reset */
 
-:root {
-    --ms-bg-obsidian: #070b1e;
-    --ms-bg-deep: #060919;
-    --ms-bg-footer: #050816;
-    --ms-surface-card: #0d132b;
-    --ms-surface-tab: #0a0f24;
-    --ms-surface-dock: #0d132b;
-    --ms-surface-elevated: #141c3d;
-    --ms-gold-200: #fbf0c4;
-    --ms-gold-300: #f6e3a0;
-    --ms-gold-400: #f4c424;
-    --ms-gold-500: #e8c74e;
-    --ms-gold-700: #b8871d;
-    --ms-text-white: #ffffff;
-    --ms-text-slate: #cbd5e1;
-    --ms-text-muted: #94a3b8;
-    --ms-border-subtle: rgba(255, 255, 255, 0.09);
-}
-
 html {
     scroll-behavior: smooth;
     background-color: #060919;
@@ -49,10 +30,6 @@ html[data-ms-theme="light"] body {
 }
 
 .o_mansmith_showcase_root {
-    --ms-sheen-x: 50%;
-    --ms-sheen-y: 50%;
-    --ms-tilt-rx: 0deg;
-    --ms-tilt-ry: 0deg;
     color: #f1f5f9;
     font-family: "DM Sans", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     line-height: 1.6;
