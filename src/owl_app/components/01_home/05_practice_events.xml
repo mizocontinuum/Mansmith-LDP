@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mansmith_v2.PracticeEvents">
+        <section id="practice-events" aria-labelledby="practice-tracks-heading" class="o_mansmith_showcase_root ms-practice-section">
+            <div aria-hidden="true" class="ms-practice-glow"/>
+
+            <div class="ms-container ms-section-pad">
+                <!-- Part 1: 6 Executive Practice Tracks -->
+                <div class="ms-section-split-head">
+                    <div>
+                        <p class="ms-eyebrow">Curriculum Disciplines</p>
+                        <h2 id="practice-tracks-heading" class="ms-title">Executive Practice Tracks</h2>
+                    </div>
+                    <p class="ms-lead-right">
+                        Select a core discipline to inspect flagship curriculum topics and
+                        2026 executive outlines.
+                    </p>
+                </div>
+
+                <div class="ms-practice-grid">
+                    <t t-foreach="tracks" t-as="track" t-key="track.id">
+                        <button
+                            type="button"
+                            t-att-aria-pressed="state.selectedTrackId === track.id ? 'true' : 'false'"
+                            t-on-click="() => this.onToggleTrack(track.id)"
+                            t-att-class="state.selectedTrackId === track.id ? 'ms-track-card is-selected' : 'ms-track-card'"
+                        >
+                            <div class="ms-track-thumb">
+                                <img
+                                    t-if="!state.failedImages[track.id]"
+                                    t-att-src="track.image"
+                                    t-att-alt="track.imageAlt"
+                                    t-on-error="() => this.onImageError(track.id)"
+                                    class="ms-track-thumb-img"
+                                />
+                                <div t-else="" class="ms-track-thumb-fallback">Tracks</div>
+                                <div aria-hidden="true" class="ms-track-thumb-fade"/>
+                            </div>
+
+                            <div class="ms-track-body">
+                                <div class="ms-track-top">
+                                    <span class="ms-track-kicker ms-tabular">
+                                        <t t-esc="track.index"/> · <t t-esc="track.courseCount"/> Courses
+                                    </span>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-track-arrow" aria-hidden="true">
+                                        <path d="M7 7h10v10"/>
+                                        <path d="M7 17 17 7"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="ms-track-title" t-esc="track.title"/>
+                                    <p class="ms-track-topic" t-esc="track.keyTopics[0]"/>
+                                </div>
+                            </div>
+                        </button>
+                    </t>
+                </div>
+
+                <!-- Selected Practice Track Disclosure Panel -->
+                <div t-if="selectedTrack" class="ms-track-disclosure">
+                    <div class="ms-track-disclosure-head">
+                        <div>
+                            <p class="ms-eyebrow ms-tabular">
+                                <t t-esc="selectedTrack.index"/> · <t t-esc="selectedTrack.title"/> Practice · <t t-esc="selectedTrack.courseCount"/> Executive Courses
+                            </p>
+                            <p class="ms-disclosure-summary" t-esc="selectedTrack.summary"/>
+                        </div>
+
+                        <div class="ms-disclosure-actions">
+                            <button
+                                type="button"
+                                t-on-click="() => this.onViewOutline(selectedTrack.linkedProgramId)"
+                                class="ms-btn-outline"
+                            >
+                                <span>View <t t-esc="selectedTrack.linkedProgramTitle"/></span>
+                            </button>
+                            <button
+                                type="button"
+                                t-on-click="() => this.onInquireTrack(selectedTrack.title)"
+                                class="ms-btn-gold"
+                            >
+                                <span>Request <t t-esc="selectedTrack.title"/> Syllabus</span>
+                            </button>
+                            <button
+                                type="button"
+                                t-on-click="onCloseTrack"
+                                aria-label="Close practice track details"
+                                class="ms-arrow-btn"
+                            >
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M18 6 6 18"/>
+                                    <path d="m6 6 12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ms-disclosure-topics">
+                        <t t-foreach="selectedTrack.keyTopics" t-as="topic" t-key="topic">
+                            <div class="ms-disclosure-topic-chip">
+                                <span class="ms-gold-text ms-bold ms-tabular" t-esc="'0' + (topic_index + 1)"/>
+                                <span t-esc="topic"/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </t>
+</templates>

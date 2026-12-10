@@ -1,0 +1,463 @@
+/* Mansmith 3D Showcase - Shared Primitives, Typography & Buttons */
+
+.o_mansmith_showcase_root {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+.o_mansmith_showcase_root img,
+.o_mansmith_showcase_root video {
+    max-width: 100%;
+    height: auto;
+}
+
+.o_mansmith_showcase_root canvas,
+.o_mansmith_showcase_root iframe {
+    max-width: 100%;
+}
+
+.o_mansmith_showcase_root .ms-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+    .o_mansmith_showcase_root .ms-container {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-container {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-section-pad {
+    position: relative;
+    z-index: 10;
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+}
+
+@media (min-width: 1024px) {
+    .o_mansmith_showcase_root .ms-section-pad {
+        padding-top: 4.25rem;
+        padding-bottom: 4.25rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+.o_mansmith_showcase_root .ms-gold-text {
+    color: #e8c74e;
+}
+
+.o_mansmith_showcase_root .ms-bold {
+    font-weight: 700;
+}
+
+.o_mansmith_showcase_root .ms-shrink-0 {
+    flex-shrink: 0;
+}
+
+.o_mansmith_showcase_root .ms-grid-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.32;
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.o_mansmith_showcase_root .ms-eyebrow {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #f0cb4b;
+}
+
+.o_mansmith_showcase_root .ms-eyebrow.is-xs {
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+}
+
+.o_mansmith_showcase_root .ms-eyebrow.is-icon-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.o_mansmith_showcase_root .ms-title {
+    margin: 0.4rem 0 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.028em;
+    color: #ffffff;
+}
+
+.o_mansmith_showcase_root .ms-lead {
+    margin: 0.7rem 0 0;
+    max-width: 42rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: #cbd5e1;
+}
+
+@media (min-width: 640px) {
+    .o_mansmith_showcase_root .ms-lead {
+        font-size: 1rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-lead-right {
+    margin: 0;
+    max-width: 28rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root .ms-micro-label {
+    margin: 0 0 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.o_mansmith_showcase_root .ms-diamond {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    transform: rotate(45deg);
+    background-color: #f0cb4b;
+}
+
+/* Shared Interactive Buttons */
+.o_mansmith_showcase_root .ms-btn-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+@keyframes ms-gold-sheen {
+    0%, 40% {
+        transform: translateX(-130%) skewX(-20deg);
+    }
+    75%, 100% {
+        transform: translateX(260%) skewX(-20deg);
+    }
+}
+
+.o_mansmith_showcase_root .ms-btn-gold {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.65rem 1.45rem;
+    border-radius: 0.625rem;
+    border: 1px solid rgba(255, 240, 178, 0.35);
+    background: linear-gradient(180deg, #f6ce40 0%, #e4b622 100%);
+    color: #070b1e;
+    font-family: "DM Sans", sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 10px 26px -8px rgba(244, 196, 36, 0.48);
+    transition:
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.o_mansmith_showcase_root .ms-btn-gold svg:last-child,
+.o_mansmith_showcase_root .ms-btn-gold-outline svg:last-child,
+.o_mansmith_showcase_root .ms-btn-gold-ghost svg:last-child,
+.o_mansmith_showcase_root .ms-btn-outline svg:last-child {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.o_mansmith_showcase_root .ms-btn-gold:hover {
+    filter: brightness(1.06);
+    color: #070b1e;
+    text-decoration: none;
+    transform: translateY(-1.5px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 14px 32px -6px rgba(244, 196, 36, 0.6);
+}
+
+.o_mansmith_showcase_root .ms-btn-gold:hover svg:last-child,
+.o_mansmith_showcase_root .ms-btn-gold-outline:hover svg:last-child,
+.o_mansmith_showcase_root .ms-btn-gold-ghost:hover svg:last-child,
+.o_mansmith_showcase_root .ms-btn-outline:hover svg:last-child {
+    transform: translateX(3px);
+}
+
+.o_mansmith_showcase_root .ms-btn-gold:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 6px 16px -6px rgba(244, 196, 36, 0.4);
+    transition-duration: 0.08s;
+}
+
+.o_mansmith_showcase_root .ms-btn-gold:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.o_mansmith_showcase_root .ms-btn-gold.ms-btn-sheen::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    width: 4rem;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    animation: ms-gold-sheen 5.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.o_mansmith_showcase_root .ms-btn-gold.is-sm {
+    min-height: 36px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.o_mansmith_showcase_root .ms-btn-gold.is-full {
+    width: 100%;
+}
+
+.o_mansmith_showcase_root .ms-btn-gold.is-flex {
+    flex: 1;
+}
+
+.o_mansmith_showcase_root .ms-btn-gold.is-spaced {
+    margin-top: 1rem;
+}
+
+.o_mansmith_showcase_root .ms-btn-gold-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.65rem 1.25rem;
+    border-radius: 0.625rem;
+    border: 1px solid rgba(244, 196, 36, 0.75);
+    background-color: rgba(244, 196, 36, 0.12);
+    color: #fbf0c4;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition:
+        background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.o_mansmith_showcase_root .ms-btn-gold-outline:hover {
+    background-color: #f4c424;
+    border-color: #f4c424;
+    color: #070b1e;
+    transform: translateY(-1.5px);
+    box-shadow: 0 10px 24px -10px rgba(244, 196, 36, 0.5);
+}
+
+.o_mansmith_showcase_root .ms-btn-gold-outline:active {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 0.08s;
+}
+
+.o_mansmith_showcase_root .ms-btn-gold-outline.is-sm {
+    min-height: 36px;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.o_mansmith_showcase_root .ms-btn-gold-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 42px;
+    padding: 0.5rem 1rem;
+    border-radius: 0.625rem;
+    border: 1px solid rgba(244, 196, 36, 0.42);
+    background-color: #131b3a;
+    color: #fbf0c4;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+        background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.o_mansmith_showcase_root .ms-btn-gold-ghost:hover {
+    background-color: #f4c424;
+    border-color: #f4c424;
+    color: #070b1e;
+    transform: translateY(-1.5px);
+    box-shadow: 0 10px 24px -10px rgba(244, 196, 36, 0.45);
+}
+
+.o_mansmith_showcase_root .ms-btn-gold-ghost:active {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 0.08s;
+}
+
+.o_mansmith_showcase_root .ms-btn-gold-ghost.is-full {
+    width: 100%;
+}
+
+.o_mansmith_showcase_root .ms-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.65rem 1.15rem;
+    border-radius: 0.625rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: #101733;
+    color: #e2e8f0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition:
+        border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.o_mansmith_showcase_root .ms-btn-outline:hover {
+    border-color: rgba(244, 196, 36, 0.55);
+    background-color: #161f42;
+    color: #fbf0c4;
+    text-decoration: none;
+    transform: translateY(-1.5px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 10px 22px -12px rgba(0, 0, 0, 0.65);
+}
+
+.o_mansmith_showcase_root .ms-btn-outline:active {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 0.08s;
+}
+
+.o_mansmith_showcase_root .ms-btn-outline.is-sm {
+    min-height: 36px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.o_mansmith_showcase_root .ms-btn-outline.is-full {
+    width: 100%;
+}
+
+.o_mansmith_showcase_root .ms-btn-outline.is-flex {
+    flex: 1;
+}
+
+.o_mansmith_showcase_root .ms-arrow-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 0.625rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: #0d132b;
+    color: #f0cb4b;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+        border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.2s ease,
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.o_mansmith_showcase_root .ms-arrow-btn:hover:not(:disabled) {
+    border-color: #f4c424;
+    background-color: #161f42;
+    transform: translateY(-1.5px);
+    box-shadow: 0 8px 18px -8px rgba(244, 196, 36, 0.32);
+}
+
+.o_mansmith_showcase_root .ms-arrow-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.93);
+    transition-duration: 0.08s;
+}
+
+.o_mansmith_showcase_root .ms-arrow-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.o_mansmith_showcase_root .ms-stepper-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.o_mansmith_showcase_root .ms-counter {
+    padding: 0 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #cbd5e1;
+}
+
+.o_mansmith_showcase_root .ms-gold-rim-top {
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, #b8871d, #f4c424, #d99f12);
+}

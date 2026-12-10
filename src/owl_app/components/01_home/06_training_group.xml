@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="mansmith_v2.TrainingGroup">
+        <section
+            id="training-group"
+            aria-labelledby="training-group-heading"
+            class="o_mansmith_showcase_root ms-tg-section"
+        >
+            <div aria-hidden="true" class="ms-grid-bg"/>
+            <div aria-hidden="true" class="ms-tg-aura"/>
+
+            <div class="ms-container ms-section-pad">
+                <div class="ms-ca-header">
+                    <div>
+                        <p class="ms-eyebrow">Mansmith Learning Ecosystem</p>
+                        <h2 id="training-group-heading" class="ms-title">Mansmith Training Group</h2>
+                        <p class="ms-lead">
+                            Five specialized training institutions serving enterprise teams,
+                            innovation hubs, growing SMEs, and next-generation leaders.
+                        </p>
+                    </div>
+
+                    <div role="tablist" aria-label="Filter Mansmith Training Group divisions" class="ms-filter-tabs">
+                        <t t-foreach="tracks" t-as="track" t-key="track">
+                            <button
+                                type="button"
+                                role="tab"
+                                t-att-aria-selected="state.activeTrack === track ? 'true' : 'false'"
+                                t-on-click="() => this.onSelectTrack(track)"
+                                t-att-class="state.activeTrack === track ? 'ms-filter-tab is-active' : 'ms-filter-tab'"
+                                t-esc="getTrackLabel(track)"
+                            />
+                        </t>
+                    </div>
+                </div>
+
+                <div t-att-class="gridClass">
+                    <t t-foreach="filteredDivisions" t-as="division" t-key="division.id">
+                        <article
+                            t-on-click="() => this.onSelectDivision(division)"
+                            class="ms-tg-card"
+                        >
+                            <div aria-hidden="true" class="ms-tg-hairline" t-att-style="getAccentStyle(division)"/>
+
+                            <div class="ms-plinth-stage is-tg">
+                                <div aria-hidden="true" class="ms-tg-plinth-glow" t-att-style="getGlowStyle(division)"/>
+                                <div class="ms-plinth-white is-tg">
+                                    <t t-if="division.logoKey === 'in-house'">
+                                        <img
+                                            src="/assets/aistudio/image_c9c7fa94.png"
+                                            alt="In-house Seminar"
+                                            class="ms-tg-inhouse-logo"
+                                        />
+                                    </t>
+                                    <t t-elif="division.logoKey === 'continuum'">
+                                        <img
+                                            src="/assets/aistudio/image_16d25633.png"
+                                            alt="Continuum Academy Inc."
+                                            class="ms-tg-continuum-logo"
+                                        />
+                                    </t>
+                                    <t t-elif="division.logoKey === 'day8'">
+                                        <img
+                                            src="/assets/aistudio/image_67c34016.png"
+                                            alt="Day 8 Business Academy"
+                                            class="ms-tg-day8-logo"
+                                        />
+                                    </t>
+                                    <t t-elif="division.logoKey === 'sensei'">
+                                        <img
+                                            src="/assets/aistudio/image_1e90e55b.png"
+                                            alt="Sensei Academy"
+                                            class="ms-tg-sensei-logo"
+                                        />
+                                    </t>
+                                    <t t-else="">
+                                        <img
+                                            src="/assets/aistudio/image_27403a09.png"
+                                            alt="Coach Institute — Corporate Achievers Institute"
+                                            class="ms-tg-coach-logo"
+                                        />
+                                    </t>
+                                </div>
+
+                                <svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" class="ms-plinth-wedge">
+                                    <polygon points="0,36 400,0 400,36" fill="#0d132b"/>
+                                </svg>
+                            </div>
+
+                            <div class="ms-plinth-body">
+                                <div>
+                                    <p class="ms-plinth-kicker ms-tabular">
+                                        <t t-esc="division.index"/> · <t t-esc="division.shortLabel"/>
+                                    </p>
+                                    <h3 class="ms-plinth-title" t-esc="division.name"/>
+                                    <p class="ms-plinth-desc" t-esc="division.tagline"/>
+                                </div>
+
+                                <div class="ms-plinth-footer">
+                                    <button
+                                        type="button"
+                                        t-on-click.stop="() => this.onSelectDivision(division)"
+                                        class="ms-btn-gold-ghost is-full"
+                                    >
+                                        <span>Learn More</span>
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                            <path d="M5 12h14"/>
+                                            <path d="m12 5 7 7-7 7"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    </t>
+                </div>
+            </div>
+        </section>
+    </t>
+</templates>
