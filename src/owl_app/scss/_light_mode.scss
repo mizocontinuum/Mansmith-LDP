@@ -308,46 +308,104 @@ html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-mobile-phones {
 }
 
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-bar {
-    border-top-color: rgba(15, 23, 42, 0.06);
-    border-bottom-color: rgba(217, 119, 6, 0.25);
-    background: linear-gradient(90deg, #fffdf7 0%, #fef9e7 50%, #fffdf7 100%);
+    border-top-color: rgba(217, 119, 6, 0.22);
+    border-bottom-color: rgba(15, 23, 42, 0.09);
+    background:
+        radial-gradient(60% 170% at 22% 0%, rgba(244, 196, 36, 0.2) 0%, transparent 74%),
+        linear-gradient(180deg, #fffdf8 0%, #fef9ec 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
     color: #0f172a;
 }
 
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-bar.is-open::before {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(217, 119, 6, 0.28) 30%,
+        rgba(217, 119, 6, 0.65) 50%,
+        rgba(217, 119, 6, 0.28) 70%,
+        transparent 100%
+    );
+}
+
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-bar.is-collapsed {
-    background: #fffdf7;
-    border-bottom-color: rgba(217, 119, 6, 0.2);
+    background: #fffdf8;
+    border-top-color: rgba(15, 23, 42, 0.06);
+    border-bottom-color: rgba(15, 23, 42, 0.08);
 }
 
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-badge {
-    border-color: rgba(217, 119, 6, 0.35);
-    background-color: rgba(244, 196, 36, 0.2);
+    border-color: rgba(217, 119, 6, 0.34);
+    background: linear-gradient(155deg, rgba(244, 196, 36, 0.24), rgba(244, 196, 36, 0.08));
     color: #9a6b0c;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.78),
+        0 6px 14px -10px rgba(180, 83, 9, 0.35);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-kicker {
+    color: #9a6b0c;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-kicker-sep {
+    color: rgba(15, 23, 42, 0.25);
 }
 
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-text {
     color: #0f172a;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-inner .ms-dot {
-    color: #94a3b8;
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-schedule {
+    border-color: rgba(15, 23, 42, 0.11);
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-cta {
+@media (min-width: 520px) {
+    html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-slot.is-when {
+        border-right-color: rgba(15, 23, 42, 0.09);
+    }
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-slot-label {
+    color: #64748b;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-slot-val {
+    color: #0f172a;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-slot.is-deadline {
+    border-top-color: rgba(217, 119, 6, 0.22);
+    background: linear-gradient(135deg, rgba(244, 196, 36, 0.2) 0%, rgba(244, 196, 36, 0.08) 100%);
+}
+
+@media (min-width: 520px) {
+    html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-slot.is-deadline {
+        box-shadow: inset 2px 0 0 rgba(217, 119, 6, 0.45);
+    }
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-slot.is-deadline .ms-announcement-slot-label {
     color: #9a6b0c;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-cta:hover {
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-slot.is-deadline .ms-announcement-slot-val {
     color: #78350f;
 }
 
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-close:focus-visible {
+    outline-color: #b45309;
+}
+
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-close {
-    border-color: rgba(15, 23, 42, 0.14);
-    background-color: #ffffff;
+    border-color: rgba(15, 23, 42, 0.12);
+    background-color: rgba(255, 255, 255, 0.92);
     color: #334155;
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-close svg {
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-close svg,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-restore-action {
     color: #9a6b0c;
 }
 
@@ -358,9 +416,9 @@ html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-close:not
 }
 
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-close.is-restore {
-    border-color: rgba(217, 119, 6, 0.35);
+    border-color: rgba(217, 119, 6, 0.3);
     background-color: #fffbeb;
-    color: #78350f;
+    color: #0f172a;
 }
 
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-announcement-close.is-restore:hover {
@@ -398,8 +456,12 @@ html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-hero-subtitle {
 
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-hero-ledger {
     border-color: rgba(15, 23, 42, 0.11);
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    box-shadow: 0 12px 28px -14px rgba(15, 23, 42, 0.12);
+    background:
+        radial-gradient(80% 130% at 50% 0%, rgba(244, 196, 36, 0.12) 0%, transparent 70%),
+        linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 12px 28px -16px rgba(15, 23, 42, 0.14);
 }
 
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-hero-ledger:hover {
@@ -407,19 +469,51 @@ html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-hero-ledger:hover {
 }
 
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ledger-btn {
-    border-right-color: rgba(15, 23, 42, 0.09);
+    border-bottom-color: rgba(15, 23, 42, 0.08);
 }
 
-html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ledger-btn:hover {
-    background-color: rgba(244, 196, 36, 0.14);
+@media (min-width: 480px) {
+    html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ledger-btn {
+        border-right-color: rgba(15, 23, 42, 0.08);
+    }
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ledger-btn:hover,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ledger-btn:focus-visible {
+    background-color: rgba(244, 196, 36, 0.13);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ledger-btn:focus-visible {
+    outline-color: #b45309;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ledger-kicker {
+    color: #64748b;
 }
 
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ledger-num {
     color: #9a6b0c;
 }
 
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ledger-btn:hover .ms-ledger-num {
+    color: #78350f;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ledger-arrow {
+    color: rgba(15, 23, 42, 0.38);
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ledger-btn:hover .ms-ledger-arrow,
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ledger-btn:focus-visible .ms-ledger-arrow {
+    color: #9a6b0c;
+}
+
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ledger-label {
-    color: #475569;
+    color: #334155;
+}
+
+html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-ledger-btn:hover .ms-ledger-label {
+    color: #0f172a;
 }
 
 html[data-ms-theme="light"] .o_mansmith_showcase_root .ms-featured-stage {

@@ -15,7 +15,7 @@
                     <div class="ms-hero-copy">
                         <p class="ms-eyebrow">Mansmith and Fielders, Inc. · Executive Learning</p>
                         <h1 id="learn-heading" class="ms-hero-title">
-                            Learn <span class="ms-gold-text">with</span> Mansmith
+                            Learn with <span class="ms-gold-text">Mansmith</span>
                         </h1>
                         <p class="ms-hero-subtitle">
                             Engage your leadership team with seminars, executive forums, and
@@ -25,21 +25,6 @@
                     </div>
 
                     <div class="ms-hero-side">
-                        <div class="ms-hero-ledger">
-                            <button type="button" t-on-click="() => this.jumpTo('conferences')" class="ms-ledger-btn">
-                                <span class="ms-ledger-num ms-tabular">01</span>
-                                <span class="ms-ledger-label">Conferences</span>
-                            </button>
-                            <button type="button" t-on-click="() => this.jumpTo('practice-events')" class="ms-ledger-btn">
-                                <span class="ms-ledger-num ms-tabular">02</span>
-                                <span class="ms-ledger-label">Practice Tracks</span>
-                            </button>
-                            <button type="button" t-on-click="() => this.jumpTo('training-group')" class="ms-ledger-btn">
-                                <span class="ms-ledger-num ms-tabular">03</span>
-                                <span class="ms-ledger-label">Training Group</span>
-                            </button>
-                        </div>
-
                         <div class="ms-hero-ctas">
                             <button
                                 type="button"
@@ -50,17 +35,6 @@
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                     <path d="M5 12h14"/>
                                     <path d="m12 5 7 7-7 7"/>
-                                </svg>
-                            </button>
-                            <button
-                                type="button"
-                                t-on-click="() => this.jumpTo('featured-events')"
-                                class="ms-btn-outline"
-                            >
-                                <span>Featured Forum</span>
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="ms-gold-text" aria-hidden="true">
-                                    <path d="M12 5v14"/>
-                                    <path d="m19 12-7 7-7-7"/>
                                 </svg>
                             </button>
                         </div>

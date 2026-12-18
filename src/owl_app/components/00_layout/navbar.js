@@ -230,6 +230,38 @@ export class MansmithNavbar extends Component {
         this.store.accountOpen = true;
     }
 
+    get activeBanner() {
+        return this.store.eventBanner;
+    }
+
+    get bannerWhenLabel() {
+        const banner = this.activeBanner || {};
+        const start = String(banner.startLabel || "").trim();
+        const end = String(banner.endLabel || "").trim();
+        if (!start) return end;
+        if (!end || start === end) return start;
+
+        const [startDate, startTime] = start.split("·").map((s) => s.trim());
+        const [endDate, endTime] = end.split("·").map((s) => s.trim());
+        if (startDate && endDate && startDate === endDate && startTime && endTime) {
+            return `${startDate} · ${startTime} – ${endTime}`;
+        }
+        return `${start} – ${end}`;
+    }
+
+    get isBannerOpen() {
+        return Boolean(this.activeBanner?.enabled !== false && this.state.bannerVisible);
+    }
+
+    onBannerCta() {
+        const banner = this.activeBanner;
+        if (banner?.programId) {
+            this.store.openOutline(banner.programId);
+            return;
+        }
+        this.navigateTo("home", "featured-events");
+    }
+
     onToggleBanner() {
         this.state.bannerVisible = !this.state.bannerVisible;
     }

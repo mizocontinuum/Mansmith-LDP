@@ -5,6 +5,7 @@ import { rpc } from "@web/core/network/rpc";
 import { registry } from "@web/core/registry";
 import {
     AWARD_PROGRAMS,
+    DEFAULT_EVENT_BANNER,
     IN_HOUSE_MODULES,
     SEMINAR_PROGRAMS,
 } from "../data/mansmith_catalog";
@@ -156,6 +157,7 @@ function createMansmithStore() {
             ...m,
             bullets: Array.isArray(m.bullets) ? [...m.bullets] : [],
         })),
+        eventBanner: { ...DEFAULT_EVENT_BANNER },
         catalogLoadedFromBackend: false,
 
         setTheme(mode) {
@@ -527,6 +529,14 @@ function createMansmithStore() {
                             monthLabel: row.month_label || fallback.monthLabel || "TBA",
                             dayLabel: row.day_label || fallback.dayLabel || "--",
                             timeLabel: row.time_label || fallback.timeLabel || "",
+                            startDateLabel:
+                                row.start_date_label || fallback.startDateLabel || "",
+                            endDateLabel:
+                                row.end_date_label || fallback.endDateLabel || "",
+                            registrationDeadline:
+                                row.registration_deadline ||
+                                fallback.registrationDeadline ||
+                                "",
                             formatLabel: row.format_label || fallback.formatLabel || "",
                             venueLabel: row.venue_label || fallback.venueLabel || "",
                             imageUrl: row.image_url || fallback.imageUrl || "",
@@ -606,6 +616,24 @@ function createMansmithStore() {
                             bullets: parsedBullets,
                         };
                     });
+                }
+                if (data?.event_banner && typeof data.event_banner === "object") {
+                    const b = data.event_banner;
+                    store.eventBanner = {
+                        enabled: b.enabled !== false,
+                        programId: b.program_code ?? DEFAULT_EVENT_BANNER.programId,
+                        badgeLabel: b.badge_label || DEFAULT_EVENT_BANNER.badgeLabel,
+                        title: b.title || DEFAULT_EVENT_BANNER.title,
+                        formatLabel: b.format_label || DEFAULT_EVENT_BANNER.formatLabel,
+                        startLabel:
+                            b.start_date_label || DEFAULT_EVENT_BANNER.startLabel,
+                        endLabel: b.end_date_label || DEFAULT_EVENT_BANNER.endLabel,
+                        deadlineLabel:
+                            b.registration_deadline || DEFAULT_EVENT_BANNER.deadlineLabel,
+                        deadlineCaption:
+                            b.deadline_caption || DEFAULT_EVENT_BANNER.deadlineCaption,
+                        ctaLabel: b.cta_label || DEFAULT_EVENT_BANNER.ctaLabel,
+                    };
                 }
                 store.catalogLoadedFromBackend = true;
             } catch {

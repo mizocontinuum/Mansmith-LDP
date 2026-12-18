@@ -222,6 +222,10 @@ export class FeaturedEvents extends Component {
         }
     }
 
+    openPage(page, path = null) {
+        this.store.openPage(page, null, path);
+    }
+
     _centerDockPill(idx) {
         const dock = this.dockRef.el;
         if (!dock) return;

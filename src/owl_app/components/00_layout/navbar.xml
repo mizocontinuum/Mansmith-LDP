@@ -272,65 +272,79 @@
                 </div>
             </header>
 
-            <!-- Announcement Banner (Collapsible Hide / Show) -->
+            <!-- Event Spotlight Banner (Single Backend-Configured Event) -->
             <div
+                t-if="activeBanner.enabled !== false"
                 role="region"
-                aria-label="2026 Seminars Announcement"
-                t-att-class="state.bannerVisible ? 'ms-announcement-bar is-open' : 'ms-announcement-bar is-collapsed'"
+                aria-label="Featured Upcoming Seminar Banner"
+                t-att-class="isBannerOpen ? 'ms-announcement-bar is-open' : 'ms-announcement-bar is-collapsed'"
             >
-                <div t-if="state.bannerVisible" class="ms-announcement-inner">
-                    <span class="ms-announcement-badge" aria-hidden="true">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M8 2v4"/>
-                            <path d="M16 2v4"/>
-                            <rect width="18" height="18" x="3" y="4" rx="2"/>
-                            <path d="M3 10h18"/>
-                        </svg>
-                    </span>
-                    <span class="ms-announcement-text">Seminars you don’t want to miss in 2026</span>
-                    <span aria-hidden="true" class="ms-dot">·</span>
-                    <button
-                        type="button"
-                        t-on-click="() => this.navigateTo('home', 'featured-events')"
-                        class="ms-announcement-cta"
-                    >
-                        <span>View featured events</span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M5 12h14"/>
-                            <path d="m12 5 7 7-7 7"/>
-                        </svg>
-                    </button>
+                <div t-if="isBannerOpen" class="ms-announcement-inner">
+                    <div class="ms-announcement-lead">
+                        <span class="ms-announcement-badge" aria-hidden="true">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 2v4"/>
+                                <path d="M16 2v4"/>
+                                <rect width="18" height="18" x="3" y="4" rx="2"/>
+                                <path d="M3 10h18"/>
+                            </svg>
+                        </span>
+                        <div class="ms-announcement-title-group">
+                            <span class="ms-announcement-kicker">
+                                <span t-esc="activeBanner.badgeLabel"/>
+                                <t t-if="activeBanner.formatLabel">
+                                    <span aria-hidden="true" class="ms-kicker-sep">·</span>
+                                    <span t-esc="activeBanner.formatLabel"/>
+                                </t>
+                            </span>
+                            <span class="ms-announcement-text" t-esc="activeBanner.title"/>
+                        </div>
+                    </div>
+
+                    <div class="ms-announcement-schedule" role="group" aria-label="Event date, time, and registration deadline">
+                        <div class="ms-announcement-slot is-when">
+                            <span class="ms-announcement-slot-label">When</span>
+                            <span class="ms-announcement-slot-val ms-tabular" t-esc="bannerWhenLabel"/>
+                        </div>
+                        <div class="ms-announcement-slot is-deadline">
+                            <span class="ms-announcement-slot-label" t-esc="activeBanner.deadlineCaption"/>
+                            <span class="ms-announcement-slot-val ms-tabular" t-esc="activeBanner.deadlineLabel"/>
+                        </div>
+                    </div>
+
+                    <div class="ms-announcement-actions">
+                        <button
+                            type="button"
+                            t-on-click="onToggleBanner"
+                            aria-expanded="true"
+                            aria-label="Hide featured event banner"
+                            title="Hide banner"
+                            class="ms-announcement-close"
+                        >
+                            <span class="ms-announcement-toggle-label">Hide</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="m18 15-6-6-6 6"/>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
-                <button
-                    t-if="state.bannerVisible"
-                    type="button"
-                    t-on-click="onToggleBanner"
-                    aria-expanded="true"
-                    aria-label="Hide 2026 seminars announcement"
-                    title="Hide announcement"
-                    class="ms-announcement-close"
-                >
-                    <span class="ms-announcement-toggle-label">Hide</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="m18 15-6-6-6 6"/>
-                    </svg>
-                </button>
                 <button
                     t-else=""
                     type="button"
                     t-on-click="onToggleBanner"
                     aria-expanded="false"
-                    aria-label="Show 2026 seminars announcement"
-                    title="Show announcement"
+                    aria-label="Show featured event banner"
+                    title="Show event banner"
                     class="ms-announcement-close is-restore"
                 >
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ms-restore-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ms-restore-icon" aria-hidden="true">
                         <path d="M8 2v4"/>
                         <path d="M16 2v4"/>
                         <rect width="18" height="18" x="3" y="4" rx="2"/>
                         <path d="M3 10h18"/>
                     </svg>
-                    <span class="ms-announcement-toggle-label">2026 Seminars · Show</span>
+                    <span class="ms-announcement-toggle-label" t-esc="activeBanner.title"/>
+                    <span class="ms-announcement-restore-action">Show</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m6 9 6 6 6-6"/>
                     </svg>

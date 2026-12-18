@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 
 import {
     AWARD_PROGRAMS,
+    DEFAULT_EVENT_BANNER,
     IN_HOUSE_MODULES,
     SEMINAR_PROGRAMS,
 } from "./src/owl_app/data/mansmith_catalog.js";
@@ -50,6 +51,9 @@ const SEED_CATALOG = {
         month_label: p.monthLabel,
         day_label: p.dayLabel,
         time_label: p.timeLabel,
+        start_date_label: p.startDateLabel,
+        end_date_label: p.endDateLabel,
+        registration_deadline: p.registrationDeadline,
         format_label: p.formatLabel,
         venue_label: p.venueLabel,
         image_url: p.imageUrl,
@@ -84,6 +88,35 @@ const SEED_CATALOG = {
     })),
 };
 
+// Backend-configurable spotlight event banner
+interface EventBannerConfig {
+    enabled: boolean;
+    program_code: string | null;
+    badge_label: string;
+    title: string;
+    format_label: string;
+    start_date_label: string;
+    end_date_label: string;
+    registration_deadline: string;
+    deadline_caption: string;
+    cta_label: string;
+    updated_at: string;
+}
+
+let eventBannerConfig: EventBannerConfig = {
+    enabled: DEFAULT_EVENT_BANNER.enabled,
+    program_code: DEFAULT_EVENT_BANNER.programId,
+    badge_label: DEFAULT_EVENT_BANNER.badgeLabel,
+    title: DEFAULT_EVENT_BANNER.title,
+    format_label: DEFAULT_EVENT_BANNER.formatLabel,
+    start_date_label: DEFAULT_EVENT_BANNER.startLabel,
+    end_date_label: DEFAULT_EVENT_BANNER.endLabel,
+    registration_deadline: DEFAULT_EVENT_BANNER.deadlineLabel,
+    deadline_caption: DEFAULT_EVENT_BANNER.deadlineCaption,
+    cta_label: DEFAULT_EVENT_BANNER.ctaLabel,
+    updated_at: new Date().toISOString(),
+};
+
 // In-memory persistence for inquiries and reservations
 const inquiries: InquiryRecord[] = [];
 const reservations: ReservationRecord[] = [];
@@ -115,7 +148,75 @@ async function startServer(): Promise<void> {
     });
 
     app.get("/mansmith/api/catalog", (_req: Request, res: Response) => {
-        res.json(SEED_CATALOG);
+        res.json({
+            ...SEED_CATALOG,
+            event_banner: eventBannerConfig,
+        });
+    });
+
+    app.get("/mansmith/api/event-banner", (_req: Request, res: Response) => {
+        res.json({ ok: true, event_banner: eventBannerConfig });
+    });
+
+    app.post("/mansmith/api/event-banner", (req: Request, res: Response) => {
+        const params = extractBodyParams(req);
+        const requestedCode =
+            typeof params.program_code === "string" ? params.program_code.trim() : undefined;
+        const matchedProgram = requestedCode
+            ? SEED_CATALOG.programs.find((p) => p.code === requestedCode)
+            : undefined;
+
+        eventBannerConfig = {
+            enabled:
+                typeof params.enabled === "boolean"
+                    ? params.enabled
+                    : eventBannerConfig.enabled,
+            program_code:
+                requestedCode !== undefined
+                    ? requestedCode || null
+                    : eventBannerConfig.program_code,
+            badge_label:
+                String(params.badge_label ?? eventBannerConfig.badge_label).trim() ||
+                "Upcoming Event",
+            title:
+                String(
+                    params.title ?? matchedProgram?.name ?? eventBannerConfig.title
+                ).trim() || eventBannerConfig.title,
+            format_label:
+                String(
+                    params.format_label ??
+                        matchedProgram?.format_label ??
+                        eventBannerConfig.format_label
+                ).trim() || eventBannerConfig.format_label,
+            start_date_label:
+                String(
+                    params.start_date_label ??
+                        matchedProgram?.start_date_label ??
+                        eventBannerConfig.start_date_label
+                ).trim() || eventBannerConfig.start_date_label,
+            end_date_label:
+                String(
+                    params.end_date_label ??
+                        matchedProgram?.end_date_label ??
+                        eventBannerConfig.end_date_label
+                ).trim() || eventBannerConfig.end_date_label,
+            registration_deadline:
+                String(
+                    params.registration_deadline ??
+                        matchedProgram?.registration_deadline ??
+                        eventBannerConfig.registration_deadline
+                ).trim() || eventBannerConfig.registration_deadline,
+            deadline_caption:
+                String(
+                    params.deadline_caption ?? eventBannerConfig.deadline_caption
+                ).trim() || "Register By",
+            cta_label:
+                String(params.cta_label ?? eventBannerConfig.cta_label).trim() ||
+                "Reserve Seat",
+            updated_at: new Date().toISOString(),
+        };
+
+        return res.json({ ok: true, event_banner: eventBannerConfig });
     });
 
     app.post("/mansmith/api/inquiry", (req: Request, res: Response) => {

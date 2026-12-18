@@ -696,25 +696,53 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 
 .o_mansmith_showcase_root .ms-announcement-bar {
     position: relative;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
-    border-bottom: 1px solid rgba(244, 196, 36, 0.22);
-    background: linear-gradient(90deg, #080d22 0%, #10183b 50%, #080d22 100%);
-    text-align: center;
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    background:
+        radial-gradient(60% 170% at 22% 0%, rgba(244, 196, 36, 0.14) 0%, rgba(244, 196, 36, 0.03) 48%, transparent 74%),
+        linear-gradient(180deg, #0a0f20 0%, #050711 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    text-align: left;
     color: #f4f1e6;
-    font-size: 0.875rem;
+    font-size: 0.92rem;
     transition:
-        padding 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        background 0.2s ease,
+        background 0.2s cubic-bezier(0.16, 1, 0.3, 1),
         border-color 0.2s ease;
 }
 
+.o_mansmith_showcase_root .ms-announcement-bar.is-open::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(760px, 86%);
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(244, 196, 36, 0.45) 30%,
+        rgba(255, 240, 179, 0.85) 50%,
+        rgba(244, 196, 36, 0.45) 70%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
 .o_mansmith_showcase_root .ms-announcement-bar.is-open {
-    padding: 0.6rem 3.5rem 0.6rem 1rem;
+    padding: 0.85rem 1rem;
 }
 
 @media (min-width: 640px) {
     .o_mansmith_showcase_root .ms-announcement-bar.is-open {
-        padding: 0.625rem 6.75rem;
+        padding: 0.92rem 1.5rem;
+    }
+}
+
+@media (min-width: 1060px) {
+    .o_mansmith_showcase_root .ms-announcement-bar.is-open {
+        padding: 0.95rem 2rem;
     }
 }
 
@@ -722,87 +750,223 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0.34rem 1rem;
-    background: #070b1e;
-    border-bottom-color: rgba(244, 196, 36, 0.16);
+    padding: 0.45rem 1rem;
+    background: #050711;
+    border-top-color: rgba(255, 255, 255, 0.06);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .o_mansmith_showcase_root .ms-announcement-inner {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "lead actions"
+        "schedule schedule";
     align-items: center;
-    justify-content: center;
-    gap: 0.45rem 0.6rem;
+    gap: 0.78rem 0.9rem;
+}
+
+@media (min-width: 1060px) {
+    .o_mansmith_showcase_root .ms-announcement-inner {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas: "lead schedule actions";
+        gap: 1.25rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-announcement-lead {
+    grid-area: lead;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+    text-align: left;
 }
 
 .o_mansmith_showcase_root .ms-announcement-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 0.4rem;
-    border: 1px solid rgba(244, 196, 36, 0.28);
-    background-color: rgba(244, 196, 36, 0.1);
+    width: 42px;
+    height: 42px;
+    border-radius: 0.65rem;
+    border: 1px solid rgba(244, 196, 36, 0.36);
+    background: linear-gradient(155deg, rgba(244, 196, 36, 0.18) 0%, rgba(255, 255, 255, 0.03) 100%);
     color: #f4c424;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 8px 18px -12px rgba(244, 196, 36, 0.55);
     flex-shrink: 0;
 }
 
-.o_mansmith_showcase_root .ms-announcement-text {
-    font-weight: 500;
-    color: #f1f5f9;
+.o_mansmith_showcase_root .ms-announcement-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+    min-width: 0;
 }
 
-.o_mansmith_showcase_root .ms-announcement-inner .ms-dot {
-    color: #64748b;
-}
-
-.o_mansmith_showcase_root .ms-announcement-cta {
-    display: inline-flex;
+.o_mansmith_showcase_root .ms-announcement-kicker {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.35rem;
-    border: 0;
-    background: transparent;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
     color: #f4c424;
+    line-height: 1.2;
+}
+
+.o_mansmith_showcase_root .ms-kicker-sep {
+    color: rgba(255, 255, 255, 0.32);
+}
+
+.o_mansmith_showcase_root .ms-announcement-text {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: clamp(0.98rem, 0.92rem + 0.28vw, 1.12rem);
+    letter-spacing: -0.018em;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+
+/* Clean 2-cell event date + registration cutoff strip */
+.o_mansmith_showcase_root .ms-announcement-schedule {
+    grid-area: schedule;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    overflow: hidden;
+    border-radius: 0.68rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.035);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@media (min-width: 520px) {
+    .o_mansmith_showcase_root .ms-announcement-schedule {
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    }
+}
+
+@media (min-width: 1060px) {
+    .o_mansmith_showcase_root .ms-announcement-schedule {
+        width: auto;
+        grid-template-columns: repeat(2, minmax(0, max-content));
+    }
+}
+
+.o_mansmith_showcase_root .ms-announcement-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.15rem;
+    min-width: 0;
+    padding: 0.52rem 0.88rem;
+}
+
+@media (min-width: 1060px) {
+    .o_mansmith_showcase_root .ms-announcement-slot {
+        padding: 0.48rem 1rem;
+    }
+}
+
+.o_mansmith_showcase_root .ms-announcement-slot.is-when {
+    border-right: 0;
+}
+
+@media (min-width: 520px) {
+    .o_mansmith_showcase_root .ms-announcement-slot.is-when {
+        border-right: 1px solid rgba(255, 255, 255, 0.09);
+    }
+}
+
+.o_mansmith_showcase_root .ms-announcement-slot-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    line-height: 1.15;
+}
+
+.o_mansmith_showcase_root .ms-announcement-slot-val {
+    font-size: 0.83rem;
     font-weight: 600;
-    cursor: pointer;
-    padding: 0;
-    transition: color 0.16s ease;
+    color: #f1f5f9;
+    line-height: 1.25;
+    white-space: nowrap;
 }
 
-.o_mansmith_showcase_root .ms-announcement-cta svg {
-    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+@media (max-width: 420px) {
+    .o_mansmith_showcase_root .ms-announcement-slot-val {
+        font-size: 0.8rem;
+        white-space: normal;
+    }
 }
 
-.o_mansmith_showcase_root .ms-announcement-cta:hover {
-    color: #fbf0c4;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+.o_mansmith_showcase_root .ms-announcement-slot.is-deadline {
+    border-top: 1px solid rgba(244, 196, 36, 0.24);
+    background: linear-gradient(135deg, rgba(244, 196, 36, 0.15) 0%, rgba(244, 196, 36, 0.05) 100%);
 }
 
-.o_mansmith_showcase_root .ms-announcement-cta:hover svg {
-    transform: translateX(2px);
+@media (min-width: 520px) {
+    .o_mansmith_showcase_root .ms-announcement-slot.is-deadline {
+        border-top: 0;
+        box-shadow: inset 2px 0 0 rgba(244, 196, 36, 0.48);
+    }
+}
+
+.o_mansmith_showcase_root .ms-announcement-slot.is-deadline .ms-announcement-slot-label {
+    color: #f8e394;
+}
+
+.o_mansmith_showcase_root .ms-announcement-slot.is-deadline .ms-announcement-slot-val {
+    color: #f4c424;
+    font-weight: 700;
+}
+
+.o_mansmith_showcase_root .ms-announcement-actions {
+    grid-area: actions;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+    .o_mansmith_showcase_root .ms-announcement-actions {
+        align-self: start;
+    }
+}
+
+.o_mansmith_showcase_root .ms-announcement-close:focus-visible {
+    outline: 2px solid #f4c424;
+    outline-offset: 2px;
 }
 
 .o_mansmith_showcase_root .ms-announcement-close {
-    position: absolute;
-    right: 0.75rem;
-    top: 50%;
-    transform: translateY(-50%);
+    flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.32rem;
-    min-height: 30px;
-    padding: 0 0.5rem;
+    gap: 0.36rem;
+    height: 36px;
+    padding: 0 0.76rem;
     border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 0.45rem;
-    background-color: rgba(13, 19, 43, 0.9);
+    border-radius: 0.55rem;
+    background-color: rgba(255, 255, 255, 0.045);
     color: #cbd5e1;
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
     transition:
         color 0.16s ease,
@@ -811,23 +975,24 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
         transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 640px) {
     .o_mansmith_showcase_root .ms-announcement-close:not(.is-restore) {
-        right: max(1.5rem, calc((100% - 1200px) / 2 + 2rem));
-        padding: 0 0.68rem;
+        height: 40px;
+        padding: 0 0.9rem;
+        font-size: 0.82rem;
     }
 }
 
 .o_mansmith_showcase_root .ms-announcement-close svg {
     color: #f4c424;
     flex-shrink: 0;
-    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .o_mansmith_showcase_root .ms-announcement-close:not(.is-restore):hover {
-    color: #fbf0c4;
-    background-color: #161f42;
-    border-color: rgba(244, 196, 36, 0.52);
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.09);
+    border-color: rgba(244, 196, 36, 0.45);
 }
 
 .o_mansmith_showcase_root .ms-announcement-close:not(.is-restore):hover svg {
@@ -835,39 +1000,50 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 }
 
 .o_mansmith_showcase_root .ms-announcement-toggle-label {
-    display: none;
+    display: inline;
+    min-width: 0;
 }
 
-@media (min-width: 640px) {
-    .o_mansmith_showcase_root .ms-announcement-toggle-label {
-        display: inline;
-    }
+.o_mansmith_showcase_root .ms-announcement-restore-action {
+    color: #f4c424;
+    font-weight: 700;
+    flex-shrink: 0;
 }
 
 .o_mansmith_showcase_root .ms-announcement-close.is-restore {
-    position: static;
-    transform: none;
-    min-height: 28px;
-    padding: 0 0.8rem;
-    border-radius: 9999px;
-    border: 1px solid rgba(244, 196, 36, 0.28);
-    background-color: rgba(13, 19, 43, 0.92);
-    color: #f6e3a0;
+    max-width: 100%;
+    height: 36px;
+    padding: 0 0.95rem;
+    border-radius: 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background-color: rgba(255, 255, 255, 0.045);
+    color: #e2e8f0;
 }
 
 .o_mansmith_showcase_root .ms-announcement-close.is-restore .ms-announcement-toggle-label {
-    display: inline;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .o_mansmith_showcase_root .ms-announcement-close.is-restore:hover {
-    border-color: #f4c424;
-    background-color: #161f42;
+    border-color: rgba(244, 196, 36, 0.55);
+    background-color: rgba(244, 196, 36, 0.1);
     color: #ffffff;
     transform: translateY(-1px);
 }
 
 .o_mansmith_showcase_root .ms-announcement-close.is-restore:hover svg:last-child {
     transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_mansmith_showcase_root .ms-announcement-bar,
+    .o_mansmith_showcase_root .ms-announcement-close,
+    .o_mansmith_showcase_root .ms-announcement-close svg {
+        transition: none;
+        transform: none;
+    }
 }
 
 /* ============================================================================
@@ -973,65 +1149,188 @@ html.ms-modal-lock-active .o_mansmith_showcase_root .ms-navbar-top-band.is-mobil
 
 .o_mansmith_showcase_root .ms-hero-ledger {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
-    padding: 0.5rem 0;
+    overflow: hidden;
     border-radius: 0.75rem;
     border: 1px solid rgba(255, 255, 255, 0.11);
-    background: linear-gradient(180deg, #0f1633 0%, #0a1026 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    text-align: center;
+    background:
+        radial-gradient(80% 130% at 50% 0%, rgba(244, 196, 36, 0.08) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(16, 23, 52, 0.88) 0%, rgba(7, 10, 24, 0.94) 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 16px 36px -22px rgba(0, 0, 0, 0.75);
+    text-align: left;
     transition: border-color 0.18s ease;
 }
 
+@media (min-width: 480px) {
+    .o_mansmith_showcase_root .ms-hero-ledger {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
 .o_mansmith_showcase_root .ms-hero-ledger:hover {
-    border-color: rgba(244, 196, 36, 0.26);
+    border-color: rgba(244, 196, 36, 0.28);
 }
 
 .o_mansmith_showcase_root .ms-ledger-btn {
     position: relative;
-    padding: 0.6rem 0.5rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
     border: 0;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     background: transparent;
+    text-align: left;
     cursor: pointer;
     transition:
-        background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+        background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .o_mansmith_showcase_root .ms-ledger-btn:last-child {
-    border-right: 0;
+    border-bottom: 0;
 }
 
-.o_mansmith_showcase_root .ms-ledger-btn:hover {
-    background-color: rgba(244, 196, 36, 0.07);
+@media (min-width: 480px) {
+    .o_mansmith_showcase_root .ms-ledger-btn {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 0.5rem;
+        min-height: 76px;
+        padding: 0.8rem 0.9rem;
+        border-bottom: 0;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .o_mansmith_showcase_root .ms-ledger-btn:last-child {
+        border-right: 0;
+    }
+}
+
+.o_mansmith_showcase_root .ms-ledger-btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(244, 196, 36, 0.85), rgba(244, 196, 36, 0.3));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.o_mansmith_showcase_root .ms-ledger-btn:hover,
+.o_mansmith_showcase_root .ms-ledger-btn:focus-visible {
+    background-color: rgba(244, 196, 36, 0.075);
+}
+
+.o_mansmith_showcase_root .ms-ledger-btn:hover::after,
+.o_mansmith_showcase_root .ms-ledger-btn:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.o_mansmith_showcase_root .ms-ledger-btn:focus-visible {
+    outline: 2px solid #f4c424;
+    outline-offset: -2px;
 }
 
 .o_mansmith_showcase_root .ms-ledger-btn:active {
-    transform: scale(0.96);
+    transform: scale(0.985);
     transition-duration: 0.08s;
+}
+
+.o_mansmith_showcase_root .ms-ledger-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+@media (min-width: 480px) {
+    .o_mansmith_showcase_root .ms-ledger-top {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+    }
+}
+
+.o_mansmith_showcase_root .ms-ledger-kicker {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.o_mansmith_showcase_root .ms-ledger-arrow {
+    color: rgba(203, 213, 225, 0.45);
+    flex-shrink: 0;
+    transition:
+        color 0.18s ease,
+        transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.o_mansmith_showcase_root .ms-ledger-btn:hover .ms-ledger-arrow,
+.o_mansmith_showcase_root .ms-ledger-btn:focus-visible .ms-ledger-arrow {
+    color: #f4c424;
+    transform: translate(1.5px, -1.5px);
+}
+
+.o_mansmith_showcase_root .ms-ledger-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+    min-width: 0;
 }
 
 .o_mansmith_showcase_root .ms-ledger-num {
     display: block;
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 1.15rem;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1.02rem;
     font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
     color: #f4c424;
-    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: color 0.16s ease;
 }
 
 .o_mansmith_showcase_root .ms-ledger-btn:hover .ms-ledger-num {
-    transform: translateY(-1px);
+    color: #f8e394;
 }
 
 .o_mansmith_showcase_root .ms-ledger-label {
     display: block;
-    margin-top: 0.15rem;
-    font-size: 0.6875rem;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.74rem;
     font-weight: 500;
+    letter-spacing: -0.005em;
+    line-height: 1.25;
     color: #cbd5e1;
+    transition: color 0.16s ease;
+}
+
+@media (max-width: 479px) {
+    .o_mansmith_showcase_root .ms-ledger-top {
+        order: 2;
+    }
+
+    .o_mansmith_showcase_root .ms-ledger-body {
+        order: 1;
+    }
+}
+
+.o_mansmith_showcase_root .ms-ledger-btn:hover .ms-ledger-label {
+    color: #ffffff;
 }
 
 .o_mansmith_showcase_root .ms-hero-ctas {
