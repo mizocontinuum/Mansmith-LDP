@@ -107,9 +107,27 @@ function odooModulePreviewPlugin(): Plugin {
             });
         },
         closeBundle() {
-            const distStaticTarget = path.resolve(process.cwd(), "dist", "mansmith_v2", "static");
+            const distRoot = path.resolve(process.cwd(), "dist");
+            const distStaticTarget = path.join(distRoot, "mansmith_v2", "static");
             fs.mkdirSync(path.dirname(distStaticTarget), { recursive: true });
             fs.cpSync(ODOO_STATIC_ROOT, distStaticTarget, { recursive: true });
+
+            const hostHeaders = [
+                "/*",
+                "  X-Content-Type-Options: nosniff",
+                "  Referrer-Policy: strict-origin-when-cross-origin",
+                "",
+                "/mansmith_v2/static/src/img/*",
+                "  Cache-Control: public, max-age=604800",
+                "",
+                "/mansmith_v2/static/lib/*",
+                "  Cache-Control: public, max-age=604800",
+                "",
+                "/mansmith_v2/static/src/doc/*",
+                "  Cache-Control: public, max-age=86400",
+                "",
+            ].join("\n");
+            fs.writeFileSync(path.join(distRoot, "_headers"), hostHeaders, "utf-8");
         },
     };
 }

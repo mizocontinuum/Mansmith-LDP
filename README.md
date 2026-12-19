@@ -39,6 +39,10 @@ mansmith_v2/
 2. Restart Odoo, update the Apps list, and install **Mansmith Executive 3D Showcase** (`mansmith_v2`).
 3. Visit `/mansmith` on your Odoo website (a **Mansmith Showcase** menu link is added automatically).
 
+## Odoo Online Embed (Option 2)
+
+See `odoo-embed/README.md` and `odoo-embed/embed-snippet.html` to host `dist/` on Cloudflare Pages or Netlify and embed the showcase cleanly into Odoo Online.
+
 ## Local Preview Scripts
 
 - `npm run dev` — Serves `mansmith_v2/` directly on port 3000
