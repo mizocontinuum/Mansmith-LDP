@@ -1,16 +1,221 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="showcase_page" name="Mansmith Executive 3D Showcase">
+    <!-- ==================== 1. HOME PAGE (/mansmith) ==================== -->
+    <record id="page_mansmith_home" model="website.page">
+        <field name="name">Mansmith Website</field>
+        <field name="url">/mansmith</field>
+        <field name="type">qweb</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+        <field name="key">mansmith_v2.showcase_page</field>
+        <field name="arch" type="xml">
+            <t t-name="mansmith_v2.showcase_page">
+                <t t-call="website.layout">
+                    <t t-set="title">Mansmith Website | Mansmith and Fielders, Inc.</t>
+                    <div id="wrap" class="oe_structure oe_empty ms-odoo-page">
+                        <t t-call="mansmith_v2.s_ms_hero"/>
+                        <t t-call="mansmith_v2.s_ms_testimonials"/>
+                        <t t-call="mansmith_v2.s_ms_conferences"/>
+                        <t t-call="mansmith_v2.s_ms_awards"/>
+                        <t t-call="mansmith_v2.s_ms_courses_cta"/>
+                        <t t-call="mansmith_v2.s_ms_practice_tracks"/>
+                        <t t-call="mansmith_v2.s_ms_training_group"/>
+                        <t t-call="mansmith_v2.s_ms_books_showcase"/>
+                        <t t-call="mansmith_v2.s_ms_partners"/>
+                        <t t-call="mansmith_v2.s_ms_contact"/>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <!-- ==================== 2. ABOUT US (/mansmith/about-us) ==================== -->
+    <record id="page_mansmith_about" model="website.page">
+        <field name="name">About Us — Mansmith</field>
+        <field name="url">/mansmith/about-us</field>
+        <field name="type">qweb</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+        <field name="key">mansmith_v2.about_page</field>
+        <field name="arch" type="xml">
+            <t t-name="mansmith_v2.about_page">
+                <t t-call="website.layout">
+                    <t t-set="title">About Us | Mansmith Website</t>
+                    <div id="wrap" class="oe_structure oe_empty ms-odoo-page">
+                        <t t-call="mansmith_v2.s_ms_about_hero"/>
+                        <t t-call="mansmith_v2.s_ms_about_methodology_values"/>
+                        <t t-call="mansmith_v2.s_ms_about_leadership_speakers"/>
+                        <t t-call="mansmith_v2.s_ms_contact"/>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <!-- ==================== 3. WHO WE ARE (/mansmith/who-we-are) ==================== -->
+    <record id="page_mansmith_who_we_are" model="website.page">
+        <field name="name">Who We Are — Mansmith</field>
+        <field name="url">/mansmith/who-we-are</field>
+        <field name="type">qweb</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+        <field name="key">mansmith_v2.who_we_are_page</field>
+        <field name="arch" type="xml">
+            <t t-name="mansmith_v2.who_we_are_page">
+                <t t-call="website.layout">
+                    <t t-set="title">Who We Are | Mansmith Website</t>
+                    <div id="wrap" class="oe_structure oe_empty ms-odoo-page">
+                        <t t-call="mansmith_v2.s_ms_who_hero"/>
+                        <t t-call="mansmith_v2.s_ms_who_partners_advocacies"/>
+                        <t t-call="mansmith_v2.s_ms_who_slides_deck"/>
+                        <t t-call="mansmith_v2.s_ms_contact"/>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <!-- ==================== 4. CONFERENCES (/mansmith/conferences) ==================== -->
+    <record id="page_mansmith_conferences" model="website.page">
+        <field name="name">Conferences — Mansmith</field>
+        <field name="url">/mansmith/conferences</field>
+        <field name="type">qweb</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+        <field name="key">mansmith_v2.conferences_page</field>
+        <field name="arch" type="xml">
+            <t t-name="mansmith_v2.conferences_page">
+                <t t-call="website.layout">
+                    <t t-set="title">Conferences | Mansmith Website</t>
+                    <div id="wrap" class="oe_structure oe_empty ms-odoo-page">
+                        <t t-call="mansmith_v2.s_ms_conferences_hero"/>
+                        <t t-call="mansmith_v2.s_ms_conferences"/>
+                        <t t-call="mansmith_v2.s_ms_contact"/>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <!-- ==================== 5. AWARDS (/mansmith/awards) ==================== -->
+    <record id="page_mansmith_awards" model="website.page">
+        <field name="name">Awards — Mansmith</field>
+        <field name="url">/mansmith/awards</field>
+        <field name="type">qweb</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+        <field name="key">mansmith_v2.awards_page</field>
+        <field name="arch" type="xml">
+            <t t-name="mansmith_v2.awards_page">
+                <t t-call="website.layout">
+                    <t t-set="title">Awards | Mansmith Website</t>
+                    <div id="wrap" class="oe_structure oe_empty ms-odoo-page">
+                        <t t-call="mansmith_v2.s_ms_awards_hero"/>
+                        <t t-call="mansmith_v2.s_ms_awards"/>
+                        <t t-call="mansmith_v2.s_ms_contact"/>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <!-- ==================== 6. PUBLIC SCHEDULE (/mansmith/public-schedule) ==================== -->
+    <record id="page_mansmith_public_schedule" model="website.page">
+        <field name="name">Public Schedule — Mansmith</field>
+        <field name="url">/mansmith/public-schedule</field>
+        <field name="type">qweb</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+        <field name="key">mansmith_v2.public_schedule_page</field>
+        <field name="arch" type="xml">
+            <t t-name="mansmith_v2.public_schedule_page">
+                <t t-call="website.layout">
+                    <t t-set="title">Public Schedule | Mansmith Website</t>
+                    <div id="wrap" class="oe_structure oe_empty ms-odoo-page">
+                        <t t-call="mansmith_v2.s_ms_public_schedule"/>
+                        <t t-call="mansmith_v2.s_ms_contact"/>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <!-- ==================== 7. IN-HOUSE (/mansmith/in-house) ==================== -->
+    <record id="page_mansmith_in_house" model="website.page">
+        <field name="name">In-House Seminars — Mansmith</field>
+        <field name="url">/mansmith/in-house</field>
+        <field name="type">qweb</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+        <field name="key">mansmith_v2.in_house_page</field>
+        <field name="arch" type="xml">
+            <t t-name="mansmith_v2.in_house_page">
+                <t t-call="website.layout">
+                    <t t-set="title">In-House Seminars | Mansmith Website</t>
+                    <div id="wrap" class="oe_structure oe_empty ms-odoo-page">
+                        <t t-call="mansmith_v2.s_ms_in_house"/>
+                        <t t-call="mansmith_v2.s_ms_training_group"/>
+                        <t t-call="mansmith_v2.s_ms_contact"/>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <!-- ==================== 8. BOOKS (/mansmith/books) ==================== -->
+    <record id="page_mansmith_books" model="website.page">
+        <field name="name">Books — Mansmith</field>
+        <field name="url">/mansmith/books</field>
+        <field name="type">qweb</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+        <field name="key">mansmith_v2.books_page</field>
+        <field name="arch" type="xml">
+            <t t-name="mansmith_v2.books_page">
+                <t t-call="website.layout">
+                    <t t-set="title">Books &amp; Publications | Mansmith Website</t>
+                    <div id="wrap" class="oe_structure oe_empty ms-odoo-page">
+                        <t t-call="mansmith_v2.s_ms_books_catalog"/>
+                        <t t-call="mansmith_v2.s_ms_contact"/>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <!-- ==================== 9. PRIVACY POLICY (/mansmith/privacy-policy) ==================== -->
+    <record id="page_mansmith_privacy" model="website.page">
+        <field name="name">Privacy Policy — Mansmith</field>
+        <field name="url">/mansmith/privacy-policy</field>
+        <field name="type">qweb</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+        <field name="key">mansmith_v2.privacy_policy_page</field>
+        <field name="arch" type="xml">
+            <t t-name="mansmith_v2.privacy_policy_page">
+                <t t-call="website.layout">
+                    <t t-set="title">Privacy Policy | Mansmith Website</t>
+                    <div id="wrap" class="oe_structure oe_empty ms-odoo-page">
+                        <t t-call="mansmith_v2.s_ms_privacy_policy"/>
+                        <t t-call="mansmith_v2.s_ms_contact"/>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <!-- ==================== OPTIONAL 3D INTERACTIVE ROUTE (/mansmith/3d) ==================== -->
+    <template id="showcase_3d_page" name="Mansmith 3D Interactive View">
         <html lang="en" data-ms-theme="dark">
             <head>
                 <meta charset="UTF-8"/>
                 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-                <title>Mansmith Executive 3D Showcase | Mansmith and Fielders, Inc.</title>
+                <title>Mansmith Website | Mansmith and Fielders, Inc.</title>
                 <meta
                     name="description"
                     content="Executive learning, conferences, awards, mentor publications, and 3D showcase platform for Mansmith and Fielders, Inc."
                 />
-                <meta property="og:title" content="Mansmith Executive 3D Showcase"/>
+                <meta property="og:title" content="Mansmith Website"/>
                 <meta
                     property="og:description"
                     content="Executive learning, conferences, awards, mentor publications, and 3D showcase platform for Mansmith and Fielders, Inc."
@@ -42,10 +247,76 @@
         </html>
     </template>
 
+    <!-- ==================== WEBSITE MENU (PARENT + SUBMENU) ==================== -->
     <record id="menu_mansmith_showcase" model="website.menu">
-        <field name="name">Mansmith Showcase</field>
+        <field name="name">Mansmith Website</field>
         <field name="url">/mansmith</field>
+        <field name="page_id" ref="page_mansmith_home"/>
         <field name="parent_id" ref="website.main_menu"/>
         <field name="sequence" type="int">20</field>
+    </record>
+
+    <record id="menu_mansmith_home" model="website.menu">
+        <field name="name">Home</field>
+        <field name="url">/mansmith</field>
+        <field name="page_id" ref="page_mansmith_home"/>
+        <field name="parent_id" ref="menu_mansmith_showcase"/>
+        <field name="sequence" type="int">10</field>
+    </record>
+    <record id="menu_mansmith_about" model="website.menu">
+        <field name="name">About Us</field>
+        <field name="url">/mansmith/about-us</field>
+        <field name="page_id" ref="page_mansmith_about"/>
+        <field name="parent_id" ref="menu_mansmith_showcase"/>
+        <field name="sequence" type="int">20</field>
+    </record>
+    <record id="menu_mansmith_who_we_are" model="website.menu">
+        <field name="name">Who We Are</field>
+        <field name="url">/mansmith/who-we-are</field>
+        <field name="page_id" ref="page_mansmith_who_we_are"/>
+        <field name="parent_id" ref="menu_mansmith_showcase"/>
+        <field name="sequence" type="int">30</field>
+    </record>
+    <record id="menu_mansmith_conferences" model="website.menu">
+        <field name="name">Conferences</field>
+        <field name="url">/mansmith/conferences</field>
+        <field name="page_id" ref="page_mansmith_conferences"/>
+        <field name="parent_id" ref="menu_mansmith_showcase"/>
+        <field name="sequence" type="int">40</field>
+    </record>
+    <record id="menu_mansmith_awards" model="website.menu">
+        <field name="name">Awards</field>
+        <field name="url">/mansmith/awards</field>
+        <field name="page_id" ref="page_mansmith_awards"/>
+        <field name="parent_id" ref="menu_mansmith_showcase"/>
+        <field name="sequence" type="int">50</field>
+    </record>
+    <record id="menu_mansmith_public_schedule" model="website.menu">
+        <field name="name">Public Schedule</field>
+        <field name="url">/mansmith/public-schedule</field>
+        <field name="page_id" ref="page_mansmith_public_schedule"/>
+        <field name="parent_id" ref="menu_mansmith_showcase"/>
+        <field name="sequence" type="int">60</field>
+    </record>
+    <record id="menu_mansmith_in_house" model="website.menu">
+        <field name="name">In-House Seminars</field>
+        <field name="url">/mansmith/in-house</field>
+        <field name="page_id" ref="page_mansmith_in_house"/>
+        <field name="parent_id" ref="menu_mansmith_showcase"/>
+        <field name="sequence" type="int">70</field>
+    </record>
+    <record id="menu_mansmith_books" model="website.menu">
+        <field name="name">Books</field>
+        <field name="url">/mansmith/books</field>
+        <field name="page_id" ref="page_mansmith_books"/>
+        <field name="parent_id" ref="menu_mansmith_showcase"/>
+        <field name="sequence" type="int">80</field>
+    </record>
+    <record id="menu_mansmith_privacy" model="website.menu">
+        <field name="name">Privacy Policy</field>
+        <field name="url">/mansmith/privacy-policy</field>
+        <field name="page_id" ref="page_mansmith_privacy"/>
+        <field name="parent_id" ref="menu_mansmith_showcase"/>
+        <field name="sequence" type="int">90</field>
     </record>
 </odoo>

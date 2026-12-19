@@ -1,0 +1,758 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Hero & Featured Event Banner -->
+    <template id="s_ms_hero" name="Mansmith Hero Banner">
+        <section
+            id="ms-hero"
+            data-snippet="s_ms_hero"
+            data-name="Mansmith Hero Banner"
+            class="ms-odoo-snippet o_colored_level"
+        >
+            <div class="ms-odoo-grid-bg" aria-hidden="true"></div>
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-hero-top">
+                    <div class="ms-odoo-hero-copy">
+                        <p class="ms-odoo-eyebrow">Mansmith and Fielders, Inc. · Executive Learning</p>
+                        <h1 class="ms-odoo-hero-title">
+                            Learn with <span class="ms-odoo-gold">Mansmith</span>
+                        </h1>
+                        <p class="ms-odoo-lead">
+                            Engage your leadership team with seminars, executive forums, and
+                            boardroom workshops led by experienced consultants renowned for
+                            proven commercial results.
+                        </p>
+                    </div>
+                    <div class="ms-odoo-actions">
+                        <a href="#ms-practice-tracks" class="ms-odoo-btn-gold">Explore 2026 Events</a>
+                        <a href="/mansmith/3d" class="ms-odoo-btn-outline">Launch 3D Showcase</a>
+                    </div>
+                </div>
+
+                <article class="ms-odoo-featured-card">
+                    <div class="ms-odoo-featured-media">
+                        <img
+                            src="/mansmith_v2/static/src/img/prosperity-forum.jpg"
+                            alt="2026 Mansmith Prosperity Forum featuring Chiqui Escareal-Go and Josiah Go"
+                            class="img img-fluid"
+                        />
+                    </div>
+                    <div class="ms-odoo-featured-body">
+                        <div>
+                            <p class="ms-odoo-eyebrow">Flagship Executive Forum</p>
+                            <h2 class="ms-odoo-featured-title">2026 Mansmith Prosperity Forum</h2>
+                            <p class="ms-odoo-featured-sub">
+                                How to Pivot, Re-Think, and Rebuild Trust in a Soft Economy
+                            </p>
+                            <ul class="ms-odoo-list">
+                                <li>The Reasoning Stack</li>
+                                <li>The Business Model Pivot</li>
+                                <li>The Trust Leadership</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="ms-odoo-meta-row">
+                                <span>Wednesday, December 2, 2026</span>
+                                <span>1:30 PM – 5:00 PM</span>
+                                <span>Live via Zoom</span>
+                            </div>
+                            <div class="ms-odoo-actions">
+                                <a href="#ms-contact" class="ms-odoo-btn-gold">Reserve Seat · ₱4,500</a>
+                                <a href="/contactus" class="ms-odoo-btn-outline">Request Outline</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </template>
+
+    <!-- 2. Client Testimonials -->
+    <template id="s_ms_testimonials" name="Mansmith Testimonials">
+        <section
+            id="ms-testimonials"
+            data-snippet="s_ms_testimonials"
+            data-name="Mansmith Testimonials"
+            class="ms-odoo-snippet is-alt-surface o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-head">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Proven Commercial Impact</p>
+                        <h2 class="ms-odoo-title">What Leaders Achieve with Mansmith</h2>
+                    </div>
+                </div>
+
+                <div class="ms-odoo-grid-2">
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-metric">500%</p>
+                            <p class="ms-odoo-metric-label">5-Year Sales Growth · Executive Marketing &amp; Advisory</p>
+                            <blockquote class="ms-odoo-quote">
+                                “By applying the marketing knowledge we learned from regularly attending trainings by Mansmith &amp; Fielders, we were able to grow the sales of Bioderm Family Soap 500% in five years.”
+                            </blockquote>
+                            <div class="ms-odoo-author">
+                                <strong>Stanley</strong>
+                                <span>VP, IPI Cebu</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-metric">Margin+</p>
+                            <p class="ms-odoo-metric-label">Pack-Price Architecture · Market-Driving Innovation</p>
+                            <blockquote class="ms-odoo-quote">
+                                “Instead of defaulting to margin-eroding trade discounts during a slow quarter, our commercial leads rebuilt our pack-price architecture after attending the Mansmith strategy workshops.”
+                            </blockquote>
+                            <div class="ms-odoo-author">
+                                <strong>Commercial Director</strong>
+                                <span>Consumer Goods Enterprise, Metro Manila</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-metric">2 Qtrs</p>
+                            <p class="ms-odoo-metric-label">Multi-Year SLA Retainers · In-House Commercial Cohort</p>
+                            <blockquote class="ms-odoo-quote">
+                                “Within two quarters of our custom in-house cohort, our team moved renewal conversations from unit pricing to multi-year service agreements.”
+                            </blockquote>
+                            <div class="ms-odoo-author">
+                                <strong>VP for Enterprise Sales</strong>
+                                <span>Industrial &amp; Logistics Group</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-metric">90 Days</p>
+                            <p class="ms-odoo-metric-label">Cross-Team Ownership · Executive Strategy Lab</p>
+                            <blockquote class="ms-odoo-quote">
+                                “Having both marketing and operations leaders in the same Mansmith workshop closed long-standing blind spots. Every department left with explicit 90-day ownership and clear metrics.”
+                            </blockquote>
+                            <div class="ms-odoo-author">
+                                <strong>Managing Director</strong>
+                                <span>Retail &amp; Distribution Network</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- 3. Flagship Conferences Grid -->
+    <template id="s_ms_conferences" name="Mansmith Conferences">
+        <section
+            id="ms-conferences"
+            data-snippet="s_ms_conferences"
+            data-name="Mansmith Conferences"
+            class="ms-odoo-snippet o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-head">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Flagship Annual Summits</p>
+                        <h2 class="ms-odoo-title">Conferences</h2>
+                        <p class="ms-odoo-lead">
+                            Eight specialized annual summits connecting C-suite executives,
+                            commercial teams, MSME founders, and future marketing leaders.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ms-odoo-grid-4">
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_77ed017a.png" alt="Mansmith Market Masters Conference" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">C-Suite · Flagship</p>
+                            <h3 class="ms-odoo-card-title">Mansmith Market Masters Conference</h3>
+                            <p class="ms-odoo-card-desc">High-powered C-Suite executive Marketing Conference of the year.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_8a82f493.png" alt="Mansmith Innovation Summit" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Innovation · Awardees</p>
+                            <h3 class="ms-odoo-card-title">Mansmith Innovation Summit</h3>
+                            <p class="ms-odoo-card-desc">Innovative insights from the Mansmith Innovation Awardees.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_317af662.png" alt="Brand Summit" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Brand Building</p>
+                            <h3 class="ms-odoo-card-title">Brand Summit</h3>
+                            <p class="ms-odoo-card-desc">Insights from world-class brand builders.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_76dff5c0.png" alt="Sales Summit" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Commercial Sales</p>
+                            <h3 class="ms-odoo-card-title">Sales Summit</h3>
+                            <p class="ms-odoo-card-desc">Different Sales Perspectives from industry leaders.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_97315bf1.png" alt="Mansmith B2B Summit" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Enterprise B2B</p>
+                            <h3 class="ms-odoo-card-title">Mansmith B2B Summit</h3>
+                            <p class="ms-odoo-card-desc">Strategies and secrets to developing successful B2B marketing and engagements.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_8c89add5.png" alt="Young Market Masters Summit" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Next-Gen Leaders</p>
+                            <h3 class="ms-odoo-card-title">Young Market Masters Summit</h3>
+                            <p class="ms-odoo-card-desc">New Insights from the Young Market Masters Awardees.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_84a6e667.png" alt="Day 8 MSME Summit" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">MSMEs &amp; Founders</p>
+                            <h3 class="ms-odoo-card-title">Day 8 MSME Summit</h3>
+                            <p class="ms-odoo-card-desc">Powered by Mansmith for MSMEs &amp; Entrepreneurs.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_148c5bc8.png" alt="Senseitional Student Summit" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Youth &amp; Academe</p>
+                            <h3 class="ms-odoo-card-title">Senseitional Student Summit</h3>
+                            <p class="ms-odoo-card-desc">Powered by Mansmith for HS, College Students, Faculty &amp; Parents.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- 4. Industry Awards Grid -->
+    <template id="s_ms_awards" name="Mansmith Awards">
+        <section
+            id="ms-awards"
+            data-snippet="s_ms_awards"
+            data-name="Mansmith Awards"
+            class="ms-odoo-snippet is-alt-surface o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-head">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Industry Recognition</p>
+                        <h2 class="ms-odoo-title">Awards</h2>
+                        <p class="ms-odoo-lead">
+                            Five flagship Mansmith honors celebrating Filipino innovators,
+                            young market masters, senior mentors, purposeful founders, and
+                            high-integrity sales professionals.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ms-odoo-grid-3">
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_8a82f493.png" alt="Mansmith Innovation Awards" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">MIA · Annual Recognition</p>
+                            <h3 class="ms-odoo-card-title">Mansmith Innovation Awards</h3>
+                            <p class="ms-odoo-card-desc">Recognizing trailblazing Filipino innovators transforming products, services, and business models locally and globally.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_9cc3a1fa.png" alt="Mansmith Young Market Masters Awards" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">YMMA · Since 2006</p>
+                            <h3 class="ms-odoo-card-title">Mansmith Young Market Masters Awards</h3>
+                            <p class="ms-odoo-card-desc">Honoring leaders aged 35 and below excelling in marketing, sales, digital, innovation, and entrepreneurship.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_8094a241.png" alt="Mansmith Market Masters Awards" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">MMMA · Senior Mentorship</p>
+                            <h3 class="ms-odoo-card-title">Mansmith Market Masters Awards</h3>
+                            <p class="ms-odoo-card-desc">First and only mentoring recognition for senior marketers based on mentoring of Mansmith YMMA winners.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_107fc98b.png" alt="The WE Awards for Purposeful Entrepreneurship" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">WE AWARDS · Purposeful Entrepreneurship</p>
+                            <h3 class="ms-odoo-card-title">The WE Awards for Purposeful Entrepreneurship</h3>
+                            <p class="ms-odoo-card-desc">Celebrating entrepreneurs who balance business and family while leading communities to thrive.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_17a26352.png" alt="Mansmith Sales Masters Awards" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">MSMA · Sales Integrity</p>
+                            <h3 class="ms-odoo-card-title">Mansmith Sales Masters Awards</h3>
+                            <p class="ms-odoo-card-desc">First-of-its-kind recognition honoring sales professionals driving the industry forward with integrity.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- 5. Courses Offered Callout Banner -->
+    <template id="s_ms_courses_cta" name="Mansmith Courses Banner">
+        <section
+            id="ms-courses"
+            data-snippet="s_ms_courses_cta"
+            data-name="Mansmith Courses Banner"
+            class="ms-odoo-snippet is-compact o_colored_level"
+        >
+            <div class="ms-odoo-grid-bg" aria-hidden="true"></div>
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-callout">
+                    <div class="ms-odoo-callout-copy">
+                        <p class="ms-odoo-eyebrow">Asia-Pacific Executive Curriculum</p>
+                        <h2 class="ms-odoo-title">Courses Offered</h2>
+                        <p class="ms-odoo-lead">
+                            Executive Education in Marketing, Sales, Strategy &amp; Innovation —
+                            <strong class="ms-odoo-gold">over 70 courses offered</strong>,
+                            the largest marketing offering in Asia-Pacific.
+                        </p>
+                    </div>
+                    <div class="ms-odoo-actions">
+                        <a href="#ms-contact" class="ms-odoo-btn-gold">Be a Mansmith Executive Scholar</a>
+                        <a href="#ms-practice-tracks" class="ms-odoo-btn-outline">View Practice Tracks</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- 6. Executive Practice Tracks -->
+    <template id="s_ms_practice_tracks" name="Mansmith Practice Tracks">
+        <section
+            id="ms-practice-tracks"
+            data-snippet="s_ms_practice_tracks"
+            data-name="Mansmith Practice Tracks"
+            class="ms-odoo-snippet is-alt-surface o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-head">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Curriculum Disciplines</p>
+                        <h2 class="ms-odoo-title">Executive Practice Tracks</h2>
+                        <p class="ms-odoo-lead">
+                            Six core executive disciplines covering flagship topics and 2026 outlines.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ms-odoo-grid-3">
+                    <article class="ms-odoo-card">
+                        <img src="/mansmith_v2/static/src/img/track_marketing_studio_1796107698501.jpg" alt="Marketing Practice Track" class="ms-odoo-track-img img img-fluid" />
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">01 · 24 Courses</p>
+                            <h3 class="ms-odoo-card-title">Marketing</h3>
+                            <p class="ms-odoo-card-desc">Brand positioning, portfolio architecture, value-driven pricing, and consumer segmentation strategy.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <img src="/mansmith_v2/static/src/img/track_innovation_studio_1796107698505.jpg" alt="Innovation Practice Track" class="ms-odoo-track-img img img-fluid" />
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">02 · 14 Courses</p>
+                            <h3 class="ms-odoo-card-title">Innovation</h3>
+                            <p class="ms-odoo-card-desc">Value curve reconstruction, non-customer conversion playbooks, and offer validation.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <img src="/mansmith_v2/static/src/img/track_sales_management_studio_1796107698780.jpg" alt="Sales Management Practice Track" class="ms-odoo-track-img img img-fluid" />
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">03 · 10 Courses</p>
+                            <h3 class="ms-odoo-card-title">Sales Management</h3>
+                            <p class="ms-odoo-card-desc">Distribution economics, high-accountability coaching, and trade margin governance.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <img src="/mansmith_v2/static/src/img/track_sales_studio_1796107699298.jpg" alt="Sales Practice Track" class="ms-odoo-track-img img img-fluid" />
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">04 · 18 Courses</p>
+                            <h3 class="ms-odoo-card-title">Sales</h3>
+                            <p class="ms-odoo-card-desc">Buying committee alignment, value-based B2B negotiation, and multi-year account expansion.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <img src="/mansmith_v2/static/src/img/track_strategy_studio_1796107699392.jpg" alt="Strategy Practice Track" class="ms-odoo-track-img img img-fluid" />
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">05 · 16 Courses</p>
+                            <h3 class="ms-odoo-card-title">Strategy</h3>
+                            <p class="ms-odoo-card-desc">The Reasoning Stack, business model pivots, and capital &amp; portfolio focus.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <img src="/mansmith_v2/static/src/img/track_entrepreneurship_studio_1796107700940.jpg" alt="Entrepreneurship Practice Track" class="ms-odoo-track-img img img-fluid" />
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">06 · 12 Courses</p>
+                            <h3 class="ms-odoo-card-title">Entrepreneurship</h3>
+                            <p class="ms-odoo-card-desc">Opportunity spotting, resilient business model design, and 90-day commercial execution.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- 7. Mansmith Training Group -->
+    <template id="s_ms_training_group" name="Mansmith Training Group">
+        <section
+            id="ms-training-group"
+            data-snippet="s_ms_training_group"
+            data-name="Mansmith Training Group"
+            class="ms-odoo-snippet o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-head">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Mansmith Learning Ecosystem</p>
+                        <h2 class="ms-odoo-title">Mansmith Training Group</h2>
+                        <p class="ms-odoo-lead">
+                            Five specialized training institutions serving enterprise teams,
+                            innovation hubs, growing SMEs, and next-generation leaders.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ms-odoo-grid-3">
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_c9c7fa94.png" alt="In-House Seminar" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">01 · Enterprise Advisory</p>
+                            <h3 class="ms-odoo-card-title">In-House Seminar</h3>
+                            <p class="ms-odoo-card-desc">Over 1,000 companies helped by Mansmith top notch speakers.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_16d25633.png" alt="Continuum Academy Inc." class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">02 · Innovation Hub</p>
+                            <h3 class="ms-odoo-card-title">Continuum Academy Inc.</h3>
+                            <p class="ms-odoo-card-desc">Business Model and Innovation Hub of Mansmith.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_67c34016.png" alt="Day 8 Business Academy" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">03 · SME Learning Platform</p>
+                            <h3 class="ms-odoo-card-title">Day 8 Business Academy</h3>
+                            <p class="ms-odoo-card-desc">Subscription-based platform for SMEs looking for affordable, high-impact online business courses.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_1e90e55b.png" alt="Sensei Academy" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">04 · Next-Gen Readiness</p>
+                            <h3 class="ms-odoo-card-title">Sensei Academy</h3>
+                            <p class="ms-odoo-card-desc">Offering classes not usually taught in schools for high school and college students.</p>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-logo-stage">
+                            <img src="/mansmith_v2/static/src/img/media/image_27403a09.png" alt="Coach Institute" class="img img-fluid" />
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">05 · Corporate Achievers</p>
+                            <h3 class="ms-odoo-card-title">Coach Institute</h3>
+                            <p class="ms-odoo-card-desc">Change management, people management, customer service, presentation skills, and more.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- 8. Mentor Books Showcase -->
+    <template id="s_ms_books_showcase" name="Mansmith Books Showcase">
+        <section
+            id="ms-books"
+            data-snippet="s_ms_books_showcase"
+            data-name="Mansmith Books Showcase"
+            class="ms-odoo-snippet is-alt-surface o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-split">
+                    <div class="ms-odoo-book-frame">
+                        <img
+                            src="/mansmith_v2/static/src/img/mansmith_books_collection_podium_1796374121690.jpg"
+                            alt="Stacked Mansmith and Fielders mentor books collection"
+                            class="img img-fluid"
+                        />
+                    </div>
+                    <div>
+                        <p class="ms-odoo-eyebrow">Mansmith Mentor Editions</p>
+                        <h2 class="ms-odoo-title">Favorite Books by Mansmith Mentors, Now Available Online</h2>
+                        <p class="ms-odoo-lead">
+                            Order printed copies of bestselling Mansmith books on marketing, sales,
+                            innovation, and entrepreneurship via our official Shopee store.
+                        </p>
+                        <ul class="ms-odoo-cat-list">
+                            <li><strong>Marketing</strong><span>Principles &amp; Practices in Marketing · The 8 P's of Marketing</span></li>
+                            <li><strong>Sales &amp; Trade</strong><span>Key Account Management · Trade Marketing · Distributor Management</span></li>
+                            <li><strong>Innovation</strong><span>The Mavericks · The Rainmakers · Marketing Breakthroughs</span></li>
+                            <li><strong>Entrepreneurship</strong><span>RISING · The WE Entrepreneur · Entrepreneurship</span></li>
+                        </ul>
+                        <div class="ms-odoo-actions">
+                            <a href="/mansmith/3d#books" class="ms-odoo-btn-gold">Open 3D Book Store</a>
+                            <a
+                                href="https://shopee.ph/search?keyword=Mansmith%20and%20Fielders%20Books"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="ms-odoo-btn-outline"
+                            >Buy on Shopee</a>
+                            <a href="#ms-contact" class="ms-odoo-btn-outline">Bulk Team Orders</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- 9. Partners Grid -->
+    <template id="s_ms_partners" name="Mansmith Partners">
+        <section
+            id="ms-partners"
+            data-snippet="s_ms_partners"
+            data-name="Mansmith Partners"
+            class="ms-odoo-snippet o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-head">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Strategic Alliances · Official Ecosystem</p>
+                        <h2 class="ms-odoo-title">Yearlong, Institutional &amp; Media Partners</h2>
+                        <p class="ms-odoo-lead">
+                            Trusted Philippine enterprises, commercial institutions, and national
+                            newsrooms collaborating with Mansmith to advance marketing and leadership excellence.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ms-odoo-partner-group">
+                    <h3 class="ms-odoo-partner-heading">Yearlong Platinum Partners</h3>
+                    <div class="ms-odoo-grid-4">
+                        <div class="ms-odoo-partner-meta">
+                            <div class="ms-odoo-partner-plinth">
+                                <div class="ms-odoo-partner-crop" style="width:144px;height:61px;">
+                                    <img src="/mansmith_v2/static/src/img/partners_logos_sheet.png" alt="Bayad" style="width:1204px;height:543px;left:-267px;top:-92px;" />
+                                </div>
+                            </div>
+                            <strong>Bayad</strong><span>Digital Payments &amp; FinTech</span>
+                        </div>
+                        <div class="ms-odoo-partner-meta">
+                            <div class="ms-odoo-partner-plinth">
+                                <div class="ms-odoo-partner-crop" style="width:64px;height:64px;">
+                                    <img src="/mansmith_v2/static/src/img/partners_logos_sheet.png" alt="Doña Elena" style="width:1124px;height:507px;left:-429px;top:-84px;" />
+                                </div>
+                            </div>
+                            <strong>Doña Elena</strong><span>Consumer Food &amp; Heritage</span>
+                        </div>
+                        <div class="ms-odoo-partner-meta">
+                            <div class="ms-odoo-partner-plinth">
+                                <div class="ms-odoo-partner-crop" style="width:112px;height:67px;">
+                                    <img src="/mansmith_v2/static/src/img/partners_logos_sheet.png" alt="Gardenia" style="width:1121px;height:506px;left:-552px;top:-80px;" />
+                                </div>
+                            </div>
+                            <strong>Gardenia</strong><span>FMCG &amp; Food Manufacturing</span>
+                        </div>
+                        <div class="ms-odoo-partner-meta">
+                            <div class="ms-odoo-partner-plinth">
+                                <div class="ms-odoo-partner-crop" style="width:164px;height:46px;">
+                                    <img src="/mansmith_v2/static/src/img/partners_logos_sheet.png" alt="GCash" style="width:1317px;height:595px;left:-836px;top:-111px;" />
+                                </div>
+                            </div>
+                            <strong>GCash</strong><span>Mobile Wallet &amp; Financial Services</span>
+                        </div>
+                        <div class="ms-odoo-partner-meta">
+                            <div class="ms-odoo-partner-plinth">
+                                <div class="ms-odoo-partner-crop" style="width:208px;height:27px;">
+                                    <img src="/mansmith_v2/static/src/img/partners_logos_sheet.png" alt="Unitrade Merchandise, Inc." style="width:966px;height:436px;left:-184px;top:-187px;" />
+                                </div>
+                            </div>
+                            <strong>Unitrade Merchandise, Inc.</strong><span>Trade &amp; Enterprise Distribution</span>
+                        </div>
+                        <div class="ms-odoo-partner-meta">
+                            <div class="ms-odoo-partner-plinth">
+                                <div class="ms-odoo-partner-crop" style="width:158px;height:53px;">
+                                    <img src="/mansmith_v2/static/src/img/partners_logos_sheet.png" alt="NutriAsia" style="width:1191px;height:537px;left:-508px;top:-210px;" />
+                                </div>
+                            </div>
+                            <strong>NutriAsia</strong><span>Consumer Brands &amp; Food</span>
+                        </div>
+                        <div class="ms-odoo-partner-meta">
+                            <div class="ms-odoo-partner-plinth">
+                                <div class="ms-odoo-partner-crop" style="width:72px;height:63px;">
+                                    <img src="/mansmith_v2/static/src/img/partners_logos_sheet.png" alt="Orocan" style="width:1188px;height:536px;left:-694px;top:-215px;" />
+                                </div>
+                            </div>
+                            <strong>Orocan</strong><span>Home &amp; Durable Consumer Goods</span>
+                        </div>
+                        <div class="ms-odoo-partner-meta">
+                            <div class="ms-odoo-partner-plinth">
+                                <div class="ms-odoo-partner-crop" style="width:122px;height:63px;">
+                                    <img src="/mansmith_v2/static/src/img/partners_logos_sheet.png" alt="Shakey's" style="width:1231px;height:556px;left:-838px;top:-220px;" />
+                                </div>
+                            </div>
+                            <strong>Shakey's</strong><span>Hospitality &amp; Quick-Service Retail</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ms-odoo-grid-2">
+                    <div class="ms-odoo-partner-group">
+                        <h3 class="ms-odoo-partner-heading">Institutional Partners</h3>
+                        <div class="ms-odoo-grid-2">
+                            <div class="ms-odoo-partner-meta">
+                                <div class="ms-odoo-partner-plinth">
+                                    <div class="ms-odoo-partner-crop" style="width:168px;height:43px;">
+                                        <img src="/mansmith_v2/static/src/img/partners_logos_sheet.png" alt="Abenson" style="width:1270px;height:573px;left:-453px;top:-379px;" />
+                                    </div>
+                                </div>
+                                <strong>Abenson</strong><span>Omnichannel Appliance &amp; Tech Retail</span>
+                            </div>
+                            <div class="ms-odoo-partner-meta">
+                                <div class="ms-odoo-partner-plinth">
+                                    <div class="ms-odoo-partner-crop" style="width:138px;height:50px;">
+                                        <img src="/mansmith_v2/static/src/img/partners_logos_sheet.png" alt="Waters Philippines" style="width:1393px;height:628px;left:-722px;top:-417px;" />
+                                    </div>
+                                </div>
+                                <strong>Waters Philippines</strong><span>Home Wellness &amp; Direct Sales</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ms-odoo-partner-group">
+                        <h3 class="ms-odoo-partner-heading">Print Media Partner</h3>
+                        <div class="ms-odoo-grid-2">
+                            <div class="ms-odoo-partner-meta">
+                                <div class="ms-odoo-partner-plinth">
+                                    <div class="ms-odoo-partner-crop" style="width:138px;height:52px;">
+                                        <img src="/mansmith_v2/static/src/img/partners_logos_sheet.png" alt="Philippine Daily Inquirer" style="width:1465px;height:661px;left:-532px;top:-590px;" />
+                                    </div>
+                                </div>
+                                <strong>Philippine Daily Inquirer</strong><span>National Print Journalism</span>
+                            </div>
+                            <div class="ms-odoo-partner-meta">
+                                <div class="ms-odoo-partner-plinth">
+                                    <div class="ms-odoo-partner-crop" style="width:176px;height:29px;">
+                                        <img src="/mansmith_v2/static/src/img/partners_logos_sheet.png" alt="INQUIRER.NET" style="width:1513px;height:683px;left:-761px;top:-622px;" />
+                                    </div>
+                                </div>
+                                <strong>INQUIRER.NET</strong><span>Digital News &amp; Business Media</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- 10. Contact & Program Inquiry Desk -->
+    <template id="s_ms_contact" name="Mansmith Contact Desk">
+        <section
+            id="ms-contact"
+            data-snippet="s_ms_contact"
+            data-name="Mansmith Contact Desk"
+            class="ms-odoo-snippet is-alt-surface o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-split">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Corporate Advisory &amp; Registrations</p>
+                        <h2 class="ms-odoo-title">Speak with the Mansmith Desk</h2>
+                        <p class="ms-odoo-lead">
+                            Coordinate group enrollments for the 2026 Prosperity Forum,
+                            design a private in-house leadership sprint, or explore custom
+                            corporate training cohorts for your organization.
+                        </p>
+                        <div class="ms-odoo-actions">
+                            <a href="/contactus" class="ms-odoo-btn-gold">Open Inquiry Form</a>
+                            <a href="mailto:info@mansmith.net" class="ms-odoo-btn-outline">Email info@mansmith.net</a>
+                        </div>
+                    </div>
+
+                    <div class="ms-odoo-contact-grid">
+                        <a href="tel:+639176271888" class="ms-odoo-contact-card">
+                            <strong>0917 627 1888</strong>
+                            <span>Globe</span>
+                        </a>
+                        <a href="tel:+639188116888" class="ms-odoo-contact-card">
+                            <strong>0918 811 6888</strong>
+                            <span>Smart</span>
+                        </a>
+                        <a href="tel:+639176271880" class="ms-odoo-contact-card">
+                            <strong>0917-627-1880</strong>
+                            <span>Program Desk</span>
+                        </a>
+                        <a href="mailto:info@mansmith.net" class="ms-odoo-contact-card">
+                            <strong>info@mansmith.net</strong>
+                            <span>Email</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

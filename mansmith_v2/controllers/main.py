@@ -30,10 +30,10 @@ def _load_templates_json():
 
 
 class MansmithWebsiteController(http.Controller):
-    @http.route("/mansmith", type="http", auth="public", website=True, sitemap=True)
-    def mansmith_showcase(self, **kwargs):
+    @http.route("/mansmith/3d", type="http", auth="public", website=True, sitemap=True)
+    def mansmith_showcase_3d(self, **kwargs):
         return request.render(
-            "mansmith_v2.showcase_page",
+            "mansmith_v2.showcase_3d_page",
             {
                 "templates_json": _load_templates_json(),
             },

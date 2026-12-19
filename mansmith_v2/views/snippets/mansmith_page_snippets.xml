@@ -1,0 +1,866 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ==================== ABOUT US ==================== -->
+    <template id="s_ms_about_hero" name="Mansmith About Us Hero">
+        <section
+            id="ms-about-hero"
+            data-snippet="s_ms_about_hero"
+            data-name="Mansmith About Us Hero"
+            class="ms-odoo-snippet o_colored_level"
+        >
+            <div class="ms-odoo-grid-bg" aria-hidden="true"></div>
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-subnav">
+                    <a href="/mansmith">Home</a>
+                    <a href="/mansmith/who-we-are">Who We Are (35-Slide Deck)</a>
+                    <a href="/mansmith/conferences">Conferences</a>
+                    <a href="/mansmith/awards">Awards</a>
+                </div>
+                <div class="ms-odoo-split">
+                    <div>
+                        <p class="ms-odoo-eyebrow">About Mansmith and Fielders, Inc.</p>
+                        <h1 class="ms-odoo-hero-title">
+                            Inspiring Purpose. <span class="ms-odoo-gold">Empowering Proficiencies.</span>
+                        </h1>
+                        <p class="ms-odoo-lead">
+                            Established in 1990, Mansmith and Fielders, Inc. is the leading
+                            training and consultancy company in the Philippines offering the
+                            widest range of marketing, sales, strategy, and innovation courses in Asia.
+                        </p>
+                        <div class="ms-odoo-actions">
+                            <a href="/mansmith/who-we-are" class="ms-odoo-btn-gold">View 35-Slide Profile</a>
+                            <a href="/contactus" class="ms-odoo-btn-outline">Contact Advisory Desk</a>
+                        </div>
+                    </div>
+                    <div class="ms-odoo-media-frame">
+                        <img
+                            src="/mansmith_v2/static/src/img/about_workshop_collage.png"
+                            alt="Mansmith and Fielders executive workshops collage"
+                            class="img img-fluid"
+                        />
+                    </div>
+                </div>
+
+                <div class="ms-odoo-stats-row">
+                    <div class="ms-odoo-stat-box"><strong>1990</strong><span>Established</span></div>
+                    <div class="ms-odoo-stat-box"><strong>Philippines · Asia</strong><span>Headquarters &amp; Reach</span></div>
+                    <div class="ms-odoo-stat-box"><strong>Practitioners</strong><span>Faculty Model</span></div>
+                    <div class="ms-odoo-stat-box"><strong>4 Disciplines</strong><span>Marketing, Sales, Strategy &amp; Innovation</span></div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_ms_about_methodology_values" name="Mansmith Methodology &amp; Values">
+        <section
+            id="ms-about-values"
+            data-snippet="s_ms_about_methodology_values"
+            data-name="Mansmith Methodology &amp; Values"
+            class="ms-odoo-snippet is-alt-surface o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-head">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Learning Design Methodology</p>
+                        <h2 class="ms-odoo-title">Four Pillars of Executive Learning</h2>
+                    </div>
+                </div>
+                <div class="ms-odoo-grid-4">
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <span class="ms-odoo-num-badge">01</span>
+                        <p class="ms-odoo-card-kicker">Frameworks</p>
+                        <h3 class="ms-odoo-card-title">Abstract-conceptual</h3>
+                        <p class="ms-odoo-card-desc">Grounded frameworks, strategic models, and structured decision principles.</p>
+                    </div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <span class="ms-odoo-num-badge">02</span>
+                        <p class="ms-odoo-card-kicker">Case Mapping</p>
+                        <h3 class="ms-odoo-card-title">Visual</h3>
+                        <p class="ms-odoo-card-desc">Structured case visuals, diagrams, and practical market illustrations.</p>
+                    </div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <span class="ms-odoo-num-badge">03</span>
+                        <p class="ms-odoo-card-kicker">Dialogue</p>
+                        <h3 class="ms-odoo-card-title">Auditory</h3>
+                        <p class="ms-odoo-card-desc">Interactive facilitator-practitioner lectures and guided executive dialogue.</p>
+                    </div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <span class="ms-odoo-num-badge">04</span>
+                        <p class="ms-odoo-card-kicker">Application</p>
+                        <h3 class="ms-odoo-card-title">Learning-by-doing</h3>
+                        <p class="ms-odoo-card-desc">Hands-on workshops, simulations, and industry-ready action plans.</p>
+                    </div></article>
+                </div>
+
+                <div class="ms-odoo-head" style="margin-top:3.5rem;">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Our Core Values · LEADS</p>
+                        <h2 class="ms-odoo-title">Principles That Guide Every Engagement</h2>
+                    </div>
+                </div>
+                <div class="ms-odoo-grid-3">
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <span class="ms-odoo-num-badge">L</span>
+                        <h3 class="ms-odoo-card-title">Leadership &amp; Integrity</h3>
+                        <p class="ms-odoo-card-desc">A role model in the field of business education. Respected and trusted by clients to maintain confidentiality of information.</p>
+                    </div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <span class="ms-odoo-num-badge">E</span>
+                        <h3 class="ms-odoo-card-title">Excellence</h3>
+                        <p class="ms-odoo-card-desc">Always ahead of the curve. Consistently better than competition in teachings, service and output/results.</p>
+                    </div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <span class="ms-odoo-num-badge">A</span>
+                        <h3 class="ms-odoo-card-title">Agility</h3>
+                        <p class="ms-odoo-card-desc">Fast, flexible, constantly anticipating and adapting to changes in the marketplace.</p>
+                    </div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <span class="ms-odoo-num-badge">D</span>
+                        <h3 class="ms-odoo-card-title">Discovering</h3>
+                        <p class="ms-odoo-card-desc">Continually updating learnings and course offerings. Curious about marketplace changes and how they impact clients.</p>
+                    </div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <span class="ms-odoo-num-badge">S</span>
+                        <h3 class="ms-odoo-card-title">Sharing</h3>
+                        <p class="ms-odoo-card-desc">A genuine love for sharing knowledge and desire to improve the lives of others.</p>
+                    </div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <span class="ms-odoo-num-badge">VM</span>
+                        <h3 class="ms-odoo-card-title">Vision &amp; Mission</h3>
+                        <p class="ms-odoo-card-desc">Inspiring purpose, empowering proficiencies, and transforming people into a highly valued human resource base for globally competitive organizations.</p>
+                    </div></article>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_ms_about_leadership_speakers" name="Mansmith Partners &amp; Speakers">
+        <section
+            id="ms-about-leadership"
+            data-snippet="s_ms_about_leadership_speakers"
+            data-name="Mansmith Partners &amp; Speakers"
+            class="ms-odoo-snippet o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-head">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Managing Partners</p>
+                        <h2 class="ms-odoo-title">Executive Leadership</h2>
+                    </div>
+                </div>
+                <div class="ms-odoo-grid-2">
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-portrait-wrap">
+                            <img src="/mansmith_v2/static/src/img/about_partners_portraits.png" alt="Josiah Go" class="ms-odoo-partner-sprite is-josiah"/>
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Innovation &amp; Market Strategy</p>
+                            <h3 class="ms-odoo-card-title">Josiah Go</h3>
+                            <p class="ms-odoo-card-desc">Chairman and Chief Innovation Strategist — Guiding C-suite leaders across Asia on market-driving innovation, business models, and competitive strategy.</p>
+                        </div>
+                    </article>
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-portrait-wrap">
+                            <img src="/mansmith_v2/static/src/img/about_partners_portraits.png" alt="Chiqui Escareal-Go" class="ms-odoo-partner-sprite is-chiqui"/>
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Behavioral &amp; Consumer Strategy</p>
+                            <h3 class="ms-odoo-card-title">Chiqui Escareal-Go</h3>
+                            <p class="ms-odoo-card-desc">CEO and Chief Behavioral Strategist — Translating deep consumer behavior and organizational insight into high-impact executive capability.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="ms-odoo-head" style="margin-top:3.5rem;">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Speakers Bureau</p>
+                        <h2 class="ms-odoo-title">Senior Chief Strategists</h2>
+                    </div>
+                </div>
+                <div class="ms-odoo-grid-4">
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-portrait-wrap">
+                            <img src="/mansmith_v2/static/src/img/about_speakers_portraits.png" alt="Quennie Cua" class="ms-odoo-speaker-sprite is-r1-c1"/>
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <h3 class="ms-odoo-card-title">Quennie Cua</h3>
+                            <p class="ms-odoo-card-desc">Chief Marketing Strategist</p>
+                        </div>
+                    </article>
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-portrait-wrap">
+                            <img src="/mansmith_v2/static/src/img/about_speakers_portraits.png" alt="Ronnie Traballo" class="ms-odoo-speaker-sprite is-r1-c2"/>
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <h3 class="ms-odoo-card-title">Ronnie Traballo</h3>
+                            <p class="ms-odoo-card-desc">Chief Sales Strategist</p>
+                        </div>
+                    </article>
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-portrait-wrap">
+                            <img src="/mansmith_v2/static/src/img/about_speakers_portraits.png" alt="Gary De Ocampo" class="ms-odoo-speaker-sprite is-r1-c3"/>
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <h3 class="ms-odoo-card-title">Gary De Ocampo</h3>
+                            <p class="ms-odoo-card-desc">Chief Insight Strategist</p>
+                        </div>
+                    </article>
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-portrait-wrap">
+                            <img src="/mansmith_v2/static/src/img/about_speakers_portraits.png" alt="Malu Dy Buncio" class="ms-odoo-speaker-sprite is-r1-c4"/>
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <h3 class="ms-odoo-card-title">Malu Dy Buncio</h3>
+                            <p class="ms-odoo-card-desc">Chief Business Development Strategist</p>
+                        </div>
+                    </article>
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-portrait-wrap">
+                            <img src="/mansmith_v2/static/src/img/about_speakers_portraits.png" alt="Donald Patrick Lim" class="ms-odoo-speaker-sprite is-r2-c1"/>
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <h3 class="ms-odoo-card-title">Donald Patrick Lim</h3>
+                            <p class="ms-odoo-card-desc">Chief Digital Marketing Strategist</p>
+                        </div>
+                    </article>
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-portrait-wrap">
+                            <img src="/mansmith_v2/static/src/img/about_speakers_portraits.png" alt="Albet Buddahim" class="ms-odoo-speaker-sprite is-r2-c2"/>
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <h3 class="ms-odoo-card-title">Albet Buddahim</h3>
+                            <p class="ms-odoo-card-desc">Chief Marketing Capability Strategist</p>
+                        </div>
+                    </article>
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-portrait-wrap">
+                            <img src="/mansmith_v2/static/src/img/about_speakers_portraits.png" alt="Ramon Barredo" class="ms-odoo-speaker-sprite is-r2-c3"/>
+                        </div>
+                        <div class="ms-odoo-card-pad">
+                            <h3 class="ms-odoo-card-title">Ramon Barredo</h3>
+                            <p class="ms-odoo-card-desc">Chief Alliance Strategist</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- ==================== WHO WE ARE ==================== -->
+    <template id="s_ms_who_hero" name="Mansmith Who We Are Hero">
+        <section
+            id="ms-who-hero"
+            data-snippet="s_ms_who_hero"
+            data-name="Mansmith Who We Are Hero"
+            class="ms-odoo-snippet o_colored_level"
+        >
+            <div class="ms-odoo-grid-bg" aria-hidden="true"></div>
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-split">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Official Institutional Profile · Who We Are</p>
+                        <h1 class="ms-odoo-hero-title">
+                            4I's Advocacies &amp; <span class="ms-odoo-gold">35-Page Profile</span>
+                        </h1>
+                        <p class="ms-odoo-lead">
+                            Explore Mansmith and Fielders, Inc.’s 12 national advocacies across
+                            innovation, mentorship, SME education, youth capability, philanthropic
+                            publishing, and primary industry research.
+                        </p>
+                        <div class="ms-odoo-actions">
+                            <a href="/mansmith_v2/static/src/doc/Mansmith_-_Who_We_Are_3fb031ca.pdf" target="_blank" rel="noopener noreferrer" class="ms-odoo-btn-gold">Open Full PDF (35 Pages)</a>
+                            <a href="/mansmith/about-us" class="ms-odoo-btn-outline">Back to About Us</a>
+                        </div>
+                    </div>
+                    <div class="ms-odoo-media-frame">
+                        <img src="/mansmith_v2/static/src/img/who_we_are/slide-01.jpg" alt="Mansmith Who We Are Slide 01 Cover" class="img img-fluid"/>
+                    </div>
+                </div>
+                <div class="ms-odoo-stats-row">
+                    <div class="ms-odoo-stat-box"><strong>1990</strong><span>Established</span></div>
+                    <div class="ms-odoo-stat-box"><strong>35</strong><span>Official Deck Pages</span></div>
+                    <div class="ms-odoo-stat-box"><strong>12</strong><span>National Advocacies</span></div>
+                    <div class="ms-odoo-stat-box"><strong>4</strong><span>Facilitating Partners</span></div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_ms_who_partners_advocacies" name="Mansmith Key Partners &amp; Advocacies">
+        <section
+            id="ms-who-advocacies"
+            data-snippet="s_ms_who_partners_advocacies"
+            data-name="Mansmith Key Partners &amp; Advocacies"
+            class="ms-odoo-snippet is-alt-surface o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-head">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Key Facilitating Partners</p>
+                        <h2 class="ms-odoo-title">Four Principal Faculty Mentors</h2>
+                    </div>
+                </div>
+                <div class="ms-odoo-grid-4">
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-portrait-wrap is-photo"><img src="/mansmith_v2/static/src/img/who_we_are/partner-josiah.jpg" alt="Josiah Go"/></div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">01 · Chairman</p>
+                            <h3 class="ms-odoo-card-title">Josiah Go</h3>
+                            <p class="ms-odoo-card-desc">Chief Innovation Strategist · Author of 19 bestselling marketing books.</p>
+                        </div>
+                    </article>
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-portrait-wrap is-photo"><img src="/mansmith_v2/static/src/img/who_we_are/partner-chiqui.jpg" alt="Chiqui Escareal-Go"/></div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">02 · CEO</p>
+                            <h3 class="ms-odoo-card-title">Chiqui Escareal-Go</h3>
+                            <p class="ms-odoo-card-desc">Chief Behavioral Strategist · ASEAN Women Entrepreneurs Network Awardee.</p>
+                        </div>
+                    </article>
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-portrait-wrap is-photo"><img src="/mansmith_v2/static/src/img/who_we_are/partner-rowen.jpg" alt="Rowen Untivero"/></div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">03 · Principal</p>
+                            <h3 class="ms-odoo-card-title">Rowen Untivero</h3>
+                            <p class="ms-odoo-card-desc">Principal Strategist &amp; Sales Mentor · Former Country Manager, Alcatel.</p>
+                        </div>
+                    </article>
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-portrait-wrap is-photo"><img src="/mansmith_v2/static/src/img/who_we_are/partner-emilio.jpg" alt="Emilio Macasaet III"/></div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">04 · Principal</p>
+                            <h3 class="ms-odoo-card-title">Emilio Macasaet III</h3>
+                            <p class="ms-odoo-card-desc">Principal Strategist &amp; Sales Leadership · Former VP Sales, RFM.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="ms-odoo-head" style="margin-top:3.5rem;">
+                    <div>
+                        <p class="ms-odoo-eyebrow">12 National Advocacies</p>
+                        <h2 class="ms-odoo-title">Institutional Impact Pillars</h2>
+                    </div>
+                </div>
+                <div class="ms-odoo-grid-3">
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad"><span class="ms-odoo-num-badge">01</span><h3 class="ms-odoo-card-title">Mansmith Innovation Awards</h3><p class="ms-odoo-card-desc">Celebrating Filipino innovators transforming industries locally and globally, endorsed by DTI, Go Negosyo, and PCCI.</p></div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad"><span class="ms-odoo-num-badge">02</span><h3 class="ms-odoo-card-title">Mansmith YMMA</h3><p class="ms-odoo-card-desc">Recognizing top young Filipino marketing, sales, and entrepreneurial rockstars aged 35 and below.</p></div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad"><span class="ms-odoo-num-badge">03</span><h3 class="ms-odoo-card-title">Conferences</h3><p class="ms-odoo-card-desc">Large-scale practitioner summits uniting CEO thought leaders, founders, and displaced professionals.</p></div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad"><span class="ms-odoo-num-badge">04</span><h3 class="ms-odoo-card-title">Day 8 Business Academy</h3><p class="ms-odoo-card-desc">Accessible 24/7 digital learning platform with 13 mentors and 90+ business videos for SMEs.</p></div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad"><span class="ms-odoo-num-badge">05</span><h3 class="ms-odoo-card-title">SENSEI for High School</h3><p class="ms-odoo-card-desc">Six youth capability tracks equipping students with persuasion, innovation, and leadership skills.</p></div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad"><span class="ms-odoo-num-badge">06</span><h3 class="ms-odoo-card-title">Mansmith Books (100% Charity)</h3><p class="ms-odoo-card-desc">Since 1992, 100% of book proceeds have supported charitable causes across the Philippines.</p></div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad"><span class="ms-odoo-num-badge">07</span><h3 class="ms-odoo-card-title">Advanced Courses</h3><p class="ms-odoo-card-desc">Eight specialized executive innovation courses spanning business models, channels, and services.</p></div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad"><span class="ms-odoo-num-badge">08</span><h3 class="ms-odoo-card-title">Government &amp; NGO Mentoring</h3><p class="ms-odoo-card-desc">Public-private forums with DTI, IPOPHL, and DOST MIMAROPA supporting MSMEs and inventors.</p></div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad"><span class="ms-odoo-num-badge">09</span><h3 class="ms-odoo-card-title">Business Model Course</h3><p class="ms-odoo-card-desc">55 4K videos featuring 16 C-suite executives — funding 1,200 DTI counselor scholarships.</p></div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad"><span class="ms-odoo-num-badge">10</span><h3 class="ms-odoo-card-title">Free Marketing Mentoring</h3><p class="ms-odoo-card-desc">Pro bono 30-minute 1-on-1 Marketing Rescue consultations via Zoom for MSMEs.</p></div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad"><span class="ms-odoo-num-badge">11</span><h3 class="ms-odoo-card-title">Honoring Senior Mentors (MMMA)</h3><p class="ms-odoo-card-desc">Recognizing senior marketing executives who directly mentored winning YMMA awardees.</p></div></article>
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad"><span class="ms-odoo-num-badge">12</span><h3 class="ms-odoo-card-title">Primary SME Surveys</h3><p class="ms-odoo-card-desc">Day 8 research measuring business continuity, mental health, and resilience among ~300 SMEs.</p></div></article>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="s_ms_who_slides_deck" name="Mansmith 35-Slide Deck Gallery">
+        <section
+            id="ms-who-slides"
+            data-snippet="s_ms_who_slides_deck"
+            data-name="Mansmith 35-Slide Deck Gallery"
+            class="ms-odoo-snippet o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-head">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Official Deck Archive</p>
+                        <h2 class="ms-odoo-title">Complete 35-Slide Presentation</h2>
+                        <p class="ms-odoo-lead">Click any slide to open the full-resolution image, or download the complete PDF deck.</p>
+                    </div>
+                    <a href="/mansmith_v2/static/src/doc/Mansmith_-_Who_We_Are_3fb031ca.pdf" target="_blank" rel="noopener noreferrer" class="ms-odoo-btn-gold">Download PDF</a>
+                </div>
+                <div class="ms-odoo-grid-4">
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-01.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-01.jpg" alt="Slide 01"/><span>Slide 01 · Profile Cover</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-02.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-02.jpg" alt="Slide 02"/><span>Slide 02 · 4I's Framework</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-03.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-03.jpg" alt="Slide 03"/><span>Slide 03 · Core Values (LEADS)</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-04.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-04.jpg" alt="Slide 04"/><span>Slide 04 · Advocacy 01 Title</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-05.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-05.jpg" alt="Slide 05"/><span>Slide 05 · Innovation Awards</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-06.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-06.jpg" alt="Slide 06"/><span>Slide 06 · Advocacy 02 Title</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-07.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-07.jpg" alt="Slide 07"/><span>Slide 07 · 14th YMMA Showcase</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-08.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-08.jpg" alt="Slide 08"/><span>Slide 08 · Advocacy 03 Title</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-09.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-09.jpg" alt="Slide 09"/><span>Slide 09 · Cutback to Comeback</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-10.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-10.jpg" alt="Slide 10"/><span>Slide 10 · 17 CEOs Conference</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-11.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-11.jpg" alt="Slide 11"/><span>Slide 11 · Advocacy 04 Title</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-12.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-12.jpg" alt="Slide 12"/><span>Slide 12 · 13 Day 8 Mentors</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-13.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-13.jpg" alt="Slide 13"/><span>Slide 13 · Day 8 Course Catalog</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-14.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-14.jpg" alt="Slide 14"/><span>Slide 14 · Advocacy 05 Title</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-15.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-15.jpg" alt="Slide 15"/><span>Slide 15 · SENSEI Academy</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-16.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-16.jpg" alt="Slide 16"/><span>Slide 16 · Advocacy 06 Title</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-17.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-17.jpg" alt="Slide 17"/><span>Slide 17 · Charity Books</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-18.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-18.jpg" alt="Slide 18"/><span>Slide 18 · Free #EntrepRescue</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-19.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-19.jpg" alt="Slide 19"/><span>Slide 19 · Advocacy 07 Title</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-20.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-20.jpg" alt="Slide 20"/><span>Slide 20 · 8 Innovation Courses</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-21.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-21.jpg" alt="Slide 21"/><span>Slide 21 · Advocacy 08 Title</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-22.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-22.jpg" alt="Slide 22"/><span>Slide 22 · DTI, IPOPHL &amp; DOST</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-23.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-23.jpg" alt="Slide 23"/><span>Slide 23 · Advocacy 09 Title</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-24.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-24.jpg" alt="Slide 24"/><span>Slide 24 · Business Model Course</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-25.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-25.jpg" alt="Slide 25"/><span>Slide 25 · 1st BM Conference</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-26.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-26.jpg" alt="Slide 26"/><span>Slide 26 · 11-Block Map</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-27.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-27.jpg" alt="Slide 27"/><span>Slide 27 · Scholarship Pipeline</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-28.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-28.jpg" alt="Slide 28"/><span>Slide 28 · Advocacy 10 Title</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-29.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-29.jpg" alt="Slide 29"/><span>Slide 29 · Marketing Rescue</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-30.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-30.jpg" alt="Slide 30"/><span>Slide 30 · Advocacy 11 Title</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-31.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-31.jpg" alt="Slide 31"/><span>Slide 31 · MMMA Honorees</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-32.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-32.jpg" alt="Slide 32"/><span>Slide 32 · Advocacy 12 Title</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-33.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-33.jpg" alt="Slide 33"/><span>Slide 33 · SME Resilience Survey</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-34.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-34.jpg" alt="Slide 34"/><span>Slide 34 · Key Partners</span></a>
+                    <a class="ms-odoo-slide-card" href="/mansmith_v2/static/src/img/who_we_are/slide-35.jpg" target="_blank"><img src="/mansmith_v2/static/src/img/who_we_are/slide-35.jpg" alt="Slide 35"/><span>Slide 35 · IP Notice</span></a>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- ==================== CONFERENCES PAGE HERO ==================== -->
+    <template id="s_ms_conferences_hero" name="Mansmith Conferences Hero">
+        <section
+            id="ms-conferences-hero"
+            data-snippet="s_ms_conferences_hero"
+            data-name="Mansmith Conferences Hero"
+            class="ms-odoo-snippet is-alt-surface o_colored_level"
+        >
+            <div class="ms-odoo-grid-bg" aria-hidden="true"></div>
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-split">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Annual Executive Gatherings</p>
+                        <h1 class="ms-odoo-hero-title">Flagship <span class="ms-odoo-gold">Conferences</span></h1>
+                        <p class="ms-odoo-lead">
+                            Eight specialized annual summits connecting C-suite executives,
+                            commercial teams, MSME founders, and next-generation marketing leaders.
+                        </p>
+                        <div class="ms-odoo-actions">
+                            <a href="/contactus" class="ms-odoo-btn-gold">Sponsor or Reserve Group Seats</a>
+                            <a href="/mansmith" class="ms-odoo-btn-outline">Back to Home</a>
+                        </div>
+                    </div>
+                    <div class="ms-odoo-media-frame">
+                        <img src="/mansmith_v2/static/src/img/business_summit_stage_1796098113728.jpg" alt="Mansmith executive summit stage" class="img img-fluid"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- ==================== AWARDS PAGE HERO ==================== -->
+    <template id="s_ms_awards_hero" name="Mansmith Awards Hero">
+        <section
+            id="ms-awards-hero"
+            data-snippet="s_ms_awards_hero"
+            data-name="Mansmith Awards Hero"
+            class="ms-odoo-snippet is-alt-surface o_colored_level"
+        >
+            <div class="ms-odoo-grid-bg" aria-hidden="true"></div>
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-split">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Industry Distinctions</p>
+                        <h1 class="ms-odoo-hero-title">Mansmith <span class="ms-odoo-gold">Awards</span></h1>
+                        <p class="ms-odoo-lead">
+                            Five flagship national honors celebrating Filipino innovators,
+                            young market masters, senior mentors, purposeful entrepreneurs, and
+                            high-integrity sales leaders.
+                        </p>
+                        <div class="ms-odoo-actions">
+                            <a href="/contactus" class="ms-odoo-btn-gold">Inquire on Nominations</a>
+                            <a href="/mansmith" class="ms-odoo-btn-outline">Back to Home</a>
+                        </div>
+                    </div>
+                    <div class="ms-odoo-media-frame">
+                        <img src="/mansmith_v2/static/src/img/awards_plaques_sheet.png" alt="Mansmith awards plaques" class="img img-fluid"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- ==================== PUBLIC SCHEDULE ==================== -->
+    <template id="s_ms_public_schedule" name="Mansmith Public Schedule">
+        <section
+            id="ms-public-schedule"
+            data-snippet="s_ms_public_schedule"
+            data-name="Mansmith Public Schedule"
+            class="ms-odoo-snippet o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-head">
+                    <div>
+                        <p class="ms-odoo-eyebrow">2026 Executive Calendar</p>
+                        <h1 class="ms-odoo-hero-title">Public <span class="ms-odoo-gold">Schedule</span></h1>
+                        <p class="ms-odoo-lead">Upcoming live virtual and face-to-face executive seminars, summits, and certification tracks.</p>
+                    </div>
+                    <a href="/contactus" class="ms-odoo-btn-gold">Group Enrollment Desk</a>
+                </div>
+
+                <div class="ms-odoo-schedule-list">
+                    <article class="ms-odoo-schedule-card">
+                        <div class="ms-odoo-date-box"><span>JAN</span><strong>19</strong></div>
+                        <img src="/mansmith_v2/static/src/img/event_consumer_behavior.png" alt="Understanding Consumer Behavior" class="ms-odoo-schedule-thumb"/>
+                        <div>
+                            <p class="ms-odoo-card-kicker">Marketing · Face-to-Face · Ortigas Center, Pasig City</p>
+                            <h2 class="ms-odoo-card-title">15th Understanding Consumer Behavior and Psychology in Marketing</h2>
+                            <p class="ms-odoo-card-desc">Faculty: Chiqui Escareal-Go · 9 AM – 5 PM · Full-day seminar with lunch &amp; workbook.</p>
+                        </div>
+                        <div class="ms-odoo-price-col">
+                            <span class="ms-odoo-price">₱8,800</span>
+                            <a href="/contactus" class="ms-odoo-btn-gold">Reserve Seat</a>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-schedule-card">
+                        <div class="ms-odoo-date-box"><span>OCT</span><strong>15</strong></div>
+                        <img src="/mansmith_v2/static/src/img/business_summit_stage_1796098113728.jpg" alt="Market-Driving Innovation Summit" class="ms-odoo-schedule-thumb"/>
+                        <div>
+                            <p class="ms-odoo-card-kicker">Innovation · Makati &amp; Live Stream</p>
+                            <h2 class="ms-odoo-card-title">Market-Driving Innovation Summit</h2>
+                            <p class="ms-odoo-card-desc">Faculty: Josiah Go &amp; Chiqui Escareal-Go · 9:00 AM – 4:30 PM · Full-day pass with digital workbook.</p>
+                        </div>
+                        <div class="ms-odoo-price-col">
+                            <span class="ms-odoo-price">₱8,500</span>
+                            <a href="/contactus" class="ms-odoo-btn-gold">Reserve Seat</a>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-schedule-card">
+                        <div class="ms-odoo-date-box"><span>NOV</span><strong>12</strong></div>
+                        <img src="/mansmith_v2/static/src/img/track_sales_studio_1796107699298.jpg" alt="Strategic Key Account &amp; B2B Sales Mastery" class="ms-odoo-schedule-thumb"/>
+                        <div>
+                            <p class="ms-odoo-card-kicker">Sales · Live via Zoom · Nov 12–13</p>
+                            <h2 class="ms-odoo-card-title">Strategic Key Account &amp; B2B Sales Mastery</h2>
+                            <p class="ms-odoo-card-desc">Faculty: Mansmith Commercial Practice · 9:00 AM – 12:30 PM · 2-morning certification track.</p>
+                        </div>
+                        <div class="ms-odoo-price-col">
+                            <span class="ms-odoo-price">₱7,800</span>
+                            <a href="/contactus" class="ms-odoo-btn-gold">Reserve Seat</a>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-schedule-card">
+                        <div class="ms-odoo-date-box"><span>NOV</span><strong>19</strong></div>
+                        <img src="/mansmith_v2/static/src/img/track_sales_management_studio_1796107698780.jpg" alt="Sales Force Performance &amp; Channel Management" class="ms-odoo-schedule-thumb"/>
+                        <div>
+                            <p class="ms-odoo-card-kicker">Sales Management · Live via Zoom</p>
+                            <h2 class="ms-odoo-card-title">Sales Force Performance &amp; Channel Management</h2>
+                            <p class="ms-odoo-card-desc">Faculty: Mansmith Commercial Practice · 9:00 AM – 4:00 PM · Full-day workshop with channel toolkit.</p>
+                        </div>
+                        <div class="ms-odoo-price-col">
+                            <span class="ms-odoo-price">₱6,800</span>
+                            <a href="/contactus" class="ms-odoo-btn-gold">Reserve Seat</a>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-schedule-card">
+                        <div class="ms-odoo-date-box"><span>NOV</span><strong>24</strong></div>
+                        <img src="/mansmith_v2/static/src/img/track_strategy_studio_1796107699392.jpg" alt="Brand Positioning &amp; Product Portfolio Strategy" class="ms-odoo-schedule-thumb"/>
+                        <div>
+                            <p class="ms-odoo-card-kicker">Product Strategy · Live via Zoom</p>
+                            <h2 class="ms-odoo-card-title">Brand Positioning &amp; Product Portfolio Strategy</h2>
+                            <p class="ms-odoo-card-desc">Faculty: Chiqui Escareal-Go · 1:00 PM – 5:00 PM · Per participant · Case kit included.</p>
+                        </div>
+                        <div class="ms-odoo-price-col">
+                            <span class="ms-odoo-price">₱5,200</span>
+                            <a href="/contactus" class="ms-odoo-btn-gold">Reserve Seat</a>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-schedule-card">
+                        <div class="ms-odoo-date-box"><span>DEC</span><strong>02</strong></div>
+                        <img src="/mansmith_v2/static/src/img/prosperity-forum.jpg" alt="2026 Mansmith Prosperity Forum" class="ms-odoo-schedule-thumb"/>
+                        <div>
+                            <p class="ms-odoo-card-kicker">Leadership · Live via Zoom</p>
+                            <h2 class="ms-odoo-card-title">2026 Mansmith Prosperity Forum</h2>
+                            <p class="ms-odoo-card-desc">Faculty: Chiqui Escareal-Go &amp; Josiah Go · 1:30 PM – 5:00 PM · Per seat · Group rates available.</p>
+                        </div>
+                        <div class="ms-odoo-price-col">
+                            <span class="ms-odoo-price">₱4,500</span>
+                            <a href="/contactus" class="ms-odoo-btn-gold">Reserve Seat</a>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-schedule-card">
+                        <div class="ms-odoo-date-box"><span>DEC</span><strong>08</strong></div>
+                        <img src="/mansmith_v2/static/src/img/track_entrepreneurship_studio_1796107700940.jpg" alt="Entrepreneurial Growth &amp; Margin Blueprint" class="ms-odoo-schedule-thumb"/>
+                        <div>
+                            <p class="ms-odoo-card-kicker">Entrepreneurship · Live via Zoom</p>
+                            <h2 class="ms-odoo-card-title">Entrepreneurial Growth &amp; Margin Blueprint</h2>
+                            <p class="ms-odoo-card-desc">Faculty: Josiah Go &amp; Day 8 Faculty · 1:00 PM – 5:00 PM · Interactive half-day founder sprint.</p>
+                        </div>
+                        <div class="ms-odoo-price-col">
+                            <span class="ms-odoo-price">₱5,500</span>
+                            <a href="/contactus" class="ms-odoo-btn-gold">Reserve Seat</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- ==================== IN-HOUSE SEMINARS ==================== -->
+    <template id="s_ms_in_house" name="Mansmith In-House Seminars">
+        <section
+            id="ms-in-house"
+            data-snippet="s_ms_in_house"
+            data-name="Mansmith In-House Seminars"
+            class="ms-odoo-snippet o_colored_level"
+        >
+            <div class="ms-odoo-grid-bg" aria-hidden="true"></div>
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-split">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Customized Corporate &amp; Overseas Capability Programs</p>
+                        <h1 class="ms-odoo-hero-title">IN-<span class="ms-odoo-gold">HOUSE</span></h1>
+                        <p class="ms-odoo-lead">
+                            Mansmith and Fielders training group of companies conduct in-house
+                            training for private and public organizations (both local and overseas).
+                            Get in touch at <strong class="ms-odoo-gold">info@mansmith.net</strong>
+                            for customized frameworks tailored to your industry needs.
+                        </p>
+                        <div class="ms-odoo-actions">
+                            <a href="mailto:info@mansmith.net" class="ms-odoo-btn-gold">Email info@mansmith.net</a>
+                            <a href="/contactus" class="ms-odoo-btn-outline">Request Custom Proposal</a>
+                        </div>
+                    </div>
+                    <div class="ms-odoo-media-frame">
+                        <img src="/mansmith_v2/static/src/img/executive_boardroom_seminar_1796098113248.jpg" alt="Private Mansmith in-house boardroom seminar" class="img img-fluid"/>
+                    </div>
+                </div>
+
+                <div class="ms-odoo-head" style="margin-top:3.5rem;">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Core Commercial Modules</p>
+                        <h2 class="ms-odoo-title">Signature In-House Curriculum</h2>
+                    </div>
+                </div>
+
+                <div class="ms-odoo-grid-3">
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <span class="ms-odoo-num-badge">01</span>
+                        <p class="ms-odoo-card-kicker">Field Insights &amp; Competitive Sensing</p>
+                        <h3 class="ms-odoo-card-title">Generating Market Intelligence</h3>
+                        <p class="ms-odoo-card-desc">Equipping frontline teams to capture actionable intelligence from customers, consumers, and competitors directly in the field.</p>
+                        <ul class="ms-odoo-check-list is-positive">
+                            <li>Obtaining relevant customer, consumer, and competitor insights in the field.</li>
+                        </ul>
+                    </div></article>
+
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <span class="ms-odoo-num-badge">02</span>
+                        <p class="ms-odoo-card-kicker">End-to-End Sales Execution</p>
+                        <h3 class="ms-odoo-card-title">Structured Selling Process</h3>
+                        <p class="ms-odoo-card-desc">Disciplined six-step sales call methodology from preparation to objection handling and post-call analysis.</p>
+                        <ul class="ms-odoo-check-list is-positive">
+                            <li>Sales call preparations &amp; mindset</li>
+                            <li>Basic call procedures per customer</li>
+                            <li>Effective presentation, closing &amp; objection handling</li>
+                            <li>Post-call analysis &amp; next-day coverage reports</li>
+                        </ul>
+                    </div></article>
+
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <span class="ms-odoo-num-badge">03</span>
+                        <p class="ms-odoo-card-kicker">Coverage &amp; Team Productivity</p>
+                        <h3 class="ms-odoo-card-title">Time Management Approaches</h3>
+                        <p class="ms-odoo-card-desc">Practical territory prioritization and daily routing habits built to maximize productive selling time.</p>
+                        <ul class="ms-odoo-check-list is-positive">
+                            <li>Deliver the highest performance and productivity among your sales teams.</li>
+                        </ul>
+                    </div></article>
+                </div>
+
+                <div class="ms-odoo-callout" style="margin-top:2.5rem;">
+                    <div class="ms-odoo-callout-copy">
+                        <p class="ms-odoo-eyebrow">Flagship Cohort · Up to 25 Executives</p>
+                        <h3 class="ms-odoo-title">Executive Strategy &amp; Pivot Lab (In-House)</h3>
+                        <p class="ms-odoo-lead">Pre-workshop commercial diagnostic, live strategy working session, and 90-day accountability roadmap calibrated to your company P&amp;L. Starting at <strong class="ms-odoo-gold">₱185,000</strong>.</p>
+                    </div>
+                    <a href="/contactus" class="ms-odoo-btn-gold">Schedule Discovery Call</a>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- ==================== BOOKS CATALOG ==================== -->
+    <template id="s_ms_books_catalog" name="Mansmith Books Catalog">
+        <section
+            id="ms-books-catalog"
+            data-snippet="s_ms_books_catalog"
+            data-name="Mansmith Books Catalog"
+            class="ms-odoo-snippet o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-head">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Official Bookstore · Printed Editions</p>
+                        <h1 class="ms-odoo-hero-title">Books &amp; <span class="ms-odoo-gold">Publications</span></h1>
+                        <p class="ms-odoo-lead">Seven bestselling Mansmith mentor volumes covering marketing, sales, strategy, innovation, and entrepreneurship.</p>
+                    </div>
+                    <a href="/mansmith/3d#books" class="ms-odoo-btn-outline">Open 3D Book Store</a>
+                </div>
+
+                <div class="ms-odoo-grid-3">
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-book-cover-box"><img src="/mansmith_v2/static/src/img/books/the-mavericks.svg" alt="The Mavericks"/></div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Marketing · Josiah Go</p>
+                            <h3 class="ms-odoo-card-title">The Mavericks</h3>
+                            <p class="ms-odoo-card-desc">How 35 marketing rockstars think, strategize, and execute. Paperback · 312 pages.</p>
+                            <div class="ms-odoo-book-meta"><strong class="ms-odoo-gold">₱950</strong><a href="https://shopee.ph/search?keyword=The%20Mavericks%20Josiah%20Go" target="_blank" rel="noopener noreferrer" class="ms-odoo-btn-outline">Buy on Shopee</a></div>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-book-cover-box"><img src="/mansmith_v2/static/src/img/books/the-rainmakers.svg" alt="The Rainmakers"/></div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Sales &amp; Strategy · Josiah Go</p>
+                            <h3 class="ms-odoo-card-title">The Rainmakers</h3>
+                            <p class="ms-odoo-card-desc">Marketing and strategy lessons from 25 top CEOs. 25th Anniversary Special · 344 pages.</p>
+                            <div class="ms-odoo-book-meta"><strong class="ms-odoo-gold">₱980</strong><a href="https://shopee.ph/search?keyword=The%20Rainmakers%20Josiah%20Go" target="_blank" rel="noopener noreferrer" class="ms-odoo-btn-outline">Buy on Shopee</a></div>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-book-cover-box"><img src="/mansmith_v2/static/src/img/books/marketing-breakthroughs.svg" alt="Marketing Breakthroughs"/></div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Marketing · Chiqui Escareal-Go &amp; Ned Roberto</p>
+                            <h3 class="ms-odoo-card-title">Marketing Breakthroughs: From Trials to Triumphs</h3>
+                            <p class="ms-odoo-card-desc">Turnaround case studies by Philippine brand leaders. Collector's Edition · 296 pages.</p>
+                            <div class="ms-odoo-book-meta"><strong class="ms-odoo-gold">₱890</strong><a href="https://shopee.ph/search?keyword=Marketing%20Breakthroughs%20Mansmith" target="_blank" rel="noopener noreferrer" class="ms-odoo-btn-outline">Buy on Shopee</a></div>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-book-cover-box"><img src="/mansmith_v2/static/src/img/books/8ps-of-marketing.svg" alt="The 8 P's of Marketing"/></div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Marketing · Edited by Chiqui Escareal-Go</p>
+                            <h3 class="ms-odoo-card-title">The Mansmith Mentors' List: The 8 P's of Marketing</h3>
+                            <p class="ms-odoo-card-desc">Essential perspectives from eight Mansmith marketing mentors. 268 pages.</p>
+                            <div class="ms-odoo-book-meta"><strong class="ms-odoo-gold">₱850</strong><a href="https://shopee.ph/search?keyword=The%208%20Ps%20of%20Marketing%20Mansmith" target="_blank" rel="noopener noreferrer" class="ms-odoo-btn-outline">Buy on Shopee</a></div>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-book-cover-box"><img src="/mansmith_v2/static/src/img/books/key-account-management.svg" alt="6 Steps To Effective Key Account Management"/></div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Sales &amp; Strategy · Emilio Macasaet III</p>
+                            <h3 class="ms-odoo-card-title">6 Steps To Effective Key Account Management</h3>
+                            <p class="ms-odoo-card-desc">Proven frameworks for managing strategic accounts &amp; partnerships. 224 pages.</p>
+                            <div class="ms-odoo-book-meta"><strong class="ms-odoo-gold">₱780</strong><a href="https://shopee.ph/search?keyword=Key%20Account%20Management%20Emilio%20Macasaet" target="_blank" rel="noopener noreferrer" class="ms-odoo-btn-outline">Buy on Shopee</a></div>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-book-cover-box"><img src="/mansmith_v2/static/src/img/books/the-we-entrepreneur.svg" alt="The WE Entrepreneur"/></div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Entrepreneurship · Josiah Go &amp; Chiqui Escareal-Go</p>
+                            <h3 class="ms-odoo-card-title">The WE Entrepreneur</h3>
+                            <p class="ms-odoo-card-desc">Understanding the five tasks and five treasures of every entrepreneur. 256 pages.</p>
+                            <div class="ms-odoo-book-meta"><strong class="ms-odoo-gold">₱820</strong><a href="https://shopee.ph/search?keyword=The%20WE%20Entrepreneur%20Josiah%20Go" target="_blank" rel="noopener noreferrer" class="ms-odoo-btn-outline">Buy on Shopee</a></div>
+                        </div>
+                    </article>
+
+                    <article class="ms-odoo-card">
+                        <div class="ms-odoo-book-cover-box"><img src="/mansmith_v2/static/src/img/books/rising.svg" alt="RISING"/></div>
+                        <div class="ms-odoo-card-pad">
+                            <p class="ms-odoo-card-kicker">Entrepreneurship · 30th Anniversary Edition</p>
+                            <h3 class="ms-odoo-card-title">RISING</h3>
+                            <p class="ms-odoo-card-desc">Inspiring stories of resilience and hope featuring 30 marketers and entrepreneurs. 240 pages.</p>
+                            <div class="ms-odoo-book-meta"><strong class="ms-odoo-gold">₱895</strong><a href="https://shopee.ph/search?keyword=RISING%20Mansmith%20and%20Fielders" target="_blank" rel="noopener noreferrer" class="ms-odoo-btn-outline">Buy on Shopee</a></div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="ms-odoo-callout" style="margin-top:2.5rem;">
+                    <div class="ms-odoo-callout-copy">
+                        <p class="ms-odoo-eyebrow">Complete 7-Book Bundle · Save ₱715</p>
+                        <h3 class="ms-odoo-title">Complete 7-Book Mansmith Executive Library Set</h3>
+                        <p class="ms-odoo-lead">All 7 printed mentor editions for <strong class="ms-odoo-gold">₱5,450</strong> (regular total ₱6,165).</p>
+                    </div>
+                    <a href="/contactus" class="ms-odoo-btn-gold">Order Bundle / Bulk Team Copy</a>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- ==================== PRIVACY POLICY ==================== -->
+    <template id="s_ms_privacy_policy" name="Mansmith Privacy Policy">
+        <section
+            id="ms-privacy-policy"
+            data-snippet="s_ms_privacy_policy"
+            data-name="Mansmith Privacy Policy"
+            class="ms-odoo-snippet o_colored_level"
+        >
+            <div class="ms-odoo-inner">
+                <div class="ms-odoo-head">
+                    <div>
+                        <p class="ms-odoo-eyebrow">Governance &amp; Data Protection</p>
+                        <h1 class="ms-odoo-hero-title">Privacy <span class="ms-odoo-gold">Policy</span></h1>
+                        <p class="ms-odoo-lead">
+                            Mansmith and Fielders, Inc. collects and processes personal data strictly
+                            with explicit permission of interested parties and under the following standards.
+                        </p>
+                    </div>
+                    <a href="/contactus" class="ms-odoo-btn-outline">Data Protection Request</a>
+                </div>
+
+                <div class="ms-odoo-grid-2">
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <p class="ms-odoo-card-kicker">01 · Handling Rules</p>
+                        <h2 class="ms-odoo-card-title">Your data will be:</h2>
+                        <ul class="ms-odoo-check-list is-positive">
+                            <li>Accurate and kept up-to-date</li>
+                            <li>Collected fairly and for lawful purposes only</li>
+                            <li>Processed by Mansmith within its legal and moral boundaries</li>
+                            <li>Protected against any unauthorized or illegal access by internal or external parties</li>
+                        </ul>
+                    </div></article>
+
+                    <article class="ms-odoo-card"><div class="ms-odoo-card-pad">
+                        <p class="ms-odoo-card-kicker">02 · Restrictions</p>
+                        <h2 class="ms-odoo-card-title">Your data will not be:</h2>
+                        <ul class="ms-odoo-check-list is-restricted">
+                            <li>Communicated informally</li>
+                            <li>Stored for more than a specified amount of time</li>
+                            <li>Transferred to organizations, states or countries that do not have adequate data protection policies</li>
+                            <li>Distributed to any party other than the ones agreed upon by the data’s owner (exempting legitimate requests from law enforcement authorities)</li>
+                        </ul>
+                    </div></article>
+                </div>
+
+                <div class="ms-odoo-head" style="margin-top:3rem;">
+                    <div>
+                        <p class="ms-odoo-eyebrow">03 · Direct Obligations</p>
+                        <h2 class="ms-odoo-title">Direct Obligations to Data Owners</h2>
+                    </div>
+                </div>
+                <div class="ms-odoo-obligations">
+                    <div class="ms-odoo-obligation-item"><strong>01</strong><span>Let people know which of their data is collected</span></div>
+                    <div class="ms-odoo-obligation-item"><strong>02</strong><span>Inform people about how we’ll process their data</span></div>
+                    <div class="ms-odoo-obligation-item"><strong>03</strong><span>Inform people about who has access to their information</span></div>
+                    <div class="ms-odoo-obligation-item"><strong>04</strong><span>Have provisions in cases of lost, corrupted or compromised data</span></div>
+                    <div class="ms-odoo-obligation-item"><strong>05</strong><span>Allow people to request that we modify, erase, reduce or correct data contained in our databases</span></div>
+                </div>
+
+                <div class="ms-odoo-head" style="margin-top:3rem;">
+                    <div>
+                        <p class="ms-odoo-eyebrow">04 · Security Actions</p>
+                        <h2 class="ms-odoo-title">Committed Data Protection Actions</h2>
+                    </div>
+                </div>
+                <div class="ms-odoo-obligations">
+                    <div class="ms-odoo-obligation-item"><strong>01</strong><span>Restrict and monitor access to sensitive data</span></div>
+                    <div class="ms-odoo-obligation-item"><strong>02</strong><span>Develop transparent data collection procedures</span></div>
+                    <div class="ms-odoo-obligation-item"><strong>03</strong><span>Train employees in online privacy and security measures</span></div>
+                    <div class="ms-odoo-obligation-item"><strong>04</strong><span>Build secure networks to protect online data from cyberattacks</span></div>
+                    <div class="ms-odoo-obligation-item"><strong>05</strong><span>Establish clear procedures for reporting privacy breaches or data misuse</span></div>
+                    <div class="ms-odoo-obligation-item"><strong>06</strong><span>Include contract clauses or communicate statements on how we handle data</span></div>
+                    <div class="ms-odoo-obligation-item"><strong>07</strong><span>Establish data protection practices (document shredding, secure locks, data encryption, frequent backups, access authorization etc.)</span></div>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

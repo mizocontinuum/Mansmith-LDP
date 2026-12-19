@@ -1,0 +1,897 @@
+/* ==========================================================================
+   Mansmith Website — Scoped Styles for Native Odoo Website Builder Snippets
+   Strictly scoped to .ms-odoo-snippet / .ms-odoo-page so Odoo's navbar,
+   footer, Bootstrap layout, and Website Builder editor stay untouched.
+   ========================================================================== */
+
+.ms-odoo-page {
+    background-color: #060919;
+    color: #f4f1e6;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+}
+
+.ms-odoo-snippet {
+    --ms-bg: #060919;
+    --ms-bg-elevated: #0d132b;
+    --ms-bg-soft: #111938;
+    --ms-gold: #f4c424;
+    --ms-gold-soft: #e8c74e;
+    --ms-ink: #f4f1e6;
+    --ms-muted: #a8b2cc;
+    --ms-border: rgba(244, 196, 36, 0.22);
+    --ms-border-subtle: rgba(255, 255, 255, 0.1);
+    position: relative;
+    background-color: var(--ms-bg);
+    color: var(--ms-ink);
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    padding: 4.5rem 1.25rem;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.ms-odoo-snippet.is-alt-surface {
+    background: linear-gradient(180deg, #090e22 0%, #0d1430 55%, #090e22 100%);
+}
+
+.ms-odoo-snippet.is-compact {
+    padding: 3.5rem 1.25rem;
+}
+
+.ms-odoo-snippet *,
+.ms-odoo-snippet *::before,
+.ms-odoo-snippet *::after {
+    box-sizing: border-box;
+}
+
+.ms-odoo-snippet h1,
+.ms-odoo-snippet h2,
+.ms-odoo-snippet h3,
+.ms-odoo-snippet h4 {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.024em;
+    color: #ffffff;
+    margin-top: 0;
+}
+
+.ms-odoo-snippet a {
+    text-decoration: none;
+}
+
+.ms-odoo-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ms-odoo-grid-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(244, 196, 36, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(244, 196, 36, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    opacity: 0.7;
+}
+
+/* Typography primitives */
+.ms-odoo-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ms-gold);
+    margin: 0 0 0.75rem;
+}
+
+.ms-odoo-hero-title {
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.08;
+    margin-bottom: 1rem;
+}
+
+.ms-odoo-title {
+    font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.16;
+    margin-bottom: 0.75rem;
+}
+
+.ms-odoo-gold {
+    color: var(--ms-gold);
+}
+
+.ms-odoo-lead {
+    font-size: 1.02rem;
+    color: var(--ms-muted);
+    max-width: 68ch;
+    margin: 0;
+}
+
+.ms-odoo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+/* Buttons */
+.ms-odoo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+}
+
+.ms-odoo-btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #f4c424 0%, #d9a315 100%);
+    color: #070b1e !important;
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 0.8rem 1.45rem;
+    border-radius: 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ms-odoo-btn-gold:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(244, 196, 36, 0.25);
+}
+
+.ms-odoo-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    color: #f4f1e6 !important;
+    font-weight: 600;
+    font-size: 0.92rem;
+    padding: 0.8rem 1.35rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--ms-border);
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.ms-odoo-btn-outline:hover {
+    background: rgba(244, 196, 36, 0.12);
+    border-color: var(--ms-gold);
+}
+
+/* Hero + Featured Event */
+.ms-odoo-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.ms-odoo-hero-copy {
+    flex: 1 1 540px;
+}
+
+.ms-odoo-featured-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 2rem;
+    background: var(--ms-bg-elevated);
+    border: 1px solid var(--ms-border);
+    border-radius: 1.15rem;
+    overflow: hidden;
+    align-items: stretch;
+}
+
+.ms-odoo-featured-media {
+    position: relative;
+    min-height: 280px;
+    background: #0a1026;
+}
+
+.ms-odoo-featured-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ms-odoo-featured-body {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.ms-odoo-featured-title {
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.ms-odoo-featured-sub {
+    color: var(--ms-muted);
+    margin: 0 0 1.25rem;
+}
+
+.ms-odoo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.ms-odoo-list li {
+    position: relative;
+    padding-left: 1.2rem;
+    color: #e2e8f0;
+    font-size: 0.94rem;
+}
+
+.ms-odoo-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 0.45rem;
+    height: 0.45rem;
+    background: var(--ms-gold);
+    transform: rotate(45deg);
+}
+
+.ms-odoo-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ms-border-subtle);
+    color: #dbe3f5;
+    font-size: 0.88rem;
+}
+
+/* Grids & Cards */
+.ms-odoo-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.ms-odoo-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.ms-odoo-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.ms-odoo-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--ms-bg-elevated);
+    border: 1px solid var(--ms-border-subtle);
+    border-top: 2px solid var(--ms-border);
+    border-radius: 1rem;
+    overflow: hidden;
+    height: 100%;
+}
+
+.ms-odoo-card-pad {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+
+.ms-odoo-card-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: var(--ms-gold);
+    margin: 0 0 0.45rem;
+}
+
+.ms-odoo-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.28;
+    margin: 0 0 0.5rem;
+    color: #ffffff;
+}
+
+.ms-odoo-card-desc {
+    color: var(--ms-muted);
+    font-size: 0.92rem;
+    margin: 0;
+}
+
+/* White Logo Plinths */
+.ms-odoo-logo-stage {
+    background: #ffffff;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 148px;
+    border-bottom: 3px solid var(--ms-gold);
+}
+
+.ms-odoo-logo-stage img {
+    max-width: 88%;
+    max-height: 104px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Testimonials */
+.ms-odoo-metric {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--ms-gold);
+    line-height: 1.05;
+    margin: 0;
+}
+
+.ms-odoo-metric-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin: 0.25rem 0 1rem;
+}
+
+.ms-odoo-quote {
+    color: #e8ecf6;
+    font-size: 0.96rem;
+    margin: 0 0 1.25rem;
+    flex: 1 1 auto;
+}
+
+.ms-odoo-author {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--ms-border-subtle);
+    font-size: 0.88rem;
+}
+
+.ms-odoo-author strong {
+    display: block;
+    color: #ffffff;
+}
+
+.ms-odoo-author span {
+    color: var(--ms-muted);
+}
+
+/* Courses Callout Banner */
+.ms-odoo-callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2.75rem;
+    border-radius: 1.2rem;
+    background: radial-gradient(circle at top right, rgba(244, 196, 36, 0.16), transparent 55%),
+        var(--ms-bg-elevated);
+    border: 1px solid var(--ms-border);
+}
+
+.ms-odoo-callout-copy {
+    flex: 1 1 480px;
+}
+
+/* Practice Tracks Media */
+.ms-odoo-track-img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Books Showcase */
+.ms-odoo-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.ms-odoo-book-frame {
+    border-radius: 1.1rem;
+    overflow: hidden;
+    border: 1px solid var(--ms-border);
+    background: #0d132b;
+}
+
+.ms-odoo-book-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.ms-odoo-cat-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    border-top: 1px solid var(--ms-border-subtle);
+}
+
+.ms-odoo-cat-list li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--ms-border-subtle);
+    font-size: 0.92rem;
+}
+
+.ms-odoo-cat-list strong {
+    color: var(--ms-gold);
+}
+
+.ms-odoo-cat-list span {
+    color: #dbe3f5;
+}
+
+/* Partners Sprite Cards */
+.ms-odoo-partner-group {
+    margin-bottom: 2.25rem;
+}
+
+.ms-odoo-partner-group:last-child {
+    margin-bottom: 0;
+}
+
+.ms-odoo-partner-heading {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #f4f1e6;
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--ms-border-subtle);
+}
+
+.ms-odoo-partner-plinth {
+    background: #ffffff;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    height: 104px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.65rem;
+}
+
+.ms-odoo-partner-crop {
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+.ms-odoo-partner-crop img {
+    position: absolute;
+    max-width: none !important;
+    max-height: none !important;
+    display: block;
+}
+
+.ms-odoo-partner-meta strong {
+    display: block;
+    font-size: 0.92rem;
+    color: #ffffff;
+}
+
+.ms-odoo-partner-meta span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--ms-muted);
+}
+
+/* Contact Channels */
+.ms-odoo-contact-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--ms-bg-elevated);
+    border: 1px solid var(--ms-border-subtle);
+    border-radius: 0.75rem;
+    color: #f4f1e6 !important;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.ms-odoo-contact-card:hover {
+    border-color: var(--ms-gold);
+    background: var(--ms-bg-soft);
+}
+
+.ms-odoo-contact-card strong {
+    font-size: 0.98rem;
+    color: #ffffff;
+}
+
+.ms-odoo-contact-card span {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ms-gold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.ms-odoo-contact-grid {
+    display: grid;
+    gap: 0.8rem;
+}
+
+/* Extended sub-page snippet utilities */
+.ms-odoo-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.ms-odoo-stat-box {
+    background: var(--ms-bg-elevated);
+    border: 1px solid var(--ms-border);
+    border-radius: 0.85rem;
+    padding: 1.15rem 1.25rem;
+}
+
+.ms-odoo-stat-box strong {
+    display: block;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--ms-gold);
+    line-height: 1.15;
+}
+
+.ms-odoo-stat-box span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--ms-muted);
+    margin-top: 0.25rem;
+}
+
+/* Portrait crops (About Us partners & speakers sprite sheets) */
+.ms-odoo-portrait-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #101733;
+    border-bottom: 2px solid var(--ms-border);
+}
+
+.ms-odoo-portrait-wrap.is-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.ms-odoo-partner-sprite {
+    position: absolute;
+    width: 407.3733%;
+    height: 249.7696%;
+    max-width: none !important;
+    max-height: none !important;
+    display: block;
+}
+
+.ms-odoo-partner-sprite.is-josiah {
+    left: -70.3917%;
+    top: -81.4516%;
+}
+
+.ms-odoo-partner-sprite.is-chiqui {
+    left: -236.2903%;
+    top: -81.4516%;
+}
+
+.ms-odoo-speaker-sprite {
+    position: absolute;
+    width: 640.1869%;
+    height: 496.2617%;
+    max-width: none !important;
+    max-height: none !important;
+    display: block;
+}
+
+.ms-odoo-speaker-sprite.is-r1-c1 { left: -45.3271%; top: -106.0748%; }
+.ms-odoo-speaker-sprite.is-r1-c2 { left: -196.2617%; top: -106.0748%; }
+.ms-odoo-speaker-sprite.is-r1-c3 { left: -346.729%; top: -106.0748%; }
+.ms-odoo-speaker-sprite.is-r1-c4 { left: -497.6636%; top: -106.0748%; }
+.ms-odoo-speaker-sprite.is-r2-c1 { left: -45.3271%; top: -292.9907%; }
+.ms-odoo-speaker-sprite.is-r2-c2 { left: -196.2617%; top: -292.9907%; }
+.ms-odoo-speaker-sprite.is-r2-c3 { left: -346.729%; top: -292.9907%; }
+
+/* Values & numbered rows */
+.ms-odoo-num-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.1rem;
+    height: 2.1rem;
+    padding: 0 0.45rem;
+    border-radius: 0.5rem;
+    background: rgba(244, 196, 36, 0.14);
+    border: 1px solid var(--ms-border);
+    color: var(--ms-gold);
+    font-weight: 800;
+    font-size: 0.88rem;
+    margin-bottom: 0.75rem;
+}
+
+.ms-odoo-check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: grid;
+    gap: 0.65rem;
+}
+
+.ms-odoo-check-list li {
+    position: relative;
+    padding-left: 1.45rem;
+    color: #dbe3f5;
+    font-size: 0.94rem;
+}
+
+.ms-odoo-check-list.is-positive li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #34d399;
+    font-weight: 800;
+}
+
+.ms-odoo-check-list.is-restricted li::before {
+    content: "✕";
+    position: absolute;
+    left: 0;
+    color: #f87171;
+    font-weight: 800;
+}
+
+/* Seminar schedule rows */
+.ms-odoo-schedule-list {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.ms-odoo-schedule-card {
+    display: grid;
+    grid-template-columns: 112px 190px minmax(0, 1fr) auto;
+    gap: 1.25rem;
+    align-items: center;
+    background: var(--ms-bg-elevated);
+    border: 1px solid var(--ms-border-subtle);
+    border-left: 3px solid var(--ms-gold);
+    border-radius: 0.95rem;
+    padding: 1.1rem;
+}
+
+.ms-odoo-date-box {
+    text-align: center;
+    background: rgba(244, 196, 36, 0.1);
+    border: 1px solid var(--ms-border);
+    border-radius: 0.75rem;
+    padding: 0.85rem 0.5rem;
+}
+
+.ms-odoo-date-box span {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ms-gold);
+}
+
+.ms-odoo-date-box strong {
+    display: block;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.ms-odoo-schedule-thumb {
+    width: 100%;
+    height: 112px;
+    object-fit: cover;
+    border-radius: 0.65rem;
+    display: block;
+}
+
+.ms-odoo-price-col {
+    text-align: right;
+    min-width: 165px;
+}
+
+.ms-odoo-price {
+    display: block;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--ms-gold);
+    margin-bottom: 0.5rem;
+}
+
+/* Books catalog cover */
+.ms-odoo-book-cover-box {
+    background: #090e22;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 280px;
+    border-bottom: 2px solid var(--ms-border);
+}
+
+.ms-odoo-book-cover-box img {
+    max-width: 100%;
+    max-height: 232px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.ms-odoo-book-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ms-border-subtle);
+}
+
+/* Slide gallery grid */
+.ms-odoo-slide-card {
+    background: var(--ms-bg-elevated);
+    border: 1px solid var(--ms-border-subtle);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    display: block;
+    color: inherit !important;
+}
+
+.ms-odoo-slide-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+}
+
+.ms-odoo-slide-card span {
+    display: block;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.8rem;
+    color: #dbe3f5;
+}
+
+.ms-odoo-media-frame {
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--ms-border);
+    background: #0a1026;
+}
+
+.ms-odoo-media-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+.ms-odoo-obligations {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 1.25rem;
+}
+
+.ms-odoo-obligation-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    background: var(--ms-bg-elevated);
+    border: 1px solid var(--ms-border-subtle);
+    border-radius: 0.75rem;
+    padding: 1rem 1.2rem;
+    color: #e2e8f0;
+}
+
+.ms-odoo-obligation-item strong {
+    color: var(--ms-gold);
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-size: 0.9rem;
+    flex: 0 0 auto;
+}
+
+.ms-odoo-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.ms-odoo-subnav a {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #dbe3f5 !important;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--ms-border-subtle);
+    border-radius: 0.5rem;
+    padding: 0.45rem 0.8rem;
+}
+
+.ms-odoo-subnav a:hover {
+    border-color: var(--ms-gold);
+    color: var(--ms-gold) !important;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+    .ms-odoo-featured-card,
+    .ms-odoo-split,
+    .ms-odoo-schedule-card {
+        grid-template-columns: 1fr;
+    }
+
+    .ms-odoo-price-col {
+        text-align: left;
+    }
+
+    .ms-odoo-grid-4,
+    .ms-odoo-stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ms-odoo-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 639.98px) {
+    .ms-odoo-snippet {
+        padding: 3rem 1rem;
+    }
+
+    .ms-odoo-grid-4,
+    .ms-odoo-grid-3,
+    .ms-odoo-grid-2,
+    .ms-odoo-stats-row {
+        grid-template-columns: 1fr;
+    }
+
+    .ms-odoo-callout {
+        padding: 1.75rem;
+    }
+}
