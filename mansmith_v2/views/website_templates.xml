@@ -1,20 +1,286 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- ==================== HOME PAGE — 3D INTERACTIVE SHOWCASE (/) ==================== -->
-    <template id="showcase_3d_page" name="Mansmith 3D Home">
+    <!-- ==================== HYBRID HOME PAGE (/) — EDITABLE IN ODOO + LIVE 3D ==================== -->
+    <record id="page_mansmith_home" model="website.page">
+        <field name="name">Mansmith Home (Hybrid 3D)</field>
+        <field name="url">/</field>
+        <field name="type">qweb</field>
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="True"/>
+        <field name="key">mansmith_v2.home_hybrid_page</field>
+        <field name="arch" type="xml">
+            <t t-name="mansmith_v2.home_hybrid_page">
+                <t t-call="website.layout">
+                    <t t-set="title">Mansmith and Fielders, Inc.</t>
+                    <t t-set="head">
+                        <link rel="preconnect" href="https://fonts.googleapis.com"/>
+                        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+                        <link
+                            href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap"
+                            rel="stylesheet"
+                        />
+                        <script src="/mansmith_v2/static/lib/three/three-studio-vendor.js" defer="defer"></script>
+                        <script type="module" src="/mansmith_v2/static/src/js/hybrid_3d_mount.js"></script>
+                    </t>
+
+                    <div id="wrap" class="oe_structure oe_empty ms-hybrid-page">
+                        <!-- 1. Editable Hero Section -->
+                        <section class="ms-h-hero">
+                            <div class="ms-h-grid-bg" aria-hidden="true"></div>
+                            <div class="ms-h-container">
+                                <div class="ms-h-hero-grid">
+                                    <div>
+                                        <p class="ms-h-eyebrow">Mansmith and Fielders, Inc. · Executive Learning</p>
+                                        <h1 class="ms-h-hero-title">
+                                            Learn with <span class="ms-h-gold">Mansmith</span>
+                                        </h1>
+                                        <p class="ms-h-hero-sub">
+                                            Engage your leadership team with seminars, executive forums, and
+                                            boardroom workshops led by experienced consultants renowned for
+                                            proven commercial results.
+                                        </p>
+                                        <div class="ms-h-actions">
+                                            <a href="#ms-conferences" class="ms-h-btn-gold">Explore 2026 Events</a>
+                                            <a href="/3d" class="ms-h-btn-outline">Launch Full 3D Experience</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="ms-h-hero-card">
+                                        <img
+                                            src="/mansmith_v2/static/src/img/prosperity-forum.jpg"
+                                            alt="2026 Mansmith Prosperity Forum"
+                                        />
+                                        <div class="ms-h-hero-card-body">
+                                            <p class="ms-h-card-kicker">Calendar Spotlight · 2026</p>
+                                            <h3>2026 Mansmith Prosperity Forum</h3>
+                                            <p>
+                                                Executive forecasts, strategic growth frameworks, and live faculty
+                                                briefings for founders, CEOs, and commercial leaders.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 2. Editable Courses Section + Live 3D Gold Prism Stage -->
+                        <section id="ms-courses" class="ms-h-section ms-h-prism-section">
+                            <div class="ms-h-grid-bg" aria-hidden="true"></div>
+                            <div
+                                class="ms-prism-slot o_not_editable"
+                                contenteditable="false"
+                                data-ms-3d-slot="courses-prism"
+                                aria-hidden="true"
+                            ></div>
+                            <div class="ms-prism-scrim" aria-hidden="true"></div>
+
+                            <div class="ms-h-container">
+                                <div class="ms-h-prism-content">
+                                    <p class="ms-h-eyebrow">Asia-Pacific Executive Curriculum</p>
+                                    <h2 class="ms-h-title">Courses Offered</h2>
+                                    <p class="ms-h-lead">
+                                        <strong class="ms-h-gold">Over 70 courses offered</strong> —
+                                        the largest executive education offering in marketing, sales, strategy,
+                                        and innovation across Asia-Pacific.
+                                    </p>
+                                    <div class="ms-h-actions">
+                                        <a href="#ms-contact" class="ms-h-btn-gold">Be a Mansmith Executive Scholar</a>
+                                        <a href="/3d#public-schedule" class="ms-h-btn-outline">View 2026 Public Schedule</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 3. Editable Conferences & Summits -->
+                        <section id="ms-conferences" class="ms-h-section is-alt">
+                            <div class="ms-h-container">
+                                <div class="ms-h-section-head">
+                                    <div>
+                                        <p class="ms-h-eyebrow">Annual Flagship Gatherings</p>
+                                        <h2 class="ms-h-title">Conferences &amp; Executive Forums</h2>
+                                    </div>
+                                    <a href="/3d#conferences" class="ms-h-btn-outline">All 8 Conferences</a>
+                                </div>
+
+                                <div class="ms-h-cards cols-3">
+                                    <article class="ms-h-card">
+                                        <img
+                                            src="/mansmith_v2/static/src/img/business_summit_stage_1796098113728.jpg"
+                                            alt="Executive Business Summit"
+                                        />
+                                        <p class="ms-h-card-kicker">Marketing &amp; Growth</p>
+                                        <h3>National Marketing Conference</h3>
+                                        <p>Annual gathering of brand builders, CMOs, and commercial strategists across the region.</p>
+                                    </article>
+
+                                    <article class="ms-h-card">
+                                        <img
+                                            src="/mansmith_v2/static/src/img/event_consumer_behavior.png"
+                                            alt="Consumer Behavior Forum"
+                                        />
+                                        <p class="ms-h-card-kicker">Insights &amp; Strategy</p>
+                                        <h3>Market-Driving Strategy Forum</h3>
+                                        <p>Actionable frameworks for category creation, consumer insighting, and competitive moat building.</p>
+                                    </article>
+
+                                    <article class="ms-h-card">
+                                        <img
+                                            src="/mansmith_v2/static/src/img/executive_boardroom_seminar_1796098113248.jpg"
+                                            alt="Executive Boardroom Seminar"
+                                        />
+                                        <p class="ms-h-card-kicker">Leadership &amp; Execution</p>
+                                        <h3>In-House Executive Workshops</h3>
+                                        <p>Tailored boardroom labs designed around your team's real sales, pricing, and innovation goals.</p>
+                                    </article>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 4. Editable Books Section + Live Interactive 3D Book Podium -->
+                        <section id="ms-books" class="ms-h-section">
+                            <div class="ms-h-grid-bg" aria-hidden="true"></div>
+                            <div class="ms-h-container">
+                                <div class="ms-h-books-grid">
+                                    <div class="ms-h-3d-book-frame o_not_editable" contenteditable="false">
+                                        <div
+                                            class="ms-books-slot"
+                                            data-ms-3d-slot="books-stage"
+                                        ></div>
+                                        <div
+                                            class="ms-3d-controls"
+                                            data-ms-3d-controls="books-stage"
+                                        ></div>
+                                    </div>
+
+                                    <div>
+                                        <p class="ms-h-eyebrow">Mansmith Mentor Editions</p>
+                                        <h2 class="ms-h-title">
+                                            Favorite Books by Mansmith Mentors, Now Available Online
+                                        </h2>
+                                        <p class="ms-h-lead">
+                                            Drag the 3D book on the left to inspect front, spine, and back covers.
+                                            Order printed editions on Shopee or explore the full interactive bookstore.
+                                        </p>
+                                        <ul class="ms-h-bullet-list">
+                                            <li>
+                                                <span class="ms-h-diamond" aria-hidden="true"></span>
+                                                <span><strong class="ms-h-gold">Marketing &amp; Brand Strategy</strong> — The Mavericks, 8Ps of Marketing, Marketing Breakthroughs</span>
+                                            </li>
+                                            <li>
+                                                <span class="ms-h-diamond" aria-hidden="true"></span>
+                                                <span><strong class="ms-h-gold">Sales &amp; CEO Playbooks</strong> — The Rainmakers, Key Account Management</span>
+                                            </li>
+                                            <li>
+                                                <span class="ms-h-diamond" aria-hidden="true"></span>
+                                                <span><strong class="ms-h-gold">Entrepreneurship &amp; Leadership</strong> — Rising, The We Entrepreneur</span>
+                                            </li>
+                                        </ul>
+                                        <div class="ms-h-actions">
+                                            <a href="/3d#books" class="ms-h-btn-gold">Open Full 3D Book Store</a>
+                                            <a
+                                                href="https://shopee.ph/search?keyword=Mansmith%20and%20Fielders"
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                class="ms-h-btn-outline"
+                                            >Buy on Shopee</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 5. Editable Industry Awards & Practice Tracks -->
+                        <section id="ms-awards" class="ms-h-section is-alt">
+                            <div class="ms-h-container">
+                                <div class="ms-h-section-head">
+                                    <div>
+                                        <p class="ms-h-eyebrow">Excellence &amp; Recognition</p>
+                                        <h2 class="ms-h-title">Awards &amp; Training Divisions</h2>
+                                    </div>
+                                    <a href="/3d#awards" class="ms-h-btn-outline">Explore Awards</a>
+                                </div>
+
+                                <div class="ms-h-cards cols-2">
+                                    <article class="ms-h-card">
+                                        <img
+                                            src="/mansmith_v2/static/src/img/awards_plaques_sheet.png"
+                                            alt="Mansmith Industry Awards"
+                                        />
+                                        <p class="ms-h-card-kicker">5 Industry Distinctions</p>
+                                        <h3>Market Masters &amp; Innovation Awards</h3>
+                                        <p>Celebrating breakthrough marketers, young leaders, and game-changing Philippine enterprises.</p>
+                                    </article>
+
+                                    <article class="ms-h-card">
+                                        <img
+                                            src="/mansmith_v2/static/src/img/about_workshop_collage.png"
+                                            alt="Mansmith Training Group Workshops"
+                                        />
+                                        <p class="ms-h-card-kicker">Since 1990</p>
+                                        <h3>Mansmith Training Group</h3>
+                                        <p>Specialized practice tracks spanning Marketing, Sales, Sales Management, Strategy, Innovation, and Entrepreneurship.</p>
+                                    </article>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- 6. Editable Partners & Contact Desk -->
+                        <section id="ms-contact" class="ms-h-section">
+                            <div class="ms-h-container">
+                                <div style="margin-bottom: 3rem;">
+                                    <p class="ms-h-eyebrow">Trusted By Leading Organizations</p>
+                                    <div class="ms-h-partners-box">
+                                        <img
+                                            src="/mansmith_v2/static/src/img/partners_logos_sheet.png"
+                                            alt="Mansmith Partner Organizations"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div class="ms-h-contact-box">
+                                    <div>
+                                        <p class="ms-h-eyebrow">Inquiries &amp; Bookings</p>
+                                        <h2 class="ms-h-title">Partner with Mansmith</h2>
+                                        <p class="ms-h-lead">
+                                            Book in-house workshops, register teams for public seminars, or request
+                                            bulk mentor book orders.
+                                        </p>
+                                        <div class="ms-h-actions">
+                                            <a href="/3d#inquiries" class="ms-h-btn-gold">Open Inquiry Form</a>
+                                            <a href="/3d#who-we-are" class="ms-h-btn-outline">View 35-Slide Profile</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="ms-h-contact-meta">
+                                        <div><strong class="ms-h-gold">Globe:</strong> <a href="tel:+639176271888">0917 627 1888</a></div>
+                                        <div><strong class="ms-h-gold">Smart:</strong> <a href="tel:+639188116888">0918 811 6888</a></div>
+                                        <div><strong class="ms-h-gold">Web:</strong> <a href="https://mansmith.net" target="_blank" rel="noopener noreferrer">mansmith.net</a></div>
+                                        <div><strong class="ms-h-gold">LinkedIn:</strong> <a href="https://www.linkedin.com/company/mansmith-and-fielders" target="_blank" rel="noopener noreferrer">Mansmith and Fielders, Inc.</a></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <!-- ==================== FULL STANDALONE 3D EXPERIENCE (/3d & /mansmith/3d) ==================== -->
+    <template id="showcase_3d_page" name="Mansmith Full 3D Experience">
         <html lang="en" data-ms-theme="dark">
             <head>
                 <meta charset="UTF-8"/>
                 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-                <title>Mansmith and Fielders, Inc.</title>
+                <title>Mansmith and Fielders, Inc. | 3D Experience</title>
                 <meta
                     name="description"
-                    content="Executive learning, conferences, awards, mentor publications, and interactive 3D showcase platform for Mansmith and Fielders, Inc."
+                    content="Full interactive 3D showcase platform for Mansmith and Fielders, Inc."
                 />
-                <meta property="og:title" content="Mansmith and Fielders, Inc."/>
+                <meta property="og:title" content="Mansmith and Fielders, Inc. | 3D Experience"/>
                 <meta
                     property="og:description"
-                    content="Executive learning, conferences, awards, mentor publications, and interactive 3D showcase platform for Mansmith and Fielders, Inc."
+                    content="Full interactive 3D showcase platform for Mansmith and Fielders, Inc."
                 />
                 <meta property="og:type" content="website"/>
                 <link rel="icon" type="image/png" href="/mansmith_v2/static/src/img/mansmith-logo.png"/>

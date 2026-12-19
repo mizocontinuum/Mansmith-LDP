@@ -33,6 +33,19 @@ def _load_templates_json():
 class MansmithWebsiteController(Website):
     @http.route("/", type="http", auth="public", website=True, sitemap=True)
     def index(self, **kw):
+        page = request.env.ref("mansmith_v2.page_mansmith_home", raise_if_not_found=False)
+        if page and page.sudo().view_id:
+            page_sudo = page.sudo()
+            return request.render(
+                page_sudo.view_id.key,
+                {
+                    "main_object": page_sudo,
+                },
+            )
+        return super().index(**kw)
+
+    @http.route(["/3d", "/mansmith/3d"], type="http", auth="public", website=True, sitemap=True)
+    def mansmith_showcase_3d(self, **kw):
         return request.render(
             "mansmith_v2.showcase_3d_page",
             {
@@ -40,6 +53,6 @@ class MansmithWebsiteController(Website):
             },
         )
 
-    @http.route(["/mansmith", "/mansmith/3d"], type="http", auth="public", website=True, sitemap=False)
-    def redirect_legacy_mansmith_routes(self, **kw):
+    @http.route("/mansmith", type="http", auth="public", website=True, sitemap=False)
+    def redirect_legacy_mansmith(self, **kw):
         return request.redirect("/", code=301)

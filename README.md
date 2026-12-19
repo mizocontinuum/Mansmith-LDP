@@ -1,54 +1,45 @@
 # Mansmith and Fielders, Inc. (`mansmith_v2`)
 
-Odoo 19 Website module for Mansmith and Fielders, Inc. — serving the interactive **Three.js 3D showcase** directly as the **Home page (`/`)**.
+Odoo 19 Website module for Mansmith and Fielders, Inc. running in **Hybrid Website Builder mode**:
 
-The previous multi-page `Mansmith Website` records, dropdown menus, and QWeb snippet blocks have been removed. Legacy `/mansmith` and `/mansmith/3d` URLs automatically redirect to `/`.
+- **`/` (Home — Editable in Odoo + Live 3D)**: Native `website.page` wrapped in `website.layout` so you can click **Edit** in Odoo 19 to edit text, headings, buttons, links, images, and drop snippets — while the live **Three.js 3D Gold Prism** and interactive 360° **3D Book Podium** mount safely in non-editable slots (`o_not_editable`). WebGL canvases are automatically torn down while editing so Odoo never saves `<canvas>` tags into the view.
+- **`/3d` (and `/mansmith/3d`)**: Full standalone interactive 3D SPA with all hash-routed views, drawers, modals, and the 35-slide deck.
+- **`/mansmith`**: Redirects (`301`) to `/`.
 
 ## Odoo Module Structure
 
 ```text
 mansmith_v2/
 ├── __init__.py
-├── __manifest__.py              # version 19.0.2.1.0
+├── __manifest__.py              # version 19.0.2.2.0
 ├── controllers/
 │   ├── __init__.py
-│   └── main.py                  # Overrides Home (/) to render the 3D showcase; redirects /mansmith & /mansmith/3d
+│   └── main.py                  # Serves editable Hybrid Home (/), full 3D (/3d), redirects /mansmith
 ├── views/
-│   └── website_templates.xml    # QWeb template for the 3D Home experience
+│   └── website_templates.xml    # Editable Hybrid website.page (/) + standalone showcase_3d_page (/3d)
 └── static/
     ├── lib/three/three-studio-vendor.js
     └── src/
         ├── css/
-        │   └── mansmith.css     # Full CSS for the 3D Home & Vite preview
+        │   ├── hybrid_odoo.css  # Scoped styles for Odoo Hybrid Home (keeps editor chrome clean)
+        │   └── mansmith.css     # Full CSS for /3d standalone app & Vite preview
         ├── doc/Mansmith_-_Who_We_Are_3fb031ca.pdf
         ├── img/                 # All site images, 35 slides, SVG book covers & media/
-        ├── js/                  # Interactive 3D SPA runtime (hash-routed views)
-        └── templates/           # Modular HTML templates for the 3D SPA
+        ├── js/
+        │   ├── hybrid_3d_mount.js # Mounts live 3D Prism & Book Podium on / (auto-pauses in Edit mode)
+        │   └── ...                # Full 3D SPA runtime for /3d & Vite preview
+        └── templates/             # Modular HTML templates for /3d & Vite preview
 ```
-
-## Views Inside the 3D Home App
-
-All pages are navigated inside the 3D SPA via hash routes on `/`:
-
-- `/#home` — Home (Featured Events, Testimonials, Conferences & Awards, 3D Courses, Practice Tracks, Training Group, 3D Books, Partners, Contact)
-- `/#about-us` — About Us
-- `/#who-we-are` — Who We Are (35-Slide Gallery + PDF)
-- `/#conferences` — Conferences
-- `/#awards` — Awards
-- `/#public-schedule` — Public Schedule
-- `/#in-house` — In-House Seminars
-- `/#books` — Books & Publications
-- `/#privacy-policy` — Privacy Policy
 
 ## Odoo 19 Setup / Upgrade
 
-1. Copy the entire `mansmith_v2/` folder into your Odoo 19 custom addons path.
+1. Copy `mansmith_v2/` into your Odoo 19 custom addons path.
 2. Restart Odoo, update the Apps list, and install or upgrade **Mansmith and Fielders, Inc.** (`mansmith_v2`).
-   - Upgrading removes the old `Mansmith Website` pages, menu items, and snippet blocks.
-3. Visit `/` to view the interactive 3D Home experience directly.
+3. Visit `/` and click **Edit** in the top-right Odoo bar to edit text, images, buttons, and layout directly.
+4. Click **Launch Full 3D Experience** (or visit `/3d`) to open the full standalone 3D app.
 
 ## Local Preview Scripts
 
-- `npm run dev` — Serves the interactive `mansmith_v2/` 3D Home on port 3000
+- `npm run dev` — Serves the interactive `mansmith_v2/` 3D preview on port 3000
 - `npm run build` — Outputs a standalone static frontend build to `dist/`
 - `npm run lint` — Type-checks with TypeScript
