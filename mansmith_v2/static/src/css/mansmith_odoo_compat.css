@@ -1,0 +1,148 @@
+/* Minimal compatibility layer for running Mansmith's exact mansmith.css inside Odoo 19 Website Builder */
+/* Keeps Odoo's top admin bar, Edit button, and snippet editor readable without altering Mansmith's design. */
+
+/* Prevent Odoo's default white #wrapwrap background from flashing around dark Mansmith shell */
+#wrapwrap {
+  background-color: #060919;
+}
+
+html[data-ms-theme="light"] #wrapwrap {
+  background-color: #ffffff;
+}
+
+/* Keep Odoo's native backend/editor navbar & side panel crisp above Mansmith styles */
+#oe_main_menu_navbar,
+.o_main_navbar,
+#oe_snippets,
+.o-website-builder_sidebar {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.4;
+}
+
+/* Ensure Mansmith header never collides with Odoo's logged-in top toolbar */
+body.o_connected_user .ms-navbar.is-scrolled {
+  top: 46px;
+}
+
+@media (max-width: 1023px) {
+  body.o_connected_user .ms-navbar-top-band.is-mobile-stuck {
+    top: 46px;
+  }
+}
+
+/* Multi-slide Featured Events (server-rendered, all editable in Odoo!) */
+.ms-fe-slide {
+  display: none;
+}
+
+.ms-fe-slide.is-active-slide {
+  display: block;
+}
+
+body.editor_enable .ms-fe-slide {
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+body.editor_enable .ms-fe-slide::before {
+  content: attr(data-slide-label);
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f4c424;
+}
+
+/* Filter visibility helper for Conferences, Awards, Training Group & Partners */
+.ms-is-hidden-by-filter {
+  display: none !important;
+}
+
+/* Make practice track disclosure panel toggle cleanly */
+.ms-track-disclosure-item {
+  display: none;
+}
+
+.ms-track-disclosure-item.is-open {
+  display: block;
+}
+
+/* Announcement bar hide/show states */
+.ms-announcement-bar .ms-announcement-close.is-restore {
+  display: none;
+}
+
+.ms-announcement-bar.is-collapsed .ms-announcement-inner {
+  display: none;
+}
+
+.ms-announcement-bar.is-collapsed .ms-announcement-close.is-restore {
+  display: inline-flex;
+}
+
+/* Subtle editor placeholder for live WebGL 3D slots while editing in Odoo */
+body.editor_enable .ms-courses-webgl {
+  border-left: 1px dashed rgba(244, 196, 36, 0.35);
+}
+
+body.editor_enable .ms-courses-webgl::after {
+  content: "Live 3D Gold Prism (renders on saved view)";
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f4c424;
+  opacity: 0.75;
+}
+
+body.editor_enable .ms-bk-webgl-mount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed rgba(244, 196, 36, 0.45);
+  background: rgba(10, 15, 36, 0.65);
+}
+
+body.editor_enable .ms-bk-webgl-mount::after {
+  content: "Live 3D Book Stage (renders on saved view)";
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #f6e3a0;
+}
+
+/* Ensure Odoo link hover overrides don't wash out Mansmith buttons */
+.o_mansmith_showcase_root a.ms-btn-gold,
+.o_mansmith_showcase_root a.ms-btn-gold:hover {
+  color: #070b1e;
+  text-decoration: none;
+}
+
+.o_mansmith_showcase_root a.ms-btn-outline:hover,
+.o_mansmith_showcase_root a.ms-nav-link:hover,
+.o_mansmith_showcase_root a.ms-footer-cinema-link:hover {
+  text-decoration: none;
+}
+
+.o_mansmith_showcase_root a.ms-nav-link.is-active,
+.o_mansmith_showcase_root a.ms-nav-link.is-active:hover {
+  color: #070b1e;
+}
+
+/* Search/filter helper for Public Schedule page */
+.ms-ev-row.is-hidden-by-filter {
+  display: none !important;
+}
+
+/* Mobile menu drawer toggle */
+.ms-mobile-drawer {
+  display: none;
+}
+
+.ms-mobile-drawer.is-open {
+  display: block;
+}

@@ -1,12 +1,12 @@
 {
     "name": "Mansmith and Fielders, Inc.",
-    "version": "19.0.2.2.0",
+    "version": "19.0.3.0.0",
     "category": "Website",
-    "summary": "Hybrid Odoo 19 Website Builder Home (/) with live Three.js 3D stages plus full standalone 3D view at /3d.",
+    "summary": "1:1 editable native Odoo 19 Website matching the full Mansmith design across 9 website.page routes with live 3D stages.",
     "description": (
-        "Odoo 19 Website module featuring an editable Hybrid Website Builder Home page (/) "
-        "powered by website.layout with live Three.js 3D Gold Prism and 3D Book Podium slots, "
-        "plus the full standalone interactive 3D showcase at /3d."
+        "Literal native Odoo 19 Website module reproducing the exact Mansmith header, "
+        "announcement bar, Home sections, cinema footer, and all 8 sub-pages as editable "
+        "website.page records, enhanced with live Three.js 3D stages that auto-pause in Edit mode."
     ),
     "author": "Mansmith and Fielders, Inc.",
     "license": "LGPL-3",
@@ -14,11 +14,6 @@
     "data": [
         "views/website_templates.xml",
     ],
-    "assets": {
-        "web.assets_frontend": [
-            "mansmith_v2/static/src/css/hybrid_odoo.css",
-        ],
-    },
     "installable": True,
     "application": True,
 }
