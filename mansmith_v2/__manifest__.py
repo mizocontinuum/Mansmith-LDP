@@ -1,27 +1,19 @@
 {
-    "name": "Mansmith Website",
-    "version": "19.0.2.0.0",
+    "name": "Mansmith and Fielders, Inc.",
+    "version": "19.0.2.1.0",
     "category": "Website",
-    "summary": "Executive learning, conferences, awards, mentor publications, and 3D showcase website for Mansmith and Fielders, Inc.",
+    "summary": "Interactive 3D showcase website served directly as the Home page (/) for Mansmith and Fielders, Inc.",
     "description": (
-        "Odoo 19 Website Builder module with native editable QWeb snippets, "
-        "scoped CSS assets, static media/PDF assets, and an optional standalone "
-        "Three.js 3D showcase route under /mansmith/3d."
+        "Odoo 19 Website module that serves the interactive Three.js 3D Mansmith showcase "
+        "directly as the website Home page (/). Legacy /mansmith and /mansmith/3d routes "
+        "redirect to /."
     ),
     "author": "Mansmith and Fielders, Inc.",
     "license": "LGPL-3",
     "depends": ["website"],
     "data": [
-        "views/snippets/mansmith_snippets.xml",
-        "views/snippets/mansmith_page_snippets.xml",
-        "views/snippets/mansmith_snippets_registry.xml",
         "views/website_templates.xml",
     ],
-    "assets": {
-        "web.assets_frontend": [
-            "mansmith_v2/static/src/css/odoo_snippets.css",
-        ],
-    },
     "installable": True,
     "application": True,
 }

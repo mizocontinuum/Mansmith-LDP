@@ -4,6 +4,7 @@ from pathlib import Path
 
 from markupsafe import Markup
 from odoo import http
+from odoo.addons.website.controllers.main import Website
 from odoo.http import request
 
 _TEMPLATE_NAME_RE = re.compile(r'<template\b[^>]*\bdata-template="([^"]+)"')
@@ -29,12 +30,16 @@ def _load_templates_json():
     return Markup(payload)
 
 
-class MansmithWebsiteController(http.Controller):
-    @http.route("/mansmith/3d", type="http", auth="public", website=True, sitemap=True)
-    def mansmith_showcase_3d(self, **kwargs):
+class MansmithWebsiteController(Website):
+    @http.route("/", type="http", auth="public", website=True, sitemap=True)
+    def index(self, **kw):
         return request.render(
             "mansmith_v2.showcase_3d_page",
             {
                 "templates_json": _load_templates_json(),
             },
         )
+
+    @http.route(["/mansmith", "/mansmith/3d"], type="http", auth="public", website=True, sitemap=False)
+    def redirect_legacy_mansmith_routes(self, **kw):
+        return request.redirect("/", code=301)
