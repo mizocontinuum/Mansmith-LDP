@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="menu_mansmith_about" model="website.menu">
+            <field name="name">About Us</field>
+            <field name="url">/about-us</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">20</field>
+        </record>
+        <record id="menu_mansmith_conferences" model="website.menu">
+            <field name="name">Conferences</field>
+            <field name="url">/conferences</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">30</field>
+        </record>
+        <record id="menu_mansmith_awards" model="website.menu">
+            <field name="name">Awards</field>
+            <field name="url">/awards</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">40</field>
+        </record>
+        <record id="menu_mansmith_public_schedule" model="website.menu">
+            <field name="name">Public Schedule</field>
+            <field name="url">/public-schedule</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">50</field>
+        </record>
+        <record id="menu_mansmith_in_house" model="website.menu">
+            <field name="name">In House</field>
+            <field name="url">/in-house</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">60</field>
+        </record>
+        <record id="menu_mansmith_books" model="website.menu">
+            <field name="name">Books</field>
+            <field name="url">/books</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">70</field>
+        </record>
+        <record id="menu_mansmith_privacy" model="website.menu">
+            <field name="name">Privacy Policy</field>
+            <field name="url">/privacy-policy</field>
+            <field name="parent_id" ref="website.main_menu"/>
+            <field name="sequence" type="int">80</field>
+        </record>
+    </data>
+</odoo>

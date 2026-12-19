@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mansmith_inquiry_search" model="ir.ui.view">
+        <field name="name">mansmith.inquiry.search</field>
+        <field name="model">mansmith.inquiry</field>
+        <field name="arch" type="xml">
+            <search string="Search Program Inquiries">
+                <field name="name"/>
+                <field name="company"/>
+                <field name="email"/>
+                <field name="topic"/>
+                <filter string="New" name="filter_new" domain="[('state', '=', 'new')]"/>
+                <filter string="Contacted" name="filter_contacted" domain="[('state', '=', 'contacted')]"/>
+                <filter string="Closed" name="filter_closed" domain="[('state', '=', 'closed')]"/>
+                <group>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Website" name="group_website" context="{'group_by': 'website_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_mansmith_inquiry_list" model="ir.ui.view">
+        <field name="name">mansmith.inquiry.list</field>
+        <field name="model">mansmith.inquiry</field>
+        <field name="arch" type="xml">
+            <list string="Program Inquiries" decoration-info="state == 'new'" decoration-success="state == 'closed'">
+                <field name="create_date"/>
+                <field name="name"/>
+                <field name="company"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="topic"/>
+                <field name="state" widget="badge"/>
+                <field name="website_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_mansmith_inquiry_form" model="ir.ui.view">
+        <field name="name">mansmith.inquiry.form</field>
+        <field name="model">mansmith.inquiry</field>
+        <field name="arch" type="xml">
+            <form string="Program Inquiry">
+                <header>
+                    <button name="action_mark_contacted" type="object" string="Mark Contacted" class="oe_highlight" invisible="state != 'new'"/>
+                    <button name="action_mark_closed" type="object" string="Mark Closed" class="oe_highlight" invisible="state == 'closed'"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state == 'new'"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Contact Details">
+                            <field name="name"/>
+                            <field name="company"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </group>
+                        <group string="Inquiry Metadata">
+                            <field name="topic"/>
+                            <field name="website_id" readonly="1"/>
+                            <field name="create_date" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Team Size &amp; Objectives">
+                        <field name="message" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mansmith_inquiry" model="ir.actions.act_window">
+        <field name="name">Program Inquiries</field>
+        <field name="res_model">mansmith.inquiry</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_mansmith_inquiry_search"/>
+        <field name="context">{'search_default_filter_new': 1}</field>
+    </record>
+
+    <menuitem
+        id="menu_mansmith_inquiries_root"
+        name="Mansmith Inquiries"
+        parent="website.menu_website_configuration"
+        action="action_mansmith_inquiry"
+        sequence="60"
+    />
+</odoo>

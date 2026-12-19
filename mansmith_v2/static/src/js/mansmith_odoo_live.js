@@ -51,6 +51,7 @@ function applyTheme(theme) {
 }
 
 function initTheme() {
+    if (!document.querySelector(".o_mansmith_showcase_root")) return;
     let saved = "dark";
     try {
         const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
@@ -93,6 +94,29 @@ function initHeaderInteractions() {
                 const open = drawer.classList.toggle("is-open");
                 menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
             }
+            return;
+        }
+
+        const drawerLink = ev.target.closest?.(".ms-mobile-drawer a");
+        if (drawerLink) {
+            const drawer = document.querySelector(".ms-mobile-drawer");
+            if (drawer?.classList.contains("is-open")) {
+                drawer.classList.remove("is-open");
+                document
+                    .querySelector('[data-ms-action="toggle-mobile-menu"]')
+                    ?.setAttribute("aria-expanded", "false");
+            }
+        }
+    });
+
+    document.addEventListener("keydown", (ev) => {
+        if (ev.key !== "Escape") return;
+        const drawer = document.querySelector(".ms-mobile-drawer");
+        if (drawer?.classList.contains("is-open")) {
+            drawer.classList.remove("is-open");
+            document
+                .querySelector('[data-ms-action="toggle-mobile-menu"]')
+                ?.setAttribute("aria-expanded", "false");
         }
     });
 
@@ -261,29 +285,57 @@ function initFiltersAndTracks() {
         });
     }
 
-    /* Public Schedule live search */
+    /* Public Schedule live search + dynamic result counter */
     const evSearch = document.getElementById("ms-ev-search-input");
     const evRows = Array.from(document.querySelectorAll(".ms-ev-row"));
+    const evCountEl = document.querySelector(".ms-ev-result-count");
     if (evSearch && evRows.length > 0) {
-        evSearch.addEventListener("input", () => {
+        const updateSearch = () => {
             const q = evSearch.value.trim().toLowerCase();
+            let visible = 0;
             evRows.forEach((row) => {
                 const hay = (row.textContent || "").toLowerCase();
-                row.classList.toggle("is-hidden-by-filter", Boolean(q && !hay.includes(q)));
+                const hidden = Boolean(q && !hay.includes(q));
+                row.classList.toggle("is-hidden-by-filter", hidden);
+                if (!hidden) visible += 1;
             });
-        });
+            if (evCountEl) {
+                evCountEl.textContent = `${visible} ${visible === 1 ? "Program" : "Programs"}`;
+            }
+        };
+        evSearch.addEventListener("input", updateSearch);
+        updateSearch();
     }
 
-    /* Inquiry form local confirmation */
-    const inquiryForm = document.querySelector(".ms-inquiry-form");
-    if (inquiryForm) {
-        inquiryForm.addEventListener("submit", (ev) => {
+    /* Inquiry forms (supports Home + dropped Website Builder snippets) */
+    document.querySelectorAll(".ms-inquiry-form").forEach((inquiryForm) => {
+        if (inquiryForm.dataset.msBound === "1") return;
+        inquiryForm.dataset.msBound = "1";
+
+        const getField = (name, fallbackId) =>
+            inquiryForm.querySelector(`[name="${name}"]`) ||
+            (fallbackId ? inquiryForm.querySelector(`#${fallbackId}`) : null);
+
+        inquiryForm.addEventListener("submit", async (ev) => {
             if (isOdooEditorActive()) return;
             ev.preventDefault();
+
             const errEl = inquiryForm.querySelector(".ms-form-error");
-            const nameVal = (inquiryForm.querySelector("#inq-name")?.value || "").trim();
-            const emailVal = (inquiryForm.querySelector("#inq-email")?.value || "").trim();
-            const msgVal = (inquiryForm.querySelector("#inq-msg")?.value || "").trim();
+            const okEl = inquiryForm.querySelector(".ms-form-success");
+            const btn = inquiryForm.querySelector('button[type="submit"]');
+
+            const nameEl = getField("name", "inq-name");
+            const companyEl = getField("company", "inq-org");
+            const emailEl = getField("email", "inq-email");
+            const phoneEl = getField("phone", "inq-phone");
+            const topicEl = getField("topic", "inq-topic");
+            const msgEl = getField("message", "inq-msg");
+
+            const nameVal = (nameEl?.value || "").trim();
+            const emailVal = (emailEl?.value || "").trim();
+            const msgVal = (msgEl?.value || "").trim();
+
+            if (okEl) okEl.style.display = "none";
             if (!nameVal || !emailVal || !msgVal) {
                 if (errEl) {
                     errEl.textContent = "Please complete your name, email, and message.";
@@ -292,35 +344,85 @@ function initFiltersAndTracks() {
                 return;
             }
             if (errEl) errEl.style.display = "none";
-            const btn = inquiryForm.querySelector('button[type="submit"]');
+
+            const formData = new FormData();
+            formData.append("name", nameVal);
+            formData.append("company", (companyEl?.value || "").trim());
+            formData.append("email", emailVal);
+            formData.append("phone", (phoneEl?.value || "").trim());
+            formData.append("topic", (topicEl?.value || "").trim());
+            formData.append("message", msgVal);
+
+            const csrfToken =
+                globalThis.odoo?.csrf_token ||
+                inquiryForm.querySelector('[name="csrf_token"]')?.value ||
+                "";
+            if (csrfToken) formData.append("csrf_token", csrfToken);
+
+            const defaultBtnLabel = btn?.textContent || "Submit Program Inquiry";
             if (btn) {
-                btn.textContent = "Inquiry Received — Thank You!";
+                btn.textContent = "Submitting…";
                 btn.setAttribute("disabled", "disabled");
             }
+
+            try {
+                const res = await fetch(inquiryForm.getAttribute("action") || "/mansmith/inquiry", {
+                    method: "POST",
+                    body: formData,
+                    credentials: "same-origin",
+                });
+                const payload = await res.json().catch(() => null);
+                if (!res.ok || !payload?.ok) {
+                    throw new Error(payload?.error || "Unable to submit your inquiry right now. Please try again.");
+                }
+                inquiryForm.reset();
+                if (okEl) {
+                    okEl.textContent = "Thank you! Your inquiry has been received by the Mansmith Desk.";
+                    okEl.style.display = "block";
+                }
+                if (btn) {
+                    btn.textContent = "Inquiry Received — Thank You!";
+                }
+            } catch (err) {
+                if (errEl) {
+                    errEl.textContent = err?.message || "Unable to submit your inquiry right now.";
+                    errEl.style.display = "block";
+                }
+                if (btn) {
+                    btn.textContent = defaultBtnLabel;
+                    btn.removeAttribute("disabled");
+                }
+            }
         });
+
         inquiryForm.querySelectorAll(".ms-preset-chip").forEach((chip) => {
             chip.addEventListener("click", () => {
                 inquiryForm
                     .querySelectorAll(".ms-preset-chip")
                     .forEach((c) => c.classList.remove("is-selected"));
                 chip.classList.add("is-selected");
-                const topicInput = inquiryForm.querySelector("#inq-topic");
+                const topicInput = getField("topic", "inq-topic");
                 if (topicInput) topicInput.value = chip.textContent?.trim() || "";
             });
         });
-    }
+    });
 }
 
 /* -------------------- Live Three.js 3D Stages (Editor-Safe) -------------------- */
 let prismStageHandle = null;
 let prismPointerCleanup = null;
 let booksStageHandle = null;
+let booksListenersAbort = null;
 let stagesMounted = false;
 
 function teardownStages() {
     if (prismPointerCleanup) {
         prismPointerCleanup();
         prismPointerCleanup = null;
+    }
+    if (booksListenersAbort) {
+        booksListenersAbort.abort();
+        booksListenersAbort = null;
     }
     if (prismStageHandle) {
         prismStageHandle.destroy();
@@ -387,11 +489,18 @@ function mountLiveStages() {
         const authorEl = document.querySelector("[data-ms-bk-active-author]");
         const priceEl = document.querySelector("[data-ms-bk-active-price]");
         const counterEl = document.querySelector("[data-ms-bk-counter]");
+        const setActivePreset = (preset) => {
+            document.querySelectorAll("[data-ms-bk-preset]").forEach((btn) => {
+                btn.classList.toggle("is-active", btn.dataset.msBkPreset === preset);
+            });
+        };
+
         const selectBook = (idx) => {
             activeIdx = ((idx % BOOKS_ECOMMERCE_CATALOG.length) + BOOKS_ECOMMERCE_CATALOG.length) % BOOKS_ECOMMERCE_CATALOG.length;
             const b = BOOKS_ECOMMERCE_CATALOG[activeIdx];
             booksStageHandle?.setBook(b);
             booksStageHandle?.setViewPreset("hero");
+            setActivePreset("hero");
             if (titleEl) titleEl.textContent = b.title;
             if (authorEl) authorEl.textContent = b.author;
             if (priceEl) priceEl.textContent = formatPhp(b.pricePhp);
@@ -403,17 +512,29 @@ function mountLiveStages() {
             });
         };
 
+        if (booksListenersAbort) booksListenersAbort.abort();
+        booksListenersAbort = new AbortController();
+        const sig = { signal: booksListenersAbort.signal };
+
         document.querySelectorAll("[data-ms-bk-prev]").forEach((b) =>
-            b.addEventListener("click", () => selectBook(activeIdx - 1))
+            b.addEventListener("click", () => selectBook(activeIdx - 1), sig)
         );
         document.querySelectorAll("[data-ms-bk-next]").forEach((b) =>
-            b.addEventListener("click", () => selectBook(activeIdx + 1))
+            b.addEventListener("click", () => selectBook(activeIdx + 1), sig)
         );
         document.querySelectorAll("[data-ms-bk-select]").forEach((b) =>
-            b.addEventListener("click", () => selectBook(Number(b.dataset.msBkSelect || 0)))
+            b.addEventListener("click", () => selectBook(Number(b.dataset.msBkSelect || 0)), sig)
         );
         document.querySelectorAll("[data-ms-bk-preset]").forEach((b) =>
-            b.addEventListener("click", () => booksStageHandle?.setViewPreset(b.dataset.msBkPreset))
+            b.addEventListener(
+                "click",
+                () => {
+                    const preset = b.dataset.msBkPreset || "hero";
+                    booksStageHandle?.setViewPreset(preset);
+                    setActivePreset(preset);
+                },
+                sig
+            )
         );
     }
 
@@ -429,12 +550,30 @@ function syncStages() {
 }
 
 function init() {
+    if (document.documentElement.dataset.msOdooLiveReady === "1") return;
+    document.documentElement.dataset.msOdooLiveReady = "1";
+
     initTheme();
     initHeaderInteractions();
     initFeaturedEventsCarousel();
     initTestimonialsCarousel();
     initFiltersAndTracks();
+
+    const hasStage = Boolean(
+        document.querySelector(".ms-courses-webgl, .ms-bk-webgl-mount")
+    );
+    if (!hasStage) return;
+
     syncStages();
+
+    if (!globalThis.MansmithThreeVendor?.THREE) {
+        window.addEventListener("load", () => {
+            if (!isOdooEditorActive() && (!prismStageHandle || !booksStageHandle)) {
+                teardownStages();
+                syncStages();
+            }
+        }, { once: true });
+    }
 
     const obs = new MutationObserver(() => syncStages());
     if (document.body) obs.observe(document.body, { attributes: true, attributeFilter: ["class"] });

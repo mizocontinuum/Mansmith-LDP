@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="mansmith_snippets" inherit_id="website.snippets" name="Mansmith Website Snippets">
+        <xpath expr="//snippets[@id='snippet_groups']" position="inside">
+            <t snippet-group="mansmith" t-snippet="website.s_snippet_group" string="Mansmith" t-thumbnail="/mansmith_v2/static/src/img/mansmith-logo.png"/>
+        </xpath>
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+            <t t-snippet="mansmith_v2.s_mansmith_hero" string="Mansmith Hero Banner" group="mansmith" t-thumbnail="/mansmith_v2/static/src/img/executive_boardroom_seminar_1796098113248.jpg"/>
+            <t t-snippet="mansmith_v2.s_mansmith_conferences" string="Mansmith Conferences Grid" group="mansmith" t-thumbnail="/mansmith_v2/static/src/img/business_summit_stage_1796098113728.jpg"/>
+            <t t-snippet="mansmith_v2.s_mansmith_awards" string="Mansmith Awards Grid" group="mansmith" t-thumbnail="/mansmith_v2/static/src/img/media/image_8a82f493.png"/>
+            <t t-snippet="mansmith_v2.s_mansmith_training" string="Mansmith Training Group" group="mansmith" t-thumbnail="/mansmith_v2/static/src/img/track_marketing_studio_1796107698501.jpg"/>
+            <t t-snippet="mansmith_v2.s_mansmith_inquiries" string="Mansmith Inquiry Desk" group="mansmith" t-thumbnail="/mansmith_v2/static/src/img/prosperity-forum.jpg"/>
+        </xpath>
+    </template>
+</odoo>

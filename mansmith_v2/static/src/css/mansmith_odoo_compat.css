@@ -146,3 +146,38 @@ body.editor_enable .ms-bk-webgl-mount::after {
 .ms-mobile-drawer.is-open {
   display: block;
 }
+
+/* Guard Odoo 19 Website Builder chrome & top actions against dark theme leaks */
+.o_we_website_top_actions,
+.o_website_builder .o-website-builder_sidebar,
+#oe_main_menu_navbar * {
+  box-sizing: border-box;
+}
+
+html.o_website_builder {
+  scroll-behavior: auto;
+}
+
+/* Ensure dragged Mansmith snippets render cleanly inside standard Odoo #wrap */
+#wrap > section.o_mansmith_showcase_root {
+  width: 100%;
+  position: relative;
+}
+
+#wrap > section.o_mansmith_showcase_root .ms-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Keep native Odoo pages without Mansmith blocks (/web/login, /my/home, /contactus) unaffected */
+html:not(:has(.o_mansmith_showcase_root)),
+body:not(:has(.o_mansmith_showcase_root)),
+body:not(:has(.o_mansmith_showcase_root)) #wrapwrap {
+  background-color: #ffffff;
+  color: #212529;
+  scroll-behavior: auto;
+}
+
+

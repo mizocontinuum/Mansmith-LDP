@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_mansmith_hero" name="Mansmith Hero Banner">
+        <section class="s_mansmith_hero o_mansmith_showcase_root ms-hero-section" data-snippet="s_mansmith_hero" data-name="Mansmith Hero Banner">
+            <div aria-hidden="true" class="ms-grid-bg"></div>
+            <div aria-hidden="true" class="ms-hero-aura"></div>
+            <div class="ms-container ms-hero-inner">
+                <div class="ms-hero-band">
+                    <div class="ms-hero-copy">
+                        <p class="ms-eyebrow">Mansmith and Fielders, Inc. · Executive Learning</p>
+                        <h1 class="ms-hero-title">Learn with <span class="ms-gold-text">Mansmith</span></h1>
+                        <p class="ms-hero-subtitle">
+                            Engage your leadership team with seminars, executive forums, and
+                            boardroom workshops led by experienced consultants renowned for
+                            proven commercial results.
+                        </p>
+                    </div>
+                    <div class="ms-hero-side">
+                        <div class="ms-hero-ctas">
+                            <a href="/public-schedule" class="ms-btn-gold ms-btn-sheen">
+                                <span>Explore 2026 Events</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

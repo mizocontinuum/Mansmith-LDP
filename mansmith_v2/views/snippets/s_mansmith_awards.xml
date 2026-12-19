@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_mansmith_awards" name="Mansmith Awards Grid">
+        <section class="s_mansmith_awards o_mansmith_showcase_root ms-ca-section is-awards" data-snippet="s_mansmith_awards" data-name="Mansmith Awards">
+            <div class="ms-container ms-ca-container">
+                <div class="ms-ca-header">
+                    <div>
+                        <p class="ms-eyebrow">Industry Recognition</p>
+                        <h2 class="ms-title">Awards</h2>
+                        <p class="ms-lead">Flagship Mansmith honors celebrating Filipino innovators, young market masters, senior mentors, and purposeful founders.</p>
+                    </div>
+                    <a href="/awards" class="ms-btn-gold-ghost">
+                        <span>Explore Awards</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </a>
+                </div>
+                <div class="ms-tg-grid">
+                    <article class="ms-plinth-card">
+                        <div aria-hidden="true" class="ms-plinth-rim"></div>
+                        <div class="ms-plinth-stage">
+                            <div class="ms-plinth-white">
+                                <img src="/mansmith_v2/static/src/img/media/image_8a82f493.png" alt="Mansmith Innovation Awards" class="ms-ca-award-logo"/>
+                            </div>
+                            <svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" class="ms-plinth-wedge"><polygon points="0,36 400,0 400,36" fill="#0d132b"></polygon></svg>
+                        </div>
+                        <div class="ms-plinth-body">
+                            <div>
+                                <p class="ms-plinth-kicker">MIA · Annual Recognition</p>
+                                <h3 class="ms-plinth-title">Mansmith Innovation Awards</h3>
+                                <p class="ms-plinth-desc">Recognizing Filipino innovators making an impact locally and globally.</p>
+                            </div>
+                            <div class="ms-plinth-footer">
+                                <a href="/awards" class="ms-btn-gold is-full">
+                                    <span>Learn More</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="ms-plinth-card">
+                        <div aria-hidden="true" class="ms-plinth-rim"></div>
+                        <div class="ms-plinth-stage">
+                            <div class="ms-plinth-white">
+                                <img src="/mansmith_v2/static/src/img/media/image_9cc3a1fa.png" alt="Mansmith Young Market Masters Awards" class="ms-ca-award-logo"/>
+                            </div>
+                            <svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" class="ms-plinth-wedge"><polygon points="0,36 400,0 400,36" fill="#0d132b"></polygon></svg>
+                        </div>
+                        <div class="ms-plinth-body">
+                            <div>
+                                <p class="ms-plinth-kicker">YMMA · Youth Leadership</p>
+                                <h3 class="ms-plinth-title">Young Market Masters Awards</h3>
+                                <p class="ms-plinth-desc">Honoring young achievers excelling in marketing, sales, and entrepreneurship.</p>
+                            </div>
+                            <div class="ms-plinth-footer">
+                                <a href="/awards" class="ms-btn-gold is-full">
+                                    <span>Learn More</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="ms-plinth-card">
+                        <div aria-hidden="true" class="ms-plinth-rim"></div>
+                        <div class="ms-plinth-stage">
+                            <div class="ms-plinth-white">
+                                <img src="/mansmith_v2/static/src/img/media/image_107fc98b.png" alt="The WE Awards for Purposeful Entrepreneurship" class="ms-ca-award-logo"/>
+                            </div>
+                            <svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" class="ms-plinth-wedge"><polygon points="0,36 400,0 400,36" fill="#0d132b"></polygon></svg>
+                        </div>
+                        <div class="ms-plinth-body">
+                            <div>
+                                <p class="ms-plinth-kicker">WE Awards · Entrepreneurship</p>
+                                <h3 class="ms-plinth-title">The WE Awards</h3>
+                                <p class="ms-plinth-desc">Celebrating purposeful founders creating sustainable social and economic value.</p>
+                            </div>
+                            <div class="ms-plinth-footer">
+                                <a href="/awards" class="ms-btn-gold is-full">
+                                    <span>Learn More</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

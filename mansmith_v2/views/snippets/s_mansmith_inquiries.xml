@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_mansmith_inquiries" name="Mansmith Program Inquiry Desk">
+        <section class="s_mansmith_inquiries o_mansmith_showcase_root ms-inquiries-section" data-snippet="s_mansmith_inquiries" data-name="Mansmith Program Inquiry Desk">
+            <div class="ms-container ms-section-pad">
+                <div class="ms-inquiries-grid">
+                    <div class="ms-inquiries-info">
+                        <p class="ms-eyebrow">Corporate Advisory &amp; Registrations</p>
+                        <h2 class="ms-title">Speak with the Mansmith Desk</h2>
+                        <p class="ms-lead">Coordinate group enrollments for upcoming forums, design a private in-house leadership sprint, or explore custom corporate training cohorts.</p>
+                        <div class="ms-contact-list">
+                            <a href="tel:+639176271888" class="ms-contact-card"><span class="ms-contact-left"><span class="ms-contact-value ms-tabular">0917 627 1888</span></span><span class="ms-contact-right"><span class="ms-contact-tag">Globe</span></span></a>
+                            <a href="tel:+639188116888" class="ms-contact-card"><span class="ms-contact-left"><span class="ms-contact-value ms-tabular">0918 811 6888</span></span><span class="ms-contact-right"><span class="ms-contact-tag">Smart</span></span></a>
+                            <a href="mailto:info@mansmith.net" class="ms-contact-card"><span class="ms-contact-left"><span class="ms-contact-value ms-tabular">info@mansmith.net</span></span><span class="ms-contact-right"><span class="ms-contact-tag">Email</span></span></a>
+                        </div>
+                    </div>
+                    <div class="ms-inquiries-card">
+                        <form class="ms-inquiry-form" action="/mansmith/inquiry" method="post" novalidate="novalidate">
+                            <div class="ms-form-row-2">
+                                <div><label class="ms-field-label">Full Name</label><input name="name" type="text" required="required" placeholder="Maria Santos" class="ms-input"/></div>
+                                <div><label class="ms-field-label">Company / Organization</label><input name="company" type="text" placeholder="Acme Holdings Inc." class="ms-input"/></div>
+                            </div>
+                            <div class="ms-form-row-2">
+                                <div><label class="ms-field-label">Work Email</label><input name="email" type="email" required="required" placeholder="maria@company.ph" class="ms-input"/></div>
+                                <div><label class="ms-field-label">Mobile Number (Optional)</label><input name="phone" type="tel" placeholder="0917 000 0000" class="ms-input"/></div>
+                            </div>
+                            <div>
+                                <label class="ms-field-label">Program or Inquiry Subject</label>
+                                <div role="group" aria-label="Quick topic presets" class="ms-preset-row">
+                                    <button type="button" class="ms-preset-chip is-selected">2026 Mansmith Prosperity Forum</button>
+                                    <button type="button" class="ms-preset-chip">In-House Seminar</button>
+                                    <button type="button" class="ms-preset-chip">Continuum Academy Inc.</button>
+                                    <button type="button" class="ms-preset-chip">Day 8 Business Academy</button>
+                                    <button type="button" class="ms-preset-chip">Coach Institute</button>
+                                </div>
+                                <input name="topic" type="text" value="2026 Mansmith Prosperity Forum" class="ms-input is-spaced"/>
+                            </div>
+                            <div>
+                                <label class="ms-field-label">Team Size &amp; Objectives</label>
+                                <textarea name="message" rows="4" required="required" placeholder="Share preferred dates, number of participants, or team goals..." class="ms-input ms-textarea"></textarea>
+                            </div>
+                            <p role="alert" class="ms-form-error" style="display:none;"></p>
+                            <p role="status" class="ms-form-success" style="display:none;color:#f4c424;font-weight:600;margin:0.25rem 0;"></p>
+                            <div class="ms-form-footer">
+                                <span class="ms-form-hint">Direct desk response during business hours (Mon–Fri).</span>
+                                <button type="submit" class="ms-btn-gold">Submit Program Inquiry</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

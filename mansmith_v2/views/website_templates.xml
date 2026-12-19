@@ -6,10 +6,14 @@
         <link rel="preconnect" href="https://fonts.googleapis.com"/>
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
-        <link rel="stylesheet" href="/mansmith_v2/static/src/css/mansmith.css"/>
-        <link rel="stylesheet" href="/mansmith_v2/static/src/css/mansmith_odoo_compat.css"/>
-        <script src="/mansmith_v2/static/lib/three/three-studio-vendor.js" defer="defer"></script>
-        <script type="module" src="/mansmith_v2/static/src/js/mansmith_odoo_live.js"></script>
+        <script>(function(){try{var t=localStorage.getItem('mansmith_theme');document.documentElement.dataset.msTheme=(t==='light'?'light':'dark');}catch(e){document.documentElement.dataset.msTheme='dark';}})();</script>
+    </template>
+
+    <template id="ms_global_frontend_scripts" inherit_id="website.layout" name="Mansmith Frontend Scripts (Global)">
+        <xpath expr="//head" position="inside">
+            <script src="/mansmith_v2/static/lib/three/three-studio-vendor.js" defer="defer"></script>
+            <script type="module" src="/mansmith_v2/static/src/js/mansmith_odoo_live.js"></script>
+        </xpath>
     </template>
 
     <template id="ms_navbar" name="Mansmith Editable Header &amp; Event Banner">
@@ -49,7 +53,8 @@
                                 <a href="/public-schedule" aria-label="Search seminars" class="ms-util-btn">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
                                 </a>
-                                <a href="/web/login" class="ms-account-pill">Sign in</a>
+                                <a t-if="request.env.user._is_public()" href="/web/login" class="ms-account-pill">Sign in</a>
+                                <a t-else="" href="/my/home" class="ms-account-pill">Account</a>
                                 <button type="button" data-ms-action="toggle-theme" aria-label="Toggle Light/Dark theme" class="ms-util-btn ms-theme-btn">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path></svg>
                                 </button>
@@ -112,7 +117,8 @@
                                 <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.17 14.75l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20 4H5.21l-.94-2H1v2h2l3.6 7.59-1.35 2.44C4.52 15.37 5.48 17 7 17h12v-2H7.42c-.14 0-.25-.11-.25-.25z"></path></svg>
                             </a>
 
-                            <a href="/web/login" class="ms-account-btn">Sign in</a>
+                            <a t-if="request.env.user._is_public()" href="/web/login" class="ms-account-btn">Sign in</a>
+                            <a t-else="" href="/my/home" class="ms-account-btn">My Account</a>
 
                             <button type="button" data-ms-action="toggle-theme" aria-label="Toggle Light/Dark theme" aria-pressed="false" class="ms-theme-toggle-btn">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path></svg>
@@ -238,6 +244,7 @@
         </footer>
     </template>
 
+    <data noupdate="1">
     <record id="page_mansmith_home" model="website.page">
         <field name="name">Mansmith Home</field>
         <field name="url">/</field>
@@ -252,12 +259,13 @@
                     <t t-set="no_footer" t-value="True"/>
                     <t t-set="title">Mansmith and Fielders, Inc.</t>
                     <t t-set="head"><t t-call="mansmith_v2.ms_head_assets"/></t>
-                    <div id="wrap" class="oe_structure oe_empty o_mansmith_showcase_root ms-app-shell is-dark-mode">
+                    <div class="o_mansmith_showcase_root ms-app-shell is-dark-mode">
                         <t t-call="mansmith_v2.ms_navbar"><t t-set="ms_active_nav" t-value="'home'"/></t>
-                        <main id="main-content" class="ms-page-stage">
+                        <div id="wrap" class="oe_structure">
+                            <main id="main-content" class="ms-page-stage">
                             
             <div data-ms-featured-root="1">
-                <section id="ms-hero-top" aria-labelledby="learn-heading" class="o_mansmith_showcase_root ms-hero-section">
+                <section id="ms-hero-top" aria-labelledby="learn-heading" class="o_mansmith_showcase_root ms-hero-section" data-snippet="s_mansmith_hero" data-name="Mansmith Hero Banner">
                     <div aria-hidden="true" class="ms-grid-bg"></div>
                     <div aria-hidden="true" class="ms-hero-aura"></div>
                     <div class="ms-container ms-hero-inner">
@@ -722,7 +730,7 @@
                     <path d="M 0,515 C 340,565 760,435 1030,190 C 1175,60 1310,12 1440,0" class="ms-ca-wave-line" fill="none" stroke="#F4C424" stroke-opacity="0.16" stroke-width="1.5"></path>
                 </svg>
 
-                <section id="conferences" aria-labelledby="conferences-heading" class="ms-ca-section">
+                <section id="conferences" aria-labelledby="conferences-heading" class="ms-ca-section" data-snippet="s_mansmith_conferences" data-name="Mansmith Conferences">
                     <div class="ms-container ms-ca-container">
                         <div class="ms-ca-header">
                             <div>
@@ -940,7 +948,7 @@
                     </div>
                 </section>
 
-                <section id="awards" aria-labelledby="awards-heading" class="ms-ca-section is-awards">
+                <section id="awards" aria-labelledby="awards-heading" class="ms-ca-section is-awards" data-snippet="s_mansmith_awards" data-name="Mansmith Awards">
                     <div class="ms-container ms-ca-container">
                         <div class="ms-ca-header">
                             <div>
@@ -1366,7 +1374,7 @@
                 </div>
             </section>
 
-            <section id="training-group" aria-labelledby="training-group-heading" class="o_mansmith_showcase_root ms-tg-section">
+            <section id="training-group" aria-labelledby="training-group-heading" class="o_mansmith_showcase_root ms-tg-section" data-snippet="s_mansmith_training" data-name="Mansmith Training Group">
                 <div aria-hidden="true" class="ms-grid-bg"></div>
                 <div aria-hidden="true" class="ms-tg-aura"></div>
                 <div class="ms-container ms-section-pad">
@@ -1783,7 +1791,7 @@
                 </div>
             </section>
 
-            <section id="inquiries" aria-labelledby="inquiries-heading" class="o_mansmith_showcase_root ms-inquiries-section">
+            <section id="inquiries" aria-labelledby="inquiries-heading" class="o_mansmith_showcase_root ms-inquiries-section" data-snippet="s_mansmith_inquiries" data-name="Mansmith Program Inquiry Desk">
                 <div class="ms-container ms-section-pad">
                     <div class="ms-inquiries-grid">
                         <div class="ms-inquiries-info">
@@ -1799,14 +1807,14 @@
                         </div>
 
                         <div class="ms-inquiries-card">
-                            <form class="ms-inquiry-form" novalidate="novalidate">
+                            <form class="ms-inquiry-form" action="/mansmith/inquiry" method="post" novalidate="novalidate">
                                 <div class="ms-form-row-2">
-                                    <div><label for="inq-name" class="ms-field-label">Full Name</label><input id="inq-name" type="text" required="required" placeholder="Maria Santos" class="ms-input"/></div>
-                                    <div><label for="inq-org" class="ms-field-label">Company / Organization</label><input id="inq-org" type="text" placeholder="Acme Holdings Inc." class="ms-input"/></div>
+                                    <div><label for="inq-name" class="ms-field-label">Full Name</label><input id="inq-name" name="name" type="text" required="required" placeholder="Maria Santos" class="ms-input"/></div>
+                                    <div><label for="inq-org" class="ms-field-label">Company / Organization</label><input id="inq-org" name="company" type="text" placeholder="Acme Holdings Inc." class="ms-input"/></div>
                                 </div>
                                 <div class="ms-form-row-2">
-                                    <div><label for="inq-email" class="ms-field-label">Work Email</label><input id="inq-email" type="email" required="required" placeholder="maria@company.ph" class="ms-input"/></div>
-                                    <div><label for="inq-phone" class="ms-field-label">Mobile Number (Optional)</label><input id="inq-phone" type="tel" placeholder="0917 000 0000" class="ms-input"/></div>
+                                    <div><label for="inq-email" class="ms-field-label">Work Email</label><input id="inq-email" name="email" type="email" required="required" placeholder="maria@company.ph" class="ms-input"/></div>
+                                    <div><label for="inq-phone" class="ms-field-label">Mobile Number (Optional)</label><input id="inq-phone" name="phone" type="tel" placeholder="0917 000 0000" class="ms-input"/></div>
                                 </div>
                                 <div>
                                     <label for="inq-topic" class="ms-field-label">Program or Inquiry Subject</label>
@@ -1817,13 +1825,14 @@
                                         <button type="button" class="ms-preset-chip">Day 8 Business Academy</button>
                                         <button type="button" class="ms-preset-chip">Coach Institute</button>
                                     </div>
-                                    <input id="inq-topic" type="text" value="2026 Mansmith Prosperity Forum" class="ms-input is-spaced"/>
+                                    <input id="inq-topic" name="topic" type="text" value="2026 Mansmith Prosperity Forum" class="ms-input is-spaced"/>
                                 </div>
                                 <div>
                                     <label for="inq-msg" class="ms-field-label">Team Size &amp; Objectives</label>
-                                    <textarea id="inq-msg" rows="4" required="required" placeholder="Share preferred dates, number of participants, or team goals..." class="ms-input ms-textarea"></textarea>
+                                    <textarea id="inq-msg" name="message" rows="4" required="required" placeholder="Share preferred dates, number of participants, or team goals..." class="ms-input ms-textarea"></textarea>
                                 </div>
                                 <p role="alert" class="ms-form-error" style="display:none;"></p>
+                                <p role="status" class="ms-form-success" style="display:none;color:#f4c424;font-weight:600;margin:0.25rem 0;"></p>
                                 <div class="ms-form-footer">
                                     <span class="ms-form-hint">Direct desk response during business hours (Mon–Fri).</span>
                                     <button type="submit" class="ms-btn-gold">Submit Program Inquiry</button>
@@ -1834,6 +1843,7 @@
                 </div>
             </section>
                         </main>
+                        </div>
                         <t t-call="mansmith_v2.ms_footer"/>
                     </div>
                 </t>
@@ -1855,9 +1865,10 @@
                     <t t-set="no_footer" t-value="True"/>
                     <t t-set="title">About Us | Mansmith and Fielders, Inc.</t>
                     <t t-set="head"><t t-call="mansmith_v2.ms_head_assets"/></t>
-                    <div id="wrap" class="oe_structure oe_empty o_mansmith_showcase_root ms-app-shell is-dark-mode">
+                    <div class="o_mansmith_showcase_root ms-app-shell is-dark-mode">
                         <t t-call="mansmith_v2.ms_navbar"><t t-set="ms_active_nav" t-value="'about'"/></t>
-                        <main id="main-content" class="ms-page-stage">
+                        <div id="wrap" class="oe_structure">
+                            <main id="main-content" class="ms-page-stage">
                             
             <div class="ms-about-page-wrap">
                 <section id="about-us" aria-labelledby="ms-about-heading" class="ms-about-section">
@@ -1917,6 +1928,7 @@
                 </section>
             </div>
                         </main>
+                        </div>
                         <t t-call="mansmith_v2.ms_footer"/>
                     </div>
                 </t>
@@ -1938,9 +1950,10 @@
                     <t t-set="no_footer" t-value="True"/>
                     <t t-set="title">Who We Are | Mansmith and Fielders, Inc.</t>
                     <t t-set="head"><t t-call="mansmith_v2.ms_head_assets"/></t>
-                    <div id="wrap" class="oe_structure oe_empty o_mansmith_showcase_root ms-app-shell is-dark-mode">
+                    <div class="o_mansmith_showcase_root ms-app-shell is-dark-mode">
                         <t t-call="mansmith_v2.ms_navbar"><t t-set="ms_active_nav" t-value="'about'"/></t>
-                        <main id="main-content" class="ms-page-stage">
+                        <div id="wrap" class="oe_structure">
+                            <main id="main-content" class="ms-page-stage">
                             
             <div class="ms-conf-page-wrap">
                 <section class="ms-conf-hero-section">
@@ -2002,6 +2015,7 @@
                 </section>
             </div>
                         </main>
+                        </div>
                         <t t-call="mansmith_v2.ms_footer"/>
                     </div>
                 </t>
@@ -2023,9 +2037,10 @@
                     <t t-set="no_footer" t-value="True"/>
                     <t t-set="title">Conferences | Mansmith and Fielders, Inc.</t>
                     <t t-set="head"><t t-call="mansmith_v2.ms_head_assets"/></t>
-                    <div id="wrap" class="oe_structure oe_empty o_mansmith_showcase_root ms-app-shell is-dark-mode">
+                    <div class="o_mansmith_showcase_root ms-app-shell is-dark-mode">
                         <t t-call="mansmith_v2.ms_navbar"><t t-set="ms_active_nav" t-value="'conferences'"/></t>
-                        <main id="main-content" class="ms-page-stage">
+                        <div id="wrap" class="oe_structure">
+                            <main id="main-content" class="ms-page-stage">
                             
             <div class="ms-conf-page-wrap">
                 <section id="conferences-page" aria-labelledby="ms-conf-heading" class="ms-conf-hero-section">
@@ -2123,6 +2138,7 @@
                 </section>
             </div>
                         </main>
+                        </div>
                         <t t-call="mansmith_v2.ms_footer"/>
                     </div>
                 </t>
@@ -2144,9 +2160,10 @@
                     <t t-set="no_footer" t-value="True"/>
                     <t t-set="title">Awards | Mansmith and Fielders, Inc.</t>
                     <t t-set="head"><t t-call="mansmith_v2.ms_head_assets"/></t>
-                    <div id="wrap" class="oe_structure oe_empty o_mansmith_showcase_root ms-app-shell is-dark-mode">
+                    <div class="o_mansmith_showcase_root ms-app-shell is-dark-mode">
                         <t t-call="mansmith_v2.ms_navbar"><t t-set="ms_active_nav" t-value="'awards'"/></t>
-                        <main id="main-content" class="ms-page-stage">
+                        <div id="wrap" class="oe_structure">
+                            <main id="main-content" class="ms-page-stage">
                             
             <div class="ms-conf-page-wrap">
                 <section id="awards-page" aria-labelledby="ms-aw-heading" class="ms-conf-hero-section">
@@ -2217,6 +2234,7 @@
                 </section>
             </div>
                         </main>
+                        </div>
                         <t t-call="mansmith_v2.ms_footer"/>
                     </div>
                 </t>
@@ -2238,9 +2256,10 @@
                     <t t-set="no_footer" t-value="True"/>
                     <t t-set="title">Public Schedule | Mansmith and Fielders, Inc.</t>
                     <t t-set="head"><t t-call="mansmith_v2.ms_head_assets"/></t>
-                    <div id="wrap" class="oe_structure oe_empty o_mansmith_showcase_root ms-app-shell is-dark-mode">
+                    <div class="o_mansmith_showcase_root ms-app-shell is-dark-mode">
                         <t t-call="mansmith_v2.ms_navbar"><t t-set="ms_active_nav" t-value="'events'"/></t>
-                        <main id="main-content" class="ms-page-stage">
+                        <div id="wrap" class="oe_structure">
+                            <main id="main-content" class="ms-page-stage">
                             
             <div class="ms-conf-page-wrap">
                 <section id="events-page" aria-labelledby="ms-ev-heading" class="ms-conf-hero-section">
@@ -2346,6 +2365,7 @@
                 </section>
             </div>
                         </main>
+                        </div>
                         <t t-call="mansmith_v2.ms_footer"/>
                     </div>
                 </t>
@@ -2367,9 +2387,10 @@
                     <t t-set="no_footer" t-value="True"/>
                     <t t-set="title">In-House Seminars | Mansmith and Fielders, Inc.</t>
                     <t t-set="head"><t t-call="mansmith_v2.ms_head_assets"/></t>
-                    <div id="wrap" class="oe_structure oe_empty o_mansmith_showcase_root ms-app-shell is-dark-mode">
+                    <div class="o_mansmith_showcase_root ms-app-shell is-dark-mode">
                         <t t-call="mansmith_v2.ms_navbar"><t t-set="ms_active_nav" t-value="'in-house'"/></t>
-                        <main id="main-content" class="ms-page-stage">
+                        <div id="wrap" class="oe_structure">
+                            <main id="main-content" class="ms-page-stage">
                             
             <div class="ms-conf-page-wrap ms-ih-page-wrap">
                 <section id="in-house-page" aria-labelledby="ms-ih-heading" class="ms-ih-hero-band">
@@ -2422,6 +2443,7 @@
                 </section>
             </div>
                         </main>
+                        </div>
                         <t t-call="mansmith_v2.ms_footer"/>
                     </div>
                 </t>
@@ -2443,9 +2465,10 @@
                     <t t-set="no_footer" t-value="True"/>
                     <t t-set="title">Books &amp; Publications | Mansmith and Fielders, Inc.</t>
                     <t t-set="head"><t t-call="mansmith_v2.ms_head_assets"/></t>
-                    <div id="wrap" class="oe_structure oe_empty o_mansmith_showcase_root ms-app-shell is-dark-mode">
+                    <div class="o_mansmith_showcase_root ms-app-shell is-dark-mode">
                         <t t-call="mansmith_v2.ms_navbar"><t t-set="ms_active_nav" t-value="'books'"/></t>
-                        <main id="main-content" class="ms-page-stage">
+                        <div id="wrap" class="oe_structure">
+                            <main id="main-content" class="ms-page-stage">
                             
             <div class="ms-bk-page-wrap">
                 <section id="books-stage" aria-labelledby="ms-bk-heading" class="ms-bk-hero-section">
@@ -2556,6 +2579,7 @@
                 </section>
             </div>
                         </main>
+                        </div>
                         <t t-call="mansmith_v2.ms_footer"/>
                     </div>
                 </t>
@@ -2577,9 +2601,10 @@
                     <t t-set="no_footer" t-value="True"/>
                     <t t-set="title">Privacy Policy | Mansmith and Fielders, Inc.</t>
                     <t t-set="head"><t t-call="mansmith_v2.ms_head_assets"/></t>
-                    <div id="wrap" class="oe_structure oe_empty o_mansmith_showcase_root ms-app-shell is-dark-mode">
+                    <div class="o_mansmith_showcase_root ms-app-shell is-dark-mode">
                         <t t-call="mansmith_v2.ms_navbar"><t t-set="ms_active_nav" t-value="'privacy'"/></t>
-                        <main id="main-content" class="ms-page-stage">
+                        <div id="wrap" class="oe_structure">
+                            <main id="main-content" class="ms-page-stage">
                             
             <div class="ms-pp-page-wrap">
                 <section id="privacy-policy-page" aria-labelledby="ms-pp-heading" class="ms-pp-hero-band">
@@ -2632,10 +2657,12 @@
                 </section>
             </div>
                         </main>
+                        </div>
                         <t t-call="mansmith_v2.ms_footer"/>
                     </div>
                 </t>
             </t>
         </field>
     </record>
+    </data>
 </odoo>

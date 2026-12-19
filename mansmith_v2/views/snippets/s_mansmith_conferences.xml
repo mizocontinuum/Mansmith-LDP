@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_mansmith_conferences" name="Mansmith Conferences Grid">
+        <section class="s_mansmith_conferences o_mansmith_showcase_root ms-ca-section" data-snippet="s_mansmith_conferences" data-name="Mansmith Conferences Grid">
+            <div class="ms-container ms-ca-container">
+                <div class="ms-ca-header">
+                    <div>
+                        <p class="ms-eyebrow">Flagship Series</p>
+                        <h2 class="ms-title">Conferences &amp; Summits</h2>
+                        <p class="ms-lead">High-impact executive conferences designed for founders, C-suite leaders, and commercial teams.</p>
+                    </div>
+                    <a href="/conferences" class="ms-btn-gold-ghost">
+                        <span>Explore All</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </a>
+                </div>
+                <div class="ms-tg-grid">
+                    <article class="ms-plinth-card">
+                        <div aria-hidden="true" class="ms-plinth-rim"></div>
+                        <div class="ms-plinth-stage">
+                            <div class="ms-plinth-white">
+                                <img src="/mansmith_v2/static/src/img/media/image_77ed017a.png" alt="Mansmith Market Masters Conference" class="ms-ca-conf-logo"/>
+                            </div>
+                            <svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" class="ms-plinth-wedge"><polygon points="0,36 400,0 400,36" fill="#0d132b"></polygon></svg>
+                        </div>
+                        <div class="ms-plinth-body">
+                            <div>
+                                <p class="ms-plinth-kicker">C-Suite · Flagship</p>
+                                <h3 class="ms-plinth-title">Mansmith Market Masters Conference</h3>
+                                <p class="ms-plinth-desc">High-powered C-Suite executive Marketing Conference of the year</p>
+                            </div>
+                            <div class="ms-plinth-footer">
+                                <a href="/conferences" class="ms-btn-gold is-full">
+                                    <span>Learn More</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="ms-plinth-card">
+                        <div aria-hidden="true" class="ms-plinth-rim"></div>
+                        <div class="ms-plinth-stage">
+                            <div class="ms-plinth-white">
+                                <img src="/mansmith_v2/static/src/img/prosperity-forum.jpg" alt="2026 Mansmith Prosperity Forum" class="ms-ca-conf-logo"/>
+                            </div>
+                            <svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" class="ms-plinth-wedge"><polygon points="0,36 400,0 400,36" fill="#0d132b"></polygon></svg>
+                        </div>
+                        <div class="ms-plinth-body">
+                            <div>
+                                <p class="ms-plinth-kicker">Executive · Annual Forum</p>
+                                <h3 class="ms-plinth-title">Mansmith Prosperity Forum</h3>
+                                <p class="ms-plinth-desc">Strategic growth plays, pricing discipline, and commercial foresight</p>
+                            </div>
+                            <div class="ms-plinth-footer">
+                                <a href="/conferences" class="ms-btn-gold is-full">
+                                    <span>Learn More</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="ms-plinth-card">
+                        <div aria-hidden="true" class="ms-plinth-rim"></div>
+                        <div class="ms-plinth-stage">
+                            <div class="ms-plinth-white">
+                                <img src="/mansmith_v2/static/src/img/business_summit_stage_1796098113728.jpg" alt="Innovation &amp; Strategy Summit" class="ms-ca-conf-logo"/>
+                            </div>
+                            <svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" class="ms-plinth-wedge"><polygon points="0,36 400,0 400,36" fill="#0d132b"></polygon></svg>
+                        </div>
+                        <div class="ms-plinth-body">
+                            <div>
+                                <p class="ms-plinth-kicker">Commercial · Summit</p>
+                                <h3 class="ms-plinth-title">Market Driving Strategy Summit</h3>
+                                <p class="ms-plinth-desc">Real-world case playbooks from leading founders and CMOs</p>
+                            </div>
+                            <div class="ms-plinth-footer">
+                                <a href="/conferences" class="ms-btn-gold is-full">
+                                    <span>Learn More</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>

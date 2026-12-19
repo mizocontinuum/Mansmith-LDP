@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="s_mansmith_training" name="Mansmith Training Group">
+        <section class="s_mansmith_training o_mansmith_showcase_root ms-tg-section" data-snippet="s_mansmith_training" data-name="Mansmith Training Group">
+            <div aria-hidden="true" class="ms-grid-bg"></div>
+            <div aria-hidden="true" class="ms-tg-aura"></div>
+            <div class="ms-container ms-section-pad">
+                <div class="ms-ca-header">
+                    <div>
+                        <p class="ms-eyebrow">Mansmith Learning Ecosystem</p>
+                        <h2 class="ms-title">Mansmith Training Group</h2>
+                        <p class="ms-lead">Specialized training institutions serving enterprise teams, innovation hubs, growing SMEs, and next-generation leaders.</p>
+                    </div>
+                </div>
+                <div class="ms-tg-grid">
+                    <article class="ms-tg-card">
+                        <div aria-hidden="true" class="ms-tg-hairline" style="background: linear-gradient(90deg, #E8C74E, #64748B);"></div>
+                        <div class="ms-plinth-stage is-tg">
+                            <div aria-hidden="true" class="ms-tg-plinth-glow" style="background: linear-gradient(135deg, #E8C74E, #64748B);"></div>
+                            <div class="ms-plinth-white is-tg">
+                                <img src="/mansmith_v2/static/src/img/media/image_c9c7fa94.png" alt="In-house Seminar" class="ms-tg-inhouse-logo"/>
+                            </div>
+                            <svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" class="ms-plinth-wedge"><polygon points="0,36 400,0 400,36" fill="#0d132b"></polygon></svg>
+                        </div>
+                        <div class="ms-plinth-body">
+                            <div>
+                                <p class="ms-plinth-kicker ms-tabular">01 · Enterprise Advisory</p>
+                                <h3 class="ms-plinth-title">In-House Seminar</h3>
+                                <p class="ms-plinth-desc">Over 1000 companies helped by Mansmith top notch speakers</p>
+                            </div>
+                            <div class="ms-plinth-footer">
+                                <a href="/in-house" class="ms-btn-gold-ghost is-full">
+                                    <span>Learn More</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="ms-tg-card">
+                        <div aria-hidden="true" class="ms-tg-hairline" style="background: linear-gradient(90deg, #E8C74E, #64748B);"></div>
+                        <div class="ms-plinth-stage is-tg">
+                            <div aria-hidden="true" class="ms-tg-plinth-glow" style="background: linear-gradient(135deg, #E8C74E, #64748B);"></div>
+                            <div class="ms-plinth-white is-tg">
+                                <img src="/mansmith_v2/static/src/img/track_marketing_studio_1796107698501.jpg" alt="Continuum Academy" class="ms-tg-inhouse-logo"/>
+                            </div>
+                            <svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" class="ms-plinth-wedge"><polygon points="0,36 400,0 400,36" fill="#0d132b"></polygon></svg>
+                        </div>
+                        <div class="ms-plinth-body">
+                            <div>
+                                <p class="ms-plinth-kicker ms-tabular">02 · Capability Building</p>
+                                <h3 class="ms-plinth-title">Continuum Academy</h3>
+                                <p class="ms-plinth-desc">Modern marketing, brand, and commercial leadership programs</p>
+                            </div>
+                            <div class="ms-plinth-footer">
+                                <a href="/public-schedule" class="ms-btn-gold-ghost is-full">
+                                    <span>Learn More</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="ms-tg-card">
+                        <div aria-hidden="true" class="ms-tg-hairline" style="background: linear-gradient(90deg, #E8C74E, #64748B);"></div>
+                        <div class="ms-plinth-stage is-tg">
+                            <div aria-hidden="true" class="ms-tg-plinth-glow" style="background: linear-gradient(135deg, #E8C74E, #64748B);"></div>
+                            <div class="ms-plinth-white is-tg">
+                                <img src="/mansmith_v2/static/src/img/track_strategy_studio_1796107699392.jpg" alt="Day 8 Business Academy" class="ms-tg-inhouse-logo"/>
+                            </div>
+                            <svg viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true" class="ms-plinth-wedge"><polygon points="0,36 400,0 400,36" fill="#0d132b"></polygon></svg>
+                        </div>
+                        <div class="ms-plinth-body">
+                            <div>
+                                <p class="ms-plinth-kicker ms-tabular">03 · SME Growth</p>
+                                <h3 class="ms-plinth-title">Day 8 Business Academy</h3>
+                                <p class="ms-plinth-desc">Practical entrepreneurship and execution-focused bootcamps</p>
+                            </div>
+                            <div class="ms-plinth-footer">
+                                <a href="/public-schedule" class="ms-btn-gold-ghost is-full">
+                                    <span>Learn More</span>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </template>
+</odoo>
