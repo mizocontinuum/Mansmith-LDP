@@ -14,5 +14,5 @@
     "noEmit": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["src/main.js", "src/app/**/*.js", "vite.config.ts"]
+  "include": ["mansmith_v2/static/src/js/**/*.js", "vite.config.ts"]
 }
